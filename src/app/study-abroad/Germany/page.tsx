@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import Navigation from "~/app/_components/navigation1";
 
+
 import UniversityList from "~/app/_components/study-abroad/Germany/listofuniversities";
 import PopularCoursesSection from "~/app/_components/study-abroad/Germany/popularcourses";
 import { Plus, Minus } from "lucide-react";
@@ -45,6 +46,7 @@ export default function GermanyPage() {
       <main className="max-w-7xl mx-auto p-4">
         <InfoStats />
       </main>
+   
     <WhyStudy />
     <UniversityList />
     <PopularCoursesSection />
