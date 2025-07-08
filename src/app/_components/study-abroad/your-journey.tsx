@@ -184,17 +184,8 @@ const YourJourney: React.FC<JourneyHeroProps> = ({
         </div>
 
 
-        {/* Girl Image - Desktop */}
-        <div className="absolute top-0 z-20 hidden lg:block" 
-             style={{ 
-               left: '70%', 
-               transform: 'translate(-45%, -10%)',
-               filter: 'drop-shadow(0 15px 10px rgba(0, 0, 0, 0.25))'
-             }}>
-          <Image 
-
-        {/* Girl Image */}
-<div className="absolute top-0 z-20 hidden lg:block " 
+{/* Girl Image - Desktop */}
+<div className="absolute top-0 z-20 hidden lg:block" 
      style={{ 
        left: '70%', 
        transform: 'translate(-45%, -10%)',
@@ -203,11 +194,7 @@ const YourJourney: React.FC<JourneyHeroProps> = ({
   <img 
     src={girlImageSrc}
     alt="Student with globe"
-
-    className="w-[550px] h-[470px] object-contain animate-float -m-10" 
-
-    className="w-[550px] h-[470px] object-contain animate-float -mt-10 " 
-
+    className="w-[550px] h-[470px] object-contain animate-float -mt-10"
   />
 </div>
 
@@ -220,8 +207,6 @@ const YourJourney: React.FC<JourneyHeroProps> = ({
             width={550}
             height={470}
             className="object-contain"
-            priority
-            quality={85}
           />
         </div>
 

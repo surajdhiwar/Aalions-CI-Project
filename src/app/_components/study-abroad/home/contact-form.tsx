@@ -73,7 +73,7 @@ export default function ContactFormSection() {
                 <div className="flex-1 p-12">
                     <div className="relative">
                         <Image
-                            src="/graduates-image.png"
+                            src="/"
                             alt="Happy graduates in graduation caps"
                             width={500}
                             height={400}

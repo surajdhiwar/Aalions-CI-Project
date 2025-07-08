@@ -26,258 +26,47 @@ const navItems = [
     label: "Courses",
     icon: BookOpen,
     dropdown: [
-<<<<<<< HEAD
       { label: "Special Classes", href: "/special-classes" },
-=======
-
-
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-
-      { label: "Special Classes", href: "/" },
-
-
-      { label: "Special Classes", href: "special-classes" },
-
-
-      { label: "Special Classes", href: "/special-classes" },
-
->>>>>>> 40ffeb7ee725b69cb107837922cbecf0aade181c
       { label: "IELTS Classes", href: "/what-is-ielts" },
       {
         label: "Spoken English",
         dropdown: [
-<<<<<<< HEAD
-          { label: "English Foundation Personal", href: "/" },
-          { label: "English Business Personal", href: "/" },
-          { label: "English Advanced Personal", href: "/english-advanced-course" },
-          { label: "Soft Skills Personal Training", href: "/" },
-          { label: "Corporate Training English", href: "/" },
-=======
-
-
-         
-
-
-
-      { label: "Special Classes", href: "special-classes" },
-      { label: "IELTS Classes", href: "/what-is-ielts" },
-
-
-
-        
-
-=======
-      { label: "Special Classes", href: "special-classes" },
-      { label: "IELTS Classes", href: "/what-is-ielts" },
->>>>>>> feature/UpdatePage
-=======
-      { label: "Special Classes", href: "special-classes" },
-      { label: "IELTS Classes", href: "/what-is-ielts" },
->>>>>>> cost-of-studying-usa
->>>>>>> 40ffeb7ee725b69cb107837922cbecf0aade181c
           {
             label: "English Courses",
             dropdown: [
               { label: "English Foundation Personal", href: "/english-foundation-course" },
-<<<<<<< HEAD
-
-              
-
               { label: "English Business Personal", href: "/english-business-course" },
               { label: "English Advanced Personal", href: "/english-advanced-course" },
               { label: "Soft Skills Personal Training", href: "/soft-skills-personal-training" },
-
-              { label: "Corporate Training English", href: "/" },
-            ],
-          },
-<<<<<<< HEAD
-
-
-        ],
-      },
-
-
-
-      { label: "Special Classes", href: "special-classes" },
-      { label: "IELTS Classes", href: "/what-is-ielts" },
-      {
-        label: "Spoken English",
-        dropdown: [
-          { label: "English Foundation Personal", href: "/english-foundation-course" },
-          { label: "English Business Personal", href: "/english-business-course" },
-          { label: "English Advanced Personal", href: "/english-advanced-course" },
-          { label: "Soft Skills Personal Training", href: "/soft-skills-training" },
-          { label: "Corporate Training English", href: "/corporate-training" },
-        ],
-      },
-
-      { label: "OET Classes", href: "/oet-classes" },
-      { label: "Foreign Languages", href: "/foreign-languages" },
-
-      { label: "Kids Courses (Languages)", href: "/Kids_Courses" },
-    
-
-    
-      { label: "Online Mock Tests", href: "/OnlineMockTest" },
-
-
-
-      { label: "Kids Courses (Languages)", href: "/kids_courses" },
-
-      { label: "Online Mock Tests", href: "/" },
-
-
-
-
-
-
-
-      { label: "Online Mock Tests", href: "/online-mock-test" },
-
-
               { label: "Corporate Training English", href: "/corporate-training-english" },
             ],
           },
         ],
       },
-=======
->>>>>>> cost-of-studying-usa
       { label: "OET Classes", href: "/oet-classes" },
       { label: "Foreign Languages", href: "/foreign-languages" },
-      { label: "Kids Courses (Languages)", href: "/Kids_Courses" },
-      { label: "Online Mock Tests", href: "/OnlineMockTest" },
-=======
-              { label: "English Business Personal", href: "/english-business-course" },
-              { label: "English Advanced Personal", href: "/english-advanced-course" },
-              { label: "Soft Skills Personal Training", href: "/" },
-              { label: "Corporate Training English", href: "/" },
-            ],
-          },
-<<<<<<< HEAD
-        ],
-      },
-=======
->>>>>>> 40ffeb7ee725b69cb107837922cbecf0aade181c
-      { label: "OET Classes", href: "/oet-classes" },
-      { label: "Foreign Languages", href: "/foreign-languages" },
-      { label: "Kids Courses (Languages)", href: "/kids_courses" },
-      { label: "Online Mock Tests", href: "/" },
-
-<<<<<<< HEAD
->>>>>>> feature/UpdatePage
-=======
->>>>>>> cost-of-studying-usa
-
-
+      { label: "Kids Courses (Languages)", href: "/kids-courses" },
+      { label: "Online Mock Tests", href: "/online-mock-test" },
     ],
   },
-<<<<<<< HEAD
-<<<<<<< HEAD
   { label: "Book Demo", href: "/book-demo", isButton: true, icon: CalendarCheck },
-=======
-  {
-    label: "Book Demo",
-    href: "/book-demo",
-    isButton: true,
-    icon: CalendarCheck,
-  },
->>>>>>> cost-of-studying-usa
   { label: "Fees", href: "/fees", icon: FileText },
-
   { label: "JOC", href: "/joc-page", icon: GraduationCap },
-<<<<<<< HEAD
   { label: "Study Abroad", href: "/study-abroad", isButton: true, icon: Globe },
-=======
-
-
-<<<<<<< HEAD
-
-
- 
-
-
-
-=======
-  {
-    label: "Book Demo",
-    href: "/book-demo",
-    isButton: true,
-    icon: CalendarCheck,
-  },
-  { label: "Fees", href: "/fees", icon: FileText },
-
-  { label: "JOC", href: "/joc-page", icon: GraduationCap },
-
-
- 
-
-
->>>>>>> feature/UpdatePage
-=======
- 
-
-
->>>>>>> cost-of-studying-usa
-  {
-    label: "Study Abroad", href: "/study-abroad", isButton: true,
-    icon: Globe,
-
-
-<<<<<<< HEAD
-<<<<<<< HEAD
-  
-
-
-
-
-  },
- { label: "Study Abroad", href: "/study-abroad", isButton: true, icon: Globe },
-
-
-
-
-=======
-
-  },
->>>>>>> feature/UpdatePage
-=======
-
-  },
->>>>>>> cost-of-studying-usa
->>>>>>> 40ffeb7ee725b69cb107837922cbecf0aade181c
   {
     label: "About CI",
     icon: Info,
     dropdown: [
-      { label: "About us", href: "/about_us" },
+      { label: "About Us", href: "/about_us" },
       { label: "Careers", href: "/career" },
       { label: "Community", href: "/community" },
-      { label: "Contact us", href: "/ContactUs" },
-      { label: "Terms of Service", href: "/term_of_service" },
-      { label: "Privacy Policy", href: "/privecy_policy" },
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-
-
->>>>>>> feature/UpdatePage
-=======
-
-
->>>>>>> cost-of-studying-usa
->>>>>>> 40ffeb7ee725b69cb107837922cbecf0aade181c
+      { label: "Contact Us", href: "/contact-us" },
+      { label: "Terms of Service", href: "/terms-of-service" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
     ],
   },
 ];
 
-<<<<<<< HEAD
-
-=======
->>>>>>> feature/UpdatePage
 interface DropdownMenuProps {
   items: any[];
   isMobile?: boolean;
@@ -299,18 +88,14 @@ const DropdownMenu = ({
 
   const handleMouseEnter = (index: number) => {
     if (!isMobile) {
-      if (hoverTimeoutRef.current) {
-        clearTimeout(hoverTimeoutRef.current);
-      }
+      if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
       setHoveredItem(index);
     }
   };
 
   const handleMouseLeave = () => {
     if (!isMobile) {
-      hoverTimeoutRef.current = setTimeout(() => {
-        setHoveredItem(null);
-      }, 100);
+      hoverTimeoutRef.current = setTimeout(() => setHoveredItem(null), 100);
     }
   };
 
@@ -325,9 +110,7 @@ const DropdownMenu = ({
 
   useEffect(() => {
     return () => {
-      if (hoverTimeoutRef.current) {
-        clearTimeout(hoverTimeoutRef.current);
-      }
+      if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
     };
   }, []);
 
@@ -355,7 +138,7 @@ const DropdownMenu = ({
                   {isOpen && (
                     <DropdownMenu
                       items={item.dropdown}
-                      isMobile={isMobile}
+                      isMobile
                       closeMenu={closeMenu}
                       level={level + 1}
                     />
@@ -385,11 +168,6 @@ const DropdownMenu = ({
         level === 0 ? "left-0 top-full mt-1" : "left-full top-0 ml-1"
       } min-w-[220px] bg-white border border-gray-200 rounded-lg shadow-xl opacity-100 visible transition-all duration-200 ease-in-out`}
       style={{ zIndex: 1000 + level * 10 }}
-      onMouseEnter={() => {
-        if (hoverTimeoutRef.current) {
-          clearTimeout(hoverTimeoutRef.current);
-        }
-      }}
       onMouseLeave={handleMouseLeave}
     >
       <div className="py-1">
@@ -411,7 +189,6 @@ const DropdownMenu = ({
                       isMobile={false}
                       closeMenu={closeMenu}
                       level={level + 1}
-                      isVisible={true}
                     />
                   )}
                 </>
@@ -431,29 +208,23 @@ const DropdownMenu = ({
     </div>
   );
 };
-//file changes 
+
 const NavigationItem = ({ item, closeMenu }: { item: any; closeMenu?: () => void }) => {
   const [isHovered, setIsHovered] = useState(false);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const handleMouseEnter = () => {
-    if (hoverTimeoutRef.current) {
-      clearTimeout(hoverTimeoutRef.current);
-    }
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
     setIsHovered(true);
   };
 
   const handleMouseLeave = () => {
-    hoverTimeoutRef.current = setTimeout(() => {
-      setIsHovered(false);
-    }, 100);
+    hoverTimeoutRef.current = setTimeout(() => setIsHovered(false), 100);
   };
 
   useEffect(() => {
     return () => {
-      if (hoverTimeoutRef.current) {
-        clearTimeout(hoverTimeoutRef.current);
-      }
+      if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
     };
   }, []);
 
@@ -467,13 +238,10 @@ const NavigationItem = ({ item, closeMenu }: { item: any; closeMenu?: () => void
         <button className="flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors duration-200">
           {item.icon && <item.icon className="mr-2" size={16} />}
           {item.label}
-          <ChevronDown
-            className={`ml-1 transition-transform duration-200 ${isHovered ? "rotate-180" : ""}`}
-            size={14}
-          />
+          <ChevronDown className={`ml-1 transition-transform duration-200 ${isHovered ? "rotate-180" : ""}`} size={14} />
         </button>
         {isHovered && (
-          <DropdownMenu items={item.dropdown} closeMenu={closeMenu} isVisible={true} />
+          <DropdownMenu items={item.dropdown} closeMenu={closeMenu} isVisible />
         )}
       </div>
     );
@@ -532,139 +300,75 @@ export default function Navigation() {
   };
 
   return (
-
     <nav
-  className={`
-    sticky top-0 z-50 w-full transition-all duration-300
-    ${isScrolled
-      ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200"
-      : "bg-white/80 backdrop-blur-sm border-b border-transparent"}
-  `}
->
-  <div className="max-w-7xl mx-auto px-4 sm:px-6">
-    <div className="flex justify-between items-center h-16">
-      {/* Logo */}
-      <div className="flex items-center flex-shrink-0">
-        <Link href="/" className="hover:opacity-90 transition-opacity">
-          <img src={logoUrl || "/placeholder.svg"} alt="Logo" className="h-8 w-auto" />
-        </Link>
-      </div>
-
-      {/* Desktop Navigation */}
-      <div className="hidden lg:flex items-center justify-center flex-1 px-4">
-        <ul className="flex items-center space-x-1">
-          {navItems.map((item, idx) => (
-            <li key={idx} className="h-full flex items-center">
-              <NavigationItem item={item} closeMenu={closeMobileMenu} />
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Right side items */}
-      <div className="hidden lg:flex items-center space-x-3 flex-shrink-0">
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
-          <input
-            type="text"
-            placeholder="Search..."
-            className="pl-10 pr-3 py-2 w-48 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 hover:border-blue-400 transition-colors duration-200 text-sm"
-          />
-        </div>
-        <Link
-          href="/login"
-          className="flex items-center px-3 py-2 text-sm font-medium text-blue-600 hover:text-blue-700 border border-blue-600 hover:border-blue-700 rounded-lg transition-colors duration-200 hover:bg-blue-50 whitespace-nowrap"
-        >
-          <UserCircle className="mr-2" size={16} />
-          Sign in
-        </Link>
-      </div>
-
-      {/* Mobile Menu Button */}
-      <div className="lg:hidden flex items-center">
-        <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="inline-flex items-center justify-center p-2 rounded-lg text-gray-700 hover:text-blue-600 hover:bg-blue-50 focus:outline-none transition-colors duration-200"
-          aria-label="Toggle menu"
-        >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
-    </div>
-  </div>
-
-  {/* Mobile Menu */}
-  {isMobileMenuOpen && (
-    <div
-      ref={mobileMenuRef}
-      className="lg:hidden bg-white border-t border-gray-200 shadow-lg max-h-[calc(100vh-4rem)] overflow-y-auto"
+      className={`sticky top-0 z-50 w-full ${
+        isScrolled ? "bg-white shadow" : "bg-white/90"
+      }`}
     >
-      <div className="px-4 py-3 space-y-2">
-        {/* Mobile Search */}
-        <div className="relative mb-2">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
-          <input
-            type="text"
-            placeholder="Search..."
-            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm"
-          />
-        </div>
-
-        {/* Mobile Navigation Items */}
-        <div className="space-y-1">
+      <div className="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
+        <Link href="/" className="hover:opacity-90 transition-opacity">
+          <img src={logoUrl} alt="Logo" className="h-8 w-auto" />
+        </Link>
+        <div className="hidden lg:flex space-x-1">
           {navItems.map((item, idx) => (
-            <div key={idx} className="border-b border-gray-100 last:border-0 pb-1 last:pb-0">
-              {item.dropdown ? (
-                <div>
-                  <div className="flex items-center px-3 py-2 text-gray-700 font-medium">
-                    {item.icon && <item.icon className="mr-3" size={16} />}
-                    <span className="text-sm">{item.label}</span>
-                  </div>
-                  <DropdownMenu items={item.dropdown} isMobile closeMenu={closeMobileMenu} />
-                </div>
-              ) : item.isButton ? (
-                <Link
-                  href={item.href || "#"}
-                  onClick={closeMobileMenu}
-                  className="flex items-center justify-center px-3 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors duration-200 text-sm"
-                >
-                  {item.icon && <item.icon className="mr-3" size={16} />}
-                  {item.label}
-                </Link>
-              ) : (
-                <Link
-                  href={item.href || "#"}
-                  onClick={closeMobileMenu}
-                  className="flex items-center px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors duration-200 text-sm"
-                >
-                  {item.icon && <item.icon className="mr-3" size={16} />}
-                  <span className="font-medium">{item.label}</span>
-                </Link>
-              )}
-            </div>
+            <NavigationItem key={idx} item={item} closeMenu={closeMobileMenu} />
           ))}
         </div>
-
-        {/* Mobile Sign In */}
-        <div className="pt-2 border-t border-gray-200">
-          <Link
-            href="/login"
-            onClick={closeMobileMenu}
-            className="flex items-center justify-center px-3 py-2 border border-blue-600 text-blue-600 font-medium rounded-lg hover:bg-blue-50 transition-colors duration-200 text-sm"
+        <div className="lg:hidden flex items-center">
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="inline-flex items-center justify-center p-2 rounded-lg text-gray-700 hover:text-blue-600 hover:bg-blue-50 focus:outline-none transition-colors duration-200"
+            aria-label="Toggle menu"
           >
-            <UserCircle className="mr-3" size={16} />
-            Sign in
-          </Link>
+            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
       </div>
-    </div>
-  )}
-</nav>
-
-    // (same Navigation JSX you posted)
+      {isMobileMenuOpen && (
+        <div
+          ref={mobileMenuRef}
+          className="lg:hidden bg-white border-t border-gray-200 shadow-lg"
+        >
+          <div className="px-4 py-3 space-y-2">
+            {navItems.map((item, idx) => (
+              <div key={idx} className="border-b border-gray-100 last:border-0 pb-1 last:pb-0">
+                {item.dropdown ? (
+                  <>
+                    <div className="flex items-center px-3 py-2 text-gray-700 font-medium">
+                      {item.icon && <item.icon className="mr-3" size={16} />}
+                      <span className="text-sm">{item.label}</span>
+                    </div>
+                    <DropdownMenu items={item.dropdown} isMobile closeMenu={closeMobileMenu} />
+                  </>
+                ) : (
+                  <Link
+                    href={item.href || "#"}
+                    onClick={closeMobileMenu}
+                    className={`flex items-center px-3 py-2 text-sm ${
+                      item.isButton
+                        ? "justify-center bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700"
+                        : "text-gray-700 hover:text-blue-600 hover:bg-blue-50"
+                    }`}
+                  >
+                    {item.icon && <item.icon className="mr-3" size={16} />}
+                    {item.label}
+                  </Link>
+                )}
+              </div>
+            ))}
+            <div className="pt-2 border-t border-gray-200">
+              <Link
+                href="/login"
+                onClick={closeMobileMenu}
+                className="flex items-center justify-center px-3 py-2 border border-blue-600 text-blue-600 font-medium rounded-lg hover:bg-blue-50 transition-colors duration-200 text-sm"
+              >
+                <UserCircle className="mr-3" size={16} />
+                Sign in
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </nav>
   );
-<<<<<<< HEAD
 }
-=======
-};
->>>>>>> 40ffeb7ee725b69cb107837922cbecf0aade181c
