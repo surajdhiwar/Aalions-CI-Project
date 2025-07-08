@@ -26,17 +26,25 @@ const navItems = [
     label: "Courses",
     icon: BookOpen,
     dropdown: [
+<<<<<<< HEAD
       { label: "Special Classes", href: "/special-classes" },
       { label: "IELTS Classes", href: "/what-is-ielts" },
       {
         label: "Spoken English",
         dropdown: [
+=======
+
+
+      { label: "Special Classes", href: "special-classes" },
+      { label: "IELTS Classes", href: "/what-is-ielts" },
+>>>>>>> c4d688e7af02ca7db5f5aa627a1b3629fdaf6055
           {
             label: "English Courses",
             dropdown: [
               { label: "English Foundation Personal", href: "/english-foundation-course" },
               { label: "English Business Personal", href: "/english-business-course" },
               { label: "English Advanced Personal", href: "/english-advanced-course" },
+<<<<<<< HEAD
               { label: "Soft Skills Personal Training", href: "/soft-skills-personal-training" },
               { label: "Corporate Training English", href: "/corporate-training-english" },
             ],
@@ -53,6 +61,42 @@ const navItems = [
   { label: "Fees", href: "/fees", icon: FileText },
   { label: "JOC", href: "/joc-page", icon: GraduationCap },
   { label: "Study Abroad", href: "/study-abroad", isButton: true, icon: Globe },
+=======
+              { label: "Soft Skills Personal Training", href: "/" },
+              { label: "Corporate Training English", href: "/" },
+            ],
+          },
+      { label: "OET Classes", href: "/oet-classes" },
+      { label: "Foreign Languages", href: "/foreign-languages" },
+      { label: "Kids Courses (Languages)", href: "/kids_courses" },
+      { label: "Online Mock Tests", href: "/" },
+
+
+
+    ],
+  },
+  {
+    label: "Book Demo",
+    href: "/book-demo",
+    isButton: true,
+    icon: CalendarCheck,
+  },
+  { label: "Fees", href: "/fees", icon: FileText },
+
+  { label: "JOC", href: "/joc-page", icon: GraduationCap },
+
+
+ 
+
+
+  {
+    label: "Study Abroad", href: "/study-abroad", isButton: true,
+    icon: Globe,
+
+
+
+  },
+>>>>>>> c4d688e7af02ca7db5f5aa627a1b3629fdaf6055
   {
     label: "About CI",
     icon: Info,
@@ -60,9 +104,17 @@ const navItems = [
       { label: "About Us", href: "/about_us" },
       { label: "Careers", href: "/career" },
       { label: "Community", href: "/community" },
+<<<<<<< HEAD
       { label: "Contact Us", href: "/contact-us" },
       { label: "Terms of Service", href: "/terms-of-service" },
       { label: "Privacy Policy", href: "/privacy-policy" },
+=======
+      { label: "Contact us", href: "/contact_us" },
+      { label: "Terms of Service", href: "/term_of_service" },
+      { label: "Privacy Policy", href: "/privecy_policy" },
+
+
+>>>>>>> c4d688e7af02ca7db5f5aa627a1b3629fdaf6055
     ],
   },
 ];
@@ -371,4 +423,8 @@ export default function Navigation() {
       )}
     </nav>
   );
+<<<<<<< HEAD
 }
+=======
+};
+>>>>>>> c4d688e7af02ca7db5f5aa627a1b3629fdaf6055
