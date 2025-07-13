@@ -59,11 +59,20 @@ const WhyStudyUsa = () => {
                 <div className="bg-blue-100 p-3 rounded-full">
                   <item.icon className="w-5 h-5 text-blue-700" />
                 </div>
+<<<<<<< HEAD
                 <div>
                   <h4 className="text-lg font-semibold text-gray-900">
                     {item.title}
                   </h4>
                   <p className="text-sm text-gray-600 mt-1">{item.desc}</p>
+=======
+
+
+
+                {/* Right: Your Finalized Form */}
+                <div className="w-full">
+                    {/* <StudyAbroadForm /> */}
+>>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
                 </div>
               </div>
             ))}

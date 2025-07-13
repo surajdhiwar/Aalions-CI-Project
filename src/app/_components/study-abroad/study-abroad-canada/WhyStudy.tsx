@@ -1,9 +1,15 @@
+<<<<<<< HEAD
 "use client";
 
 import Image from "next/image";
 import { ShieldCheck } from "lucide-react";
 import React from "react";
 import BookConsultationForm from "~/app/_components/study-abroad/BookConsultationForm";
+=======
+
+import Image from "next/image";
+import React from "react";
+>>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
 
 interface WhyStudy {
   image: string;
@@ -51,6 +57,7 @@ const items: WhyStudy[] = [
 ];
 
 function WhyStudy() {
+<<<<<<< HEAD
   return (
     <section className="mb-5 px-10">
       <div className="flex flex-col lg:flex-row">
@@ -76,6 +83,30 @@ function WhyStudy() {
                     {item.heading}
                   </h3>
                   <p className="text-sm md:text-lg">{item.description}</p>
+=======
+    return (
+        <>
+            <section className="mb-5 px-10">
+                <div className=" flex flex-col lg:flex-row">
+                    <div className="lg:w-3/5   p-10">
+                        <h1 className="text-xl md:text-2xl lg:text-4xl mb-5 md:mb-3">Why <span className="font-semibold underline decoration-red-500"> Study in Canada?</span></h1>
+                        {items.map((item, index) => (
+                            <div key={index} className="">
+                                <div className="flex justify-between gap-5 md:p-5">
+                                    <Image src={item.image} alt="" className="md:w-7 md:h-7 w-5 h-5 mt-0.5 mt:mt-0 " width={500} height={300} />
+                                    <div>
+                                        <h3 className="font-semibold text-base md:text-xl mb-5">{item.heading}</h3>
+                                        <p className="text-sm md:text-lg">{item.description} </p>
+                                    </div>
+                                </div>
+                                <hr className="my-4" />
+                            </div>
+                        ))}
+                    </div>
+
+
+
+>>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
                 </div>
               </div>
               <hr className="my-4" />

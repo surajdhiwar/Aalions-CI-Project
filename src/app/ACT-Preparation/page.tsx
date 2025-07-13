@@ -28,6 +28,10 @@ export default function ACT_Preparation() {
             <>
                 <ConsultationForm show={showModal} onClose={() => setShowModal(false)} />
             </>
+<<<<<<< HEAD
+=======
+
+>>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
             <Scrollingnavbar />
             <Overview />
             <Pattern />
@@ -36,6 +40,7 @@ export default function ACT_Preparation() {
             <Dates />
             <Training />
             <Miscellaneous />
+<<<<<<< HEAD
 
              <section id="faq">
             <Faq faqs={[{
@@ -114,5 +119,18 @@ export default function ACT_Preparation() {
             <YourJourney />
             <FooterSection />
         </>
+=======
+            <FAQ />
+            <SuccessStories />
+
+
+            <YourJourney />
+            <FooterSection />
+
+
+        </>
+
+
+>>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
     )
 }

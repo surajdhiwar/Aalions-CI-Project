@@ -41,6 +41,7 @@ export default function GermanyPage() {
       <>
         <ConsultationForm show={showModal} onClose={() => setShowModal(false)} />
       </>
+<<<<<<< HEAD
     <Navigation />
     <Hero onFreeConsultClick={() => setShowModal(true)} />
 <main className="max-w-7xl mx-auto p-4">
@@ -55,10 +56,26 @@ export default function GermanyPage() {
 <Scholarships />
 <CareerProspectsSection />
 <MoreAbout onFreeConsultClick={() => setShowModal(true)} />
+=======
+      <Navigation />
+      <Hero onFreeConsultClick={() => setShowModal(true)} />
+      <main className="max-w-7xl mx-auto p-4">
+        <InfoStats />
+      </main>
+
+      <WhyStudy />
+      <ContactFormSection />
+      <UniversityList />
+      <PopularCoursesSection />
+      <CostOfStudying />
+      <Scholarships />
+      <CareerProspectsSection />
+      <MoreAbout onFreeConsultClick={() => setShowModal(true)} />
+>>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
 
       <RelatedArticles />
-    <SuccessStories />
-    <FAQ faqs={[
+      <SuccessStories />
+      <FAQ faqs={[
         {
           question: "What is the cost of studying in Germany?",
           answer:

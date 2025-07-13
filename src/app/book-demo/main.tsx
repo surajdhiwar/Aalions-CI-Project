@@ -67,13 +67,17 @@ const MainSection = () => {
 
 
 
+<<<<<<< HEAD
 );
 
+=======
+  );
+>>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
 
 };
 export default MainSection;
 
- 
+
 
 
 

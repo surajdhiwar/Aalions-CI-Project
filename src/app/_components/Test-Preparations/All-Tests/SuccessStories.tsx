@@ -11,7 +11,10 @@ export interface Testimonial {
   profile: string;
 }
 
+<<<<<<< HEAD
 // All testimonials data - stored internally
+=======
+>>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
 const allTestimonials: Testimonial[] = [
   {
     text: "TOEFL sessions were fun with the faculty engaging all the students with simultaneous exercises. The assessments were all digital and with time constraints.",
@@ -99,30 +102,46 @@ const allTestimonials: Testimonial[] = [
   },
 ];
 
-// Function to randomly select 4 testimonials
 const getRandomTestimonials = (testimonials: Testimonial[], count: number = 4): Testimonial[] => {
   const shuffled = [...testimonials].sort(() => Math.random() - 0.5);
   return shuffled.slice(0, count);
 };
 
-export default function SuccessStories() {
+export default function SuccessStories({
+  testimonials = allTestimonials,
+}: {
+  testimonials?: Testimonial[];
+}) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
+<<<<<<< HEAD
 
   // Memoize random testimonials to prevent reshuffling on every render
   const selectedTestimonials = useMemo(() => getRandomTestimonials(allTestimonials), []);
+=======
+  const selectedTestimonials = useMemo(() => getRandomTestimonials(testimonials), [testimonials]);
+>>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
 
   const scroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
       const scrollAmount = scrollRef.current.clientWidth * 0.8;
+<<<<<<< HEAD
       const offset = direction === "left" ? -scrollAmount : scrollAmount;
+=======
+      const offset = direction === 'left' ? -scrollAmount : scrollAmount;
+>>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
       scrollRef.current.scrollBy({ left: offset, behavior: "smooth" });
     }
   };
 
   return (
+<<<<<<< HEAD
     <section className="bg-[#d5deeb] py-8 px-4 sm:py-12 sm:px-8 md:px-16 rounded-[30px]">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
+=======
+    <section className="bg-[#d5deeb] py-8 px-3 sm:py-12 sm:px-4 md:px-8 lg:px-16 xl:px-20 rounded-[20px] sm:rounded-[30px] md:rounded-[40px]">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 sm:mb-8">
+>>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
         <div className="mb-4 sm:mb-0">
           <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 relative">
             <span className="inline-block relative z-10">
@@ -130,24 +149,41 @@ export default function SuccessStories() {
               <span className="absolute left-0 bottom-1 w-full h-1 bg-gradient-to-r from-red-400 via-red-500 to-red-600 z-[-1] rounded-full"></span>
             </span>
           </h2>
+<<<<<<< HEAD
           <p className="text-gray-600 text-sm mt-2">Real experiences from our students</p>
         </div>
         <div className="flex gap-2">
           <button
             onClick={() => scroll("left")}
             className="p-2 bg-[#1e3a8a] text-white rounded-full hover:bg-[#162d6f] transition"
+=======
+          <p className="text-sm sm:text-base text-gray-600 mt-2 font-medium antialiased">
+            Real experiences from our students
+          </p>
+        </div>
+        <div className="flex justify-center sm:justify-end gap-2 sm:gap-3">
+          <button
+            onClick={() => scroll('left')}
+            className="p-2 sm:p-3 bg-[#1e3a8a] text-white rounded-full shadow-lg hover:bg-[#1a347a] transition-all duration-200 active:scale-95 sm:hover:scale-105"
+>>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
           >
             <ChevronLeft />
           </button>
           <button
+<<<<<<< HEAD
             onClick={() => scroll("right")}
             className="p-2 bg-[#1e3a8a] text-white rounded-full hover:bg-[#162d6f] transition"
+=======
+            onClick={() => scroll('right')}
+            className="p-2 sm:p-3 bg-[#1e3a8a] text-white rounded-full shadow-lg hover:bg-[#1a347a] transition-all duration-200 active:scale-95 sm:hover:scale-105"
+>>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
           >
             <ChevronRight />
           </button>
         </div>
       </div>
 
+<<<<<<< HEAD
       {/* Testimonials */}
       <div className="relative overflow-hidden">
         <div
@@ -170,6 +206,46 @@ export default function SuccessStories() {
                   <Image
                     src={story.profile}
                     alt={story.name}
+=======
+      <div className="relative overflow-hidden">
+        <div
+          ref={scrollRef}
+          className="flex gap-3 sm:gap-4 md:gap-6 overflow-x-auto scroll-smooth pb-2 sm:pb-4"
+          style={{
+            scrollbarWidth: 'none',
+            msOverflowStyle: 'none',
+            WebkitOverflowScrolling: 'touch',
+            scrollSnapType: 'x mandatory',
+            paddingLeft: 'calc(50% - 45%)',
+            paddingRight: 'calc(50% - 45%)',
+          }}
+        >
+          <style jsx>{`
+            div::-webkit-scrollbar {
+              display: none;
+            }
+          `}</style>
+
+          {selectedTestimonials.map((story, index) => (
+            <div
+              key={`${story.name}-${index}`}
+              className="w-[90%] sm:w-[80%] md:w-[70%] lg:w-[60%] xl:w-[50%] 2xl:w-[45%] flex-shrink-0 bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-[0_4px_20px_0_rgba(0,0,0,0.08)] hover:shadow-[0_8px_25px_0_rgba(0,0,0,0.12)] sm:hover:shadow-[0_12px_40px_0_rgba(0,0,0,0.15)] transition-all duration-300 hover:-translate-y-0.5 sm:hover:-translate-y-1"
+              style={{ scrollSnapAlign: 'center' }}
+            >
+              <span className="px-2 py-1 sm:px-3 sm:py-1 bg-[#1e3a8a] text-white text-xs sm:text-sm font-semibold rounded-full mb-3 inline-block">
+                {story.exam}
+              </span>
+
+              <blockquote className="text-gray-800 text-sm sm:text-base md:text-lg leading-relaxed mb-4 sm:mb-6 font-medium">
+                "{story.text}"
+              </blockquote>
+
+              <div className="flex items-center gap-3 sm:gap-4 pt-3 sm:pt-4 border-t border-gray-100">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 relative rounded-full overflow-hidden ring-1 sm:ring-2 ring-[#1e3a8a]/10 flex-shrink-0">
+                  <Image
+                    src={story.profile}
+                    alt={`${story.name} profile`}
+>>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
                     fill
                     className="object-cover"
                   />
@@ -182,7 +258,23 @@ export default function SuccessStories() {
             </div>
           ))}
         </div>
+<<<<<<< HEAD
       </div>
     </section>
   );
 }
+=======
+      </div>
+
+      <div className="flex justify-center gap-1.5 sm:gap-2 mt-4 sm:mt-6">
+        {selectedTestimonials.map((_, index) => (
+          <div
+            key={index}
+            className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#1e3a8a]/30"
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+>>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3

@@ -29,6 +29,7 @@ function CostOfStudy() {
               <p>CAD 15,000 – 20,000</p>
             </div>
 
+<<<<<<< HEAD
             <div className="bg-white border border-gray-200 rounded-xl p-5 text-lg font-semibold flex flex-col md:flex-row md:justify-between my-4">
               <p className="mb-2 md:mb-0">Bachelor's</p>
               <p>CAD 15,000 – 30,000</p>
@@ -46,6 +47,9 @@ function CostOfStudy() {
             <div className="bg-white border border-gray-200 rounded-xl px-5 py-4 font-semibold flex justify-end text-lg">
               Approx. CAD 20,000
             </div>
+=======
+            <main className="bg-blue-50 rounded-4xl text-black font-sans min-h-screen md:px-5">
+>>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
 
             {/* Accommodation */}
             <h2 className="border font-semibold md:w-1/2 rounded-xl px-5 py-4 text-xl text-gray-500 my-6">

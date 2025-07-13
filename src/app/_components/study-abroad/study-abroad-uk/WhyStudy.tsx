@@ -29,6 +29,7 @@ export default function WhyStudySection() {
           </ul>
         </div>
 
+<<<<<<< HEAD
         {/* Right - Form */}
 
         <div className="border border-blue-200 rounded-3xl p-6 shadow-sm md:col-span-1">
@@ -62,6 +63,8 @@ export default function WhyStudySection() {
           </form>
         </div>
 
+=======
+>>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
       </div>
     </section>
   );
