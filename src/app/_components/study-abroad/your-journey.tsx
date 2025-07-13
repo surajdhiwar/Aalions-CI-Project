@@ -74,7 +74,7 @@ const YourJourney: React.FC<JourneyHeroProps> = ({
                     </span>
                   </button>
                 </div>
-<<<<<<< HEAD
+
 
                 {/* Social icons can go here if you want */}
                 {/* Example placeholder */}
@@ -82,7 +82,7 @@ const YourJourney: React.FC<JourneyHeroProps> = ({
                   <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
                   ...
                 </div> */}
-=======
+
                 <div className="bg-white rounded-2xl p-3 inline-flex space-x-2 shadow-lg">
                   <Link
                     href={socialLinks.instagram}
@@ -145,7 +145,7 @@ const YourJourney: React.FC<JourneyHeroProps> = ({
                     </svg>
                   </Link>
                 </div>
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
+
               </div>
             </div>
           </div>

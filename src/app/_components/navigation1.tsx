@@ -29,11 +29,11 @@ const NAV_ITEMS = [
             { label: 'Malaysia', href: '/study-abroad/study_in_malaysia' },
             { label: 'New Zealand', href: '/study-abroad/NewZealand' },
             { label: 'Singapore', href: '/study-abroad/study-abroad-singapore' },
-<<<<<<< HEAD
+
             { label: 'France', href: '/study-abroad/france' },
-=======
+
             { label: 'France', href: '/study-abroad/study-in-france' },
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
+
             { label: 'Italy', href: '/study-abroad/italy' },
             { label: 'Dubai', href: '/study-abroad/dubai' },
             { label: 'Ireland', href: '/study-abroad/ireland' },

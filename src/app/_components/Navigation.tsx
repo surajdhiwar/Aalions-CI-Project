@@ -38,22 +38,22 @@ const navItems = [
               { label: "English Business Personal", href: "/english-business-course" },
               { label: "English Advanced Personal", href: "/english-advanced-course" },
               { label: "Soft Skills Personal Training", href: "/soft-skills-personal-training" },
-<<<<<<< HEAD
+
               { label: "Corporate Training English", href: "/corporate-training-english" },
-=======
+
               { label: "Corporate Training English", href: "/" },
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
+
             ],
           },
         ],
       },
       { label: "OET Classes", href: "/oet-classes" },
       { label: "Foreign Languages", href: "/foreign-languages" },
-<<<<<<< HEAD
+
       { label: "Kids Courses (Languages)", href: "/kids-courses" },
-=======
+
       { label: "Kids Courses (Languages)", href: "/Kids_Courses" },
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
+
       { label: "Online Mock Tests", href: "/online-mock-test" },
     ],
   },
@@ -65,21 +65,21 @@ const navItems = [
     label: "About CI",
     icon: Info,
     dropdown: [
-<<<<<<< HEAD
+
       { label: "About Us", href: "/about_us" },
       { label: "Careers", href: "/career" },
       { label: "Community", href: "/community" },
       { label: "Contact Us", href: "/contact-us" },
       { label: "Terms of Service", href: "/terms-of-service" },
       { label: "Privacy Policy", href: "/privacy-policy" },
-=======
+
       { label: "About us", href: "/about_us" },
       { label: "Careers", href: "/career" },
       { label: "Community", href: "/community" },
       { label: "Contact us", href: "/contact_us" },
       { label: "Terms of Service", href: "/term_of_service" },
       { label: "Privacy Policy", href: "/privecy_policy" },
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
+
     ],
   },
 ];

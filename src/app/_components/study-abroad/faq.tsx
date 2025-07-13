@@ -1,24 +1,25 @@
 "use client";
 
-<<<<<<< HEAD
 import React, { useState, useCallback, useMemo } from "react";
 import { ChevronDown } from "lucide-react";
-=======
-import React, { useState } from 'react';
-import type { JSX } from 'react/jsx-runtime';
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
+import type { JSX } from "react/jsx-runtime";
 
 interface FAQItem {
   question: string;
   answer: string | JSX.Element;
+  category?: string;
+  id?: string;
 }
 
 interface FAQProps {
   faqs: FAQItem[];
   title?: string;
+  allowMultipleOpen?: boolean;
+  searchable?: boolean;
+  categories?: string[];
+  className?: string;
 }
 
-<<<<<<< HEAD
 function FAQ({
   faqs,
   title = "Frequently Asked Questions",
@@ -36,7 +37,8 @@ function FAQ({
       const matchesSearch =
         !searchTerm ||
         faq.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        faq.answer.toLowerCase().includes(searchTerm.toLowerCase());
+        (typeof faq.answer === "string" &&
+          faq.answer.toLowerCase().includes(searchTerm.toLowerCase()));
       const matchesCategory =
         selectedCategory === "all" || faq.category === selectedCategory;
       return matchesSearch && matchesCategory;
@@ -48,18 +50,10 @@ function FAQ({
       setOpenIndices((prev) => {
         const newSet = new Set(prev);
         if (allowMultipleOpen) {
-          if (newSet.has(index)) {
-            newSet.delete(index);
-          } else {
-            newSet.add(index);
-          }
+          newSet.has(index) ? newSet.delete(index) : newSet.add(index);
         } else {
-          if (newSet.has(index)) {
-            newSet.clear();
-          } else {
-            newSet.clear();
-            newSet.add(index);
-          }
+          newSet.clear();
+          newSet.add(index);
         }
         return newSet;
       });
@@ -81,7 +75,7 @@ function FAQ({
         name: faq.question,
         acceptedAnswer: {
           "@type": "Answer",
-          text: faq.answer,
+          text: typeof faq.answer === "string" ? faq.answer : "",
         },
       })),
     }),
@@ -94,237 +88,171 @@ function FAQ({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <div className="max-w-7xl mx-auto p-6">
-        <div className={`max-w-4xl mx-auto p-6 ${className}`}>
-          <header className="mb-8 text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-2">
-              {title}
-            </h1>
-            {faqs.length > 0 && (
-              <p className="text-gray-600">
-                {filteredFAQs.length} of {faqs.length} questions
-              </p>
-            )}
-          </header>
+      <div className={`max-w-7xl mx-auto p-6 ${className}`}>
+        <header className="mb-8 text-center">
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">{title}</h1>
+          {faqs.length > 0 && (
+            <p className="text-gray-600">
+              {filteredFAQs.length} of {faqs.length} questions
+            </p>
+          )}
+        </header>
 
-          {(searchable || categories.length > 0) && (
-            <div className="mb-8 space-y-4">
-              {searchable && (
-                <div className="relative">
-                  <input
-                    type="text"
-                    placeholder="Search questions..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200"
-                    aria-label="Search FAQ questions"
-                  />
-                  {searchTerm && (
-                    <button
-                      onClick={clearSearch}
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
-                      aria-label="Clear search"
-                    >
-                      ✕
-                    </button>
-                  )}
-                </div>
-              )}
-
-              {categories.length > 0 && (
-                <div className="flex flex-wrap gap-2">
+        {(searchable || categories.length > 0) && (
+          <div className="mb-8 space-y-4">
+            {searchable && (
+              <div className="relative">
+                <input
+                  type="text"
+                  placeholder="Search questions..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200"
+                  aria-label="Search FAQ questions"
+                />
+                {searchTerm && (
                   <button
-                    onClick={() => setSelectedCategory("all")}
+                    onClick={clearSearch}
+                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                    aria-label="Clear search"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+            )}
+            {categories.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                <button
+                  onClick={() => setSelectedCategory("all")}
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                    selectedCategory === "all"
+                      ? "bg-blue-600 text-white"
+                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                  }`}
+                >
+                  All Categories
+                </button>
+                {categories.map((category) => (
+                  <button
+                    key={category}
+                    onClick={() => setSelectedCategory(category)}
                     className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
-                      selectedCategory === "all"
+                      selectedCategory === category
                         ? "bg-blue-600 text-white"
                         : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                     }`}
                   >
-                    All Categories
+                    {category}
                   </button>
-                  {categories.map((category) => (
-                    <button
-                      key={category}
-                      onClick={() => setSelectedCategory(category)}
-                      className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
-                        selectedCategory === category
-                          ? "bg-blue-600 text-white"
-                          : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                      }`}
-                    >
-                      {category}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
-          {filteredFAQs.length === 0 ? (
-            <div className="text-center py-12">
-              <p className="text-gray-500 text-lg">
-                {searchTerm || selectedCategory !== "all"
-                  ? "No questions match your search criteria."
-                  : "No questions available."}
-              </p>
-              {(searchTerm || selectedCategory !== "all") && (
-                <button
-                  onClick={clearSearch}
-                  className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+        {filteredFAQs.length === 0 ? (
+          <div className="text-center py-12">
+            <p className="text-gray-500 text-lg">
+              {searchTerm || selectedCategory !== "all"
+                ? "No questions match your search criteria."
+                : "No questions available."}
+            </p>
+            {(searchTerm || selectedCategory !== "all") && (
+              <button
+                onClick={clearSearch}
+                className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              >
+                Clear Filters
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="space-y-4" role="presentation">
+            {filteredFAQs.map((faq, index) => {
+              const isOpen = openIndices.has(index);
+              const faqId = faq.id || `faq-${index}`;
+              return (
+                <article
+                  key={`${faqId}-${index}`}
+                  className="border border-gray-200 rounded-lg bg-white shadow-sm overflow-hidden transition-all duration-200 hover:shadow-md hover:border-blue-300"
                 >
-                  Clear Filters
-                </button>
-              )}
-            </div>
-          ) : (
-            <div className="space-y-4" role="presentation">
-              {filteredFAQs.map((faq, index) => {
-                const isOpen = openIndices.has(index);
-                const faqId = faq.id || `faq-${index}`;
-
-                return (
-                  <article
-                    key={`${faqId}-${index}`}
-                    className="border border-gray-200 rounded-lg bg-white shadow-sm overflow-hidden transition-all duration-200 hover:shadow-md hover:border-blue-300"
-                  >
-                    <h2>
-                      <button
-                        onClick={() => toggleFAQ(index)}
-                        className="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset transition-colors duration-200 hover:bg-gray-50"
-                        aria-expanded={isOpen}
-                        aria-controls={`${faqId}-answer`}
-                        id={`${faqId}-question`}
-                      >
-                        <span className="text-lg font-semibold text-gray-900 pr-4 leading-relaxed">
-                          {faq.question}
-                        </span>
-                        <ChevronDown
-                          className={`w-5 h-5 text-gray-500 transition-transform duration-300 ease-out ${
-                            isOpen ? "rotate-180" : "rotate-0"
-                          }`}
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </h2>
-                    <div
-                      id={`${faqId}-answer`}
-                      role="region"
-                      aria-labelledby={`${faqId}-question`}
-                      className={`transition-all duration-300 ease-out ${
-                        isOpen
-                          ? "max-h-screen opacity-100 pb-6"
-                          : "max-h-0 opacity-0 pb-0"
-                      } overflow-hidden`}
+                  <h2>
+                    <button
+                      onClick={() => toggleFAQ(index)}
+                      className="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset transition-colors duration-200 hover:bg-gray-50"
+                      aria-expanded={isOpen}
+                      aria-controls={`${faqId}-answer`}
+                      id={`${faqId}-question`}
                     >
-                      <div className="px-6">
-                        <div
-                          className="text-gray-700 leading-relaxed prose prose-gray max-w-none"
-                          dangerouslySetInnerHTML={{ __html: faq.answer }}
-                        />
-                        {faq.category && (
-                          <div className="mt-3 pt-3 border-t border-gray-100">
-                            <span className="inline-block px-3 py-1 text-xs font-medium text-blue-700 bg-blue-50 rounded-full">
-                              {faq.category}
-                            </span>
-                          </div>
+                      <span className="text-lg font-semibold text-gray-900 pr-4 leading-relaxed">
+                        {faq.question}
+                      </span>
+                      <ChevronDown
+                        className={`w-5 h-5 text-gray-500 transition-transform duration-300 ease-out ${
+                          isOpen ? "rotate-180" : "rotate-0"
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </h2>
+                  <div
+                    id={`${faqId}-answer`}
+                    role="region"
+                    aria-labelledby={`${faqId}-question`}
+                    className={`transition-all duration-300 ease-out ${
+                      isOpen
+                        ? "max-h-screen opacity-100 pb-6"
+                        : "max-h-0 opacity-0 pb-0"
+                    } overflow-hidden`}
+                  >
+                    <div className="px-6">
+                      <div className="text-gray-700 leading-relaxed prose max-w-none">
+                        {typeof faq.answer === "string" ? (
+                          <div
+                            dangerouslySetInnerHTML={{ __html: faq.answer }}
+                          />
+                        ) : (
+                          faq.answer
                         )}
                       </div>
+                      {faq.category && (
+                        <div className="mt-3 pt-3 border-t border-gray-100">
+                          <span className="inline-block px-3 py-1 text-xs font-medium text-blue-700 bg-blue-50 rounded-full">
+                            {faq.category}
+                          </span>
+                        </div>
+                      )}
                     </div>
-                  </article>
-                );
-              })}
-            </div>
-          )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
 
-          {filteredFAQs.length > 3 && (
-            <div className="mt-8 text-center">
-              <button
-                onClick={() => {
-                  if (openIndices.size === filteredFAQs.length) {
-                    setOpenIndices(new Set());
-                  } else {
-                    setOpenIndices(
-                      new Set(filteredFAQs.map((_, index) => index))
-                    );
-                  }
-                }}
-                className="px-6 py-2 text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors"
-              >
-                {openIndices.size === filteredFAQs.length
-                  ? "Collapse All"
-                  : "Expand All"}
-              </button>
-            </div>
-          )}
-=======
-function FAQ({ faqs, title = "FAQs" }: FAQProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
-  return (
-
-    <div className="max-w-7xl mx-auto p-6">
-      <h1 className="text-4xl font-bold text-center mb-8 text-gray-900">
-        {title}
-      </h1>
-
-
-      <div className="space-y-4 hover:cursor-pointer">
-
-
-        <div className="space-y-4">
-
-          {faqs.map((faq, index) => (
-            <div
-              key={index}
-              className="border p-3  focus:outline-none  border-gray-200 hover:border-blue-900 rounded-lg bg-white shadow-sm overflow-hidden transition-all duration-200 hover:shadow-md"
+        {filteredFAQs.length > 3 && (
+          <div className="mt-8 text-center">
+            <button
+              onClick={() => {
+                if (openIndices.size === filteredFAQs.length) {
+                  setOpenIndices(new Set());
+                } else {
+                  setOpenIndices(
+                    new Set(filteredFAQs.map((_, index) => index))
+                  );
+                }
+              }}
+              className="px-6 py-2 text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors"
             >
-              <button
-                onClick={() => toggleFAQ(index)}
-                className="w-full hover:cursor-pointer  px-6 py-5 text-left flex justify-between items-center "
-                aria-expanded={openIndex === index}
-              >
-                <span className="text-2xl font-medium hover:text-blue-900 text-gray-900 pr-4">
-                  {faq.question}
-                </span>
-                <div className="flex-shrink-0">
-                  <div className="relative w-6 h-6">
-                    <div
-                      className={`absolute inset-0 transition-transform duration-500 ease-out ${openIndex === index ? 'rotate-45' : 'rotate-0'}`}
-                    >
-                      <div className="w-6 h-6 border-2 border-gray-400 rounded-full flex items-center justify-center">
-                        <div className="w-3 h-0.5 bg-gray-400"></div>
-                        <div
-                          className={`absolute w-0.5 h-3 bg-gray-400 transition-opacity duration-500 ease-out ${openIndex === index ? 'opacity-0' : 'opacity-100'}`}
-                        ></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </button>
-
-              <div
-                className={`transition-all duration-500 ease-out ${openIndex === index
-                  ? 'max-h-96 opacity-100 pb-5'
-                  : 'max-h-0 opacity-0 pb-0'} overflow-hidden`}
-              >
-                <div className="px-6">
-                  <div className="text-gray-700 leading-relaxed">
-                    {faq.answer}
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
-        </div>
+              {openIndices.size === filteredFAQs.length
+                ? "Collapse All"
+                : "Expand All"}
+            </button>
+          </div>
+        )}
       </div>
-    </div>
-
+    </>
   );
 }
 

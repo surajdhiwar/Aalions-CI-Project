@@ -71,11 +71,11 @@ export default function ContactFormSection() {
                 <div className="hidden lg:flex flex-1 p-8 xl:p-12 justify-center">
                     <div className="relative w-full max-w-md">
                         <Image
-<<<<<<< HEAD
-                            src="/"
-=======
+
+                           
+
                             src="/study-abroad-home/graduation-girls.jpg"
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
+
                             alt="Happy graduates in graduation caps"
                             width={500}
                             height={600}
