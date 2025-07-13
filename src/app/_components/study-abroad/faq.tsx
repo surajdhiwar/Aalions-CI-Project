@@ -94,53 +94,16 @@ function FAQ({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-<<<<<<< HEAD
       <div className="max-w-7xl mx-auto p-6">
         <div className={`max-w-4xl mx-auto p-6 ${className}`}>
           <header className="mb-8 text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-2">{title}</h1>
+            <h1 className="text-4xl font-bold text-gray-900 mb-2">
+              {title}
+            </h1>
             {faqs.length > 0 && (
               <p className="text-gray-600">
                 {filteredFAQs.length} of {faqs.length} questions
               </p>
-=======
-      
-      <div className={`max-w-4xl mx-auto p-6 ${className}`}>
-        <header className="mb-8 text-center">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">
-            {title}
-          </h1>
-          {faqs.length > 0 && (
-            <p className="text-gray-600">
-              {filteredFAQs.length} of {faqs.length} questions
-            </p>
-          )}
-        </header>
-
-        {/* Search and Filter Controls */}
-        {(searchable || categories.length > 0) && (
-          <div className="mb-8 space-y-4">
-            {searchable && (
-              <div className="relative">
-                <input
-                  type="text"
-                  placeholder="Search questions..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200"
-                  aria-label="Search FAQ questions"
-                />
-                {searchTerm && (
-                  <button
-                    onClick={clearSearch}
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
-                    aria-label="Clear search"
-                  >
-                    ✕
-                  </button>
-                )}
-              </div>
->>>>>>> c4d688e7af02ca7db5f5aa627a1b3629fdaf6055
             )}
           </header>
 

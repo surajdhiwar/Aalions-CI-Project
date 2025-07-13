@@ -82,35 +82,28 @@ const YourJourney: React.FC<JourneyHeroProps> = ({
                         stroke="currentColor"
                         viewBox="0 0 24 24"
                       >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M17 8l4 4m0 0l-4 4m4-4H3"
+                        />
                       </svg>
                     </span>
                   </button>
                 </div>
 
-                {/* Social icons stay unchanged */}
-                {/* ... (your social icon JSX remains untouched here) */}
+                {/* Social icons can go here if you want */}
+                {/* Example placeholder */}
+                {/* <div className="flex gap-4 mt-4">
+                  <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+                  ...
+                </div> */}
               </div>
             </div>
           </div>
         </div>
 
-<<<<<<< HEAD
-
-{/* Girl Image - Desktop */}
-<div className="absolute top-0 z-20 hidden lg:block" 
-     style={{ 
-       left: '70%', 
-       transform: 'translate(-45%, -10%)',
-       filter: 'drop-shadow(0 15px 10px rgba(0, 0, 0, 0.25))'
-     }}>
-  <img 
-    src={girlImageSrc}
-    alt="Student with globe"
-    className="w-[550px] h-[470px] object-contain animate-float -mt-10"
-  />
-</div>
-=======
         {/* Girl Image - Desktop */}
         <div
           className="absolute top-0 z-20 hidden lg:block"
@@ -126,7 +119,6 @@ const YourJourney: React.FC<JourneyHeroProps> = ({
             className="w-[550px] h-[470px] object-contain animate-float -mt-10"
           />
         </div>
->>>>>>> c4d688e7af02ca7db5f5aa627a1b3629fdaf6055
 
         {/* Mobile Image - Centered below content */}
         <div className="flex justify-center lg:hidden mt-6 z-20">

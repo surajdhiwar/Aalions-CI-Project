@@ -7,15 +7,9 @@ export default function SpainHeroSection({
   onFreeConsultClick: () => void;
 }) {
   return (
-
-    <section className="relative bg-gradient-to-br from-white via-red-50 to-green-300">
-      {/* -------- Hero -------- */}
-      <div className="max-w-7xl mx-auto px-4 pt-16 pb-0 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-        {/* Text */}
-
     <section className="relative bg-white">
       <div className="max-w-7xl mx-auto px-4 py-16 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-
+        {/* Text */}
         <div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-light leading-snug text-black">
             <span className="relative font-bold">
@@ -55,6 +49,7 @@ export default function SpainHeroSection({
     </section>
   );
 }
+
 function StatItem({ value, label }: { value: string; label: string }) {
   return (
     <div className="w-full sm:w-auto flex-1 py-4 px-4 sm:px-6">

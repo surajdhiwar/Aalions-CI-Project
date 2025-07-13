@@ -26,25 +26,17 @@ const navItems = [
     label: "Courses",
     icon: BookOpen,
     dropdown: [
-<<<<<<< HEAD
       { label: "Special Classes", href: "/special-classes" },
       { label: "IELTS Classes", href: "/what-is-ielts" },
       {
         label: "Spoken English",
         dropdown: [
-=======
-
-
-      { label: "Special Classes", href: "special-classes" },
-      { label: "IELTS Classes", href: "/what-is-ielts" },
->>>>>>> c4d688e7af02ca7db5f5aa627a1b3629fdaf6055
           {
             label: "English Courses",
             dropdown: [
               { label: "English Foundation Personal", href: "/english-foundation-course" },
               { label: "English Business Personal", href: "/english-business-course" },
               { label: "English Advanced Personal", href: "/english-advanced-course" },
-<<<<<<< HEAD
               { label: "Soft Skills Personal Training", href: "/soft-skills-personal-training" },
               { label: "Corporate Training English", href: "/corporate-training-english" },
             ],
@@ -61,42 +53,6 @@ const navItems = [
   { label: "Fees", href: "/fees", icon: FileText },
   { label: "JOC", href: "/joc-page", icon: GraduationCap },
   { label: "Study Abroad", href: "/study-abroad", isButton: true, icon: Globe },
-=======
-              { label: "Soft Skills Personal Training", href: "/" },
-              { label: "Corporate Training English", href: "/" },
-            ],
-          },
-      { label: "OET Classes", href: "/oet-classes" },
-      { label: "Foreign Languages", href: "/foreign-languages" },
-      { label: "Kids Courses (Languages)", href: "/kids_courses" },
-      { label: "Online Mock Tests", href: "/" },
-
-
-
-    ],
-  },
-  {
-    label: "Book Demo",
-    href: "/book-demo",
-    isButton: true,
-    icon: CalendarCheck,
-  },
-  { label: "Fees", href: "/fees", icon: FileText },
-
-  { label: "JOC", href: "/joc-page", icon: GraduationCap },
-
-
- 
-
-
-  {
-    label: "Study Abroad", href: "/study-abroad", isButton: true,
-    icon: Globe,
-
-
-
-  },
->>>>>>> c4d688e7af02ca7db5f5aa627a1b3629fdaf6055
   {
     label: "About CI",
     icon: Info,
@@ -104,17 +60,9 @@ const navItems = [
       { label: "About Us", href: "/about_us" },
       { label: "Careers", href: "/career" },
       { label: "Community", href: "/community" },
-<<<<<<< HEAD
       { label: "Contact Us", href: "/contact-us" },
       { label: "Terms of Service", href: "/terms-of-service" },
       { label: "Privacy Policy", href: "/privacy-policy" },
-=======
-      { label: "Contact us", href: "/contact_us" },
-      { label: "Terms of Service", href: "/term_of_service" },
-      { label: "Privacy Policy", href: "/privecy_policy" },
-
-
->>>>>>> c4d688e7af02ca7db5f5aa627a1b3629fdaf6055
     ],
   },
 ];
@@ -216,9 +164,7 @@ const DropdownMenu = ({
 
   return (
     <div
-      className={`absolute ${
-        level === 0 ? "left-0 top-full mt-1" : "left-full top-0 ml-1"
-      } min-w-[220px] bg-white border border-gray-200 rounded-lg shadow-xl opacity-100 visible transition-all duration-200 ease-in-out`}
+      className={`absolute ${level === 0 ? "left-0 top-full mt-1" : "left-full top-0 ml-1"} min-w-[220px] bg-white border border-gray-200 rounded-lg shadow-xl opacity-100 visible transition-all duration-200 ease-in-out`}
       style={{ zIndex: 1000 + level * 10 }}
       onMouseLeave={handleMouseLeave}
     >
@@ -292,9 +238,7 @@ const NavigationItem = ({ item, closeMenu }: { item: any; closeMenu?: () => void
           {item.label}
           <ChevronDown className={`ml-1 transition-transform duration-200 ${isHovered ? "rotate-180" : ""}`} size={14} />
         </button>
-        {isHovered && (
-          <DropdownMenu items={item.dropdown} closeMenu={closeMenu} isVisible />
-        )}
+        {isHovered && <DropdownMenu items={item.dropdown} closeMenu={closeMenu} isVisible />}
       </div>
     );
   }
@@ -353,9 +297,7 @@ export default function Navigation() {
 
   return (
     <nav
-      className={`sticky top-0 z-50 w-full ${
-        isScrolled ? "bg-white shadow" : "bg-white/90"
-      }`}
+      className={`sticky top-0 z-50 w-full ${isScrolled ? "bg-white shadow" : "bg-white/90"}`}
     >
       <div className="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
         <Link href="/" className="hover:opacity-90 transition-opacity">
@@ -423,8 +365,4 @@ export default function Navigation() {
       )}
     </nav>
   );
-<<<<<<< HEAD
 }
-=======
-};
->>>>>>> c4d688e7af02ca7db5f5aa627a1b3629fdaf6055
