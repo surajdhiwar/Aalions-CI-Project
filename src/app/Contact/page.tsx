@@ -5,17 +5,19 @@ import OurLocationSection from './OurLocationSection'
 import Navigation from '../_components/navigation1'
 import YourJourney from '../_components/study-abroad/your-journey'
 import Footer from '../_components/footer1'
+import GetStartedBanner from '../_components/study-abroad/study-mauritius/GetStartedBanner'
 
 
 const page = () => {
   return (
-   <>
-    <Navigation />
-    <ContactForm />
-    <OurLocationSection />  
-    <YourJourney />
-    <Footer />
-   </>
+    <>
+      <Navigation />
+      <ContactForm />
+      <OurLocationSection />
+      <YourJourney />
+      <Footer />
+    </>
+
   )
 }
 

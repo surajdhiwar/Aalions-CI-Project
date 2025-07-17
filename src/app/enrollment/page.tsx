@@ -54,7 +54,9 @@ const EnrollForm: React.FC = () => {
     if (!isValid) return;
 
     try {
-      const response = await fetch("http://localhost:5050/api/enroll", {
+
+      const response = await fetch("http://localhost:5000/api/enroll", {
+
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

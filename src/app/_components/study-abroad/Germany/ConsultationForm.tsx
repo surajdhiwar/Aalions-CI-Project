@@ -1,5 +1,3 @@
-
-
 'use client';
 
 import { useState } from 'react';
@@ -31,7 +29,7 @@ export default function MultiStepConsultationForm({ show, onClose }: Props) {
     const [branch, setBranch] = useState('');
     const [consent, setConsent] = useState(true);
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
         const data = {
             selectedCountry,
             selectedIntake,
@@ -44,8 +42,26 @@ export default function MultiStepConsultationForm({ show, onClose }: Props) {
             branch,
             consent,
         };
-        alert('Form submitted successfully!\n' + JSON.stringify(data, null, 2));
-        onClose();
+
+        try {
+            const res = await fetch("http://localhost:5000/api/consultation/submit", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(data),
+            });
+
+            if (res.ok) {
+                alert("Form submitted successfully!");
+                onClose();
+            } else {
+                const errorData = await res.json();
+                alert("Failed to submit: " + (errorData.message || "Unknown error"));
+            }
+        } catch (err: any) {
+            alert("Network error: " + err.message);
+        }
     };
 
     if (!show) return null;
@@ -132,7 +148,12 @@ export default function MultiStepConsultationForm({ show, onClose }: Props) {
                                 </button>
                             ))}
                         </div>
-                        <button onClick={() => setStep(2)} className="mt-2 px-6 py-2 bg-blue-700 text-white rounded-full">Back</button>
+                        <button
+                            onClick={() => setStep(2)}
+                            className="mt-2 px-6 py-2 bg-blue-700 text-white rounded-full"
+                        >
+                            Back
+                        </button>
                     </>
                 )}
 
@@ -215,7 +236,8 @@ export default function MultiStepConsultationForm({ show, onClose }: Props) {
                                 onChange={() => setConsent(!consent)}
                             />
                             <span className="whitespace-nowrap text-sm">
-                                I consent to be contacted via Calls, WhatsApp, Email.</span>
+                                I consent to be contacted via Calls, WhatsApp, Email.
+                            </span>
                         </label>
                         <div className="flex justify-between">
                             <button onClick={() => setStep(5)} className="bg-gray-200 px-6 py-2 rounded-lg">Back</button>

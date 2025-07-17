@@ -400,13 +400,12 @@ export default function BookingSystem() {
         <button
           key={day}
           onClick={() => isAvailable && handleDateSelect(dateStr)}
-          className={`w-8 h-8 md:w-10 md:h-10 rounded text-sm ${
-            isSelected
+          className={`w-8 h-8 md:w-10 md:h-10 rounded text-sm ${isSelected
               ? "bg-blue-500 text-white"
               : isAvailable
                 ? "bg-green-100 text-green-800 hover:bg-green-200"
                 : "text-gray-400 hover:bg-gray-100"
-          }`}
+            }`}
           disabled={!isAvailable}
         >
           {day}
@@ -419,12 +418,12 @@ export default function BookingSystem() {
 
   const filteredCourses = selectedCategory
     ? courses.filter((course) => {
-        if (selectedCategory === "ielts") return course.category === "IELTS Preparation"
-        if (selectedCategory === "spoken") return course.category === "Spoken English"
-        if (selectedCategory === "foreign") return course.category === "Foreign Language"
-        if (selectedCategory === "kids") return course.category === "Kids Classes"
-        return false
-      })
+      if (selectedCategory === "ielts") return course.category === "IELTS Preparation"
+      if (selectedCategory === "spoken") return course.category === "Spoken English"
+      if (selectedCategory === "foreign") return course.category === "Foreign Language"
+      if (selectedCategory === "kids") return course.category === "Kids Classes"
+      return false
+    })
     : courses
 
   const formatDate = (dateString: string) => {
