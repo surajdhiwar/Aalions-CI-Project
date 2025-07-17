@@ -1,30 +1,33 @@
 "use client";
-
 import Image from "next/image";
 import { motion } from "framer-motion";
-
+import Link from "next/link";
 const steps = [
   {
     title: "Career Counseling",
     description:
       "Career counseling, also known as career guidance or career coaching, is a process that assists individuals in making informed decisions about their career development and future employment opportunities.",
     image: "/careerimages.jpg",
+    link:"/career-counseling"
   },
   {
     title: "Partnered Universities",
     description:
       "Edwise has partnered with 900+ universities worldwide, and our expert counselors offer personalized advice based on the student's academic background, personal interests, and financial situation.",
     image: "/partnerimage.jpg",
+    link:"/study-abroad/partnered-universities",
   },
   {
     title: "Scholarships",
     description:
       "Scholarships are a valuable form of financial aid for international students, awarded based on various criteria. They are aimed to assist students with limited means in obtaining a good education. Scholarship amounts can vary greatly, covering partial to full tuition, room, board, and travel expenses.",
     image: "/scholarshipimages.jpg",
+    link:"/study-abroad/scholarship"
   },
 ];
 
 export default function VisaSteps() {
+  
   return (
     <section className="relative max-w-6xl mx-auto px-2 py-10">
       <div className="flex flex-col relative z-10">
@@ -71,12 +74,15 @@ export default function VisaSteps() {
                 <p className="text-gray-700 leading-relaxed mb-4">
                   {step.description}
                 </p>
-                <button
+              
+      
+                <Link
                   className="px-5 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-300"
-                  onClick={() => alert(`More info about ${step.title}`)} 
+                 href={step.link}
                 >
                   Know More
-                </button>
+                </Link>
+                
               </motion.div>
             </div>
           </div>
