@@ -493,8 +493,6 @@ const LanguageLandingPage: React.FC = () => {
             </div>
 
             <BlogPage />
-
-
             <TestimonialsSection />
             <div className="bg-gray-50 py-0 px-4">
                 <div className="max-w-7xl mx-auto">

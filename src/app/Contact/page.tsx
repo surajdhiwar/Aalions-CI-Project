@@ -9,13 +9,13 @@ import Footer from '../_components/footer1'
 
 const page = () => {
   return (
-   <>
-    <Navigation />
-    <ContactForm />
-    <OurLocationSection />  
-    <GetStartedBanner />
-    <Footer />
-   </>
+    <>
+      <Navigation />
+      <ContactForm />
+      <OurLocationSection />
+      <GetStartedBanner />
+      <Footer />
+    </>
   )
 }
 

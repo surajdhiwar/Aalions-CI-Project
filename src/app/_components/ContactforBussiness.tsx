@@ -1,5 +1,6 @@
 'use client'
-
+import { error } from "console";
+import { set } from "date-fns";
 import React, { use, type ChangeEvent, type FormEvent } from "react"
 import { useState } from "react"
 
@@ -55,7 +56,11 @@ const BusinessForm = () => {
 
         if (!formData.course) newErrors.course = 'Please select a course';
         if (!formData.name.trim()) newErrors.name = 'Please enter your name';
-        if (!formData.phone.trim()) newErrors.phone = 'Please enter your phone number';
+        if (!formData.phone.trim()) {
+            newErrors.phone = 'Please enter your phone number';
+        } else if (!/^\d{10}$/.test(formData.phone)) {
+            newErrors.phone = 'Phone number must be exactly 10 digits';
+        }
         if (!formData.email.trim()) {
             newErrors.email = 'Email is required';
         } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
@@ -66,13 +71,40 @@ const BusinessForm = () => {
         return Object.keys(newErrors).length === 0;
     }
 
-    const handleSubmit = (e: FormEvent) => {
+    const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
         if (validateForm()) {
-            console.log('Form submitted:', formData);
-            setIsSubmitted(true);
+
+            try {
+                const response = await fetch("http://localhost:5000/api/enquiry", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(formData)
+                })
+
+                if (!response.ok) {
+                    throw new Error("Faild to submit form")
+                }
+                const result = await response.json()
+                console.log('Form submitted:', result);
+                setIsSubmitted(true)
+            } catch (error) {
+                console.error("Error submitting form:", error);
+
+            }
         }
     }
+
+
+    // const handleSubmit = (e: FormEvent) => {
+    //     e.preventDefault();
+    //     if (validateForm()) {
+    //         console.log('Form submitted:', formData);
+    //         setIsSubmitted(true);
+    //     }
+    // }
     if (isSubmitted) {
         return (
             <div className="max-w-2xl mx-auto p-6 bg-white rounded-lg shadow-md">

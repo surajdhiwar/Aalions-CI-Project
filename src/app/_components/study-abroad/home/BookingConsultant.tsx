@@ -92,17 +92,22 @@ const BookingConsultation = ({ onClose }: BookingConsultationProps) => {
         setIsSubmitting(true);
 
         try {
-            const res = await fetch('http://localhost:5000/api/booking', {
-                method: 'POST',
+            const res = await fetch("http://localhost:5000/api/virtualbooking", {
+                method: "POST",
                 headers: {
-                    'Content-Type': 'application/json',
+                    "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
-                    ...formData,
+                    firstName: formData.firstName,
+                    lastName: formData.lastName,
+                    email: formData.email,
+                    guests: formData.guests,
+                    acceptCommunications: formData.acceptCommunications,
                     selectedDate,
-                    selectedTime
+                    selectedTime,
                 }),
             });
+
 
             if (!res.ok) throw new Error('Booking failed');
 
