@@ -1,5 +1,4 @@
 "use client"
-
 import { useState, useEffect } from "react"
 import { Button } from "../../components/ui/button"
 import { Card, CardContent } from "../../components/ui/card"
@@ -11,6 +10,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, FileText, Plus, Calendar, Printer
 import { Avatar, AvatarFallback } from "../../components/ui/avatar"
 import { Alert, AlertDescription } from "../../components/ui/alert"
 import { useQRCode } from "../../hooks/qr-code"
+
 
 interface Course {
   id: string
@@ -38,148 +38,100 @@ interface UserInfo {
 }
 
 interface BookingItem {
-  id: string
+  id?: string
   course: Course
   date: string
   timeSlot: TimeSlot
   userInfo: UserInfo
+  confirmationCode?: string
+  timezone?: string
+  createdAt?: string
 }
 
-// Sample data
-const courses: Course[] = [
+const BASE_API_URL = "/api/book-demo"
+
+// Generate confirmation code function
+const generateConfirmationCode = (): string => {
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+  let result = ""
+  for (let i = 0; i < 8; i++) {
+    result += chars.charAt(Math.floor(Math.random() * chars.length))
+  }
+  return result
+}
+
+// Fallback data if API fails
+const defaultCourses: Course[] = [
   {
     id: "french",
     name: "French Classes",
-    description:
-      "French is an official language in 29 countries across multiple continents. French is also one of six official languages used in the United Nations.",
+    description: "French is an official language in 29 countries across multiple continents.",
     price: 0,
     category: "Foreign Language",
   },
   {
     id: "german",
     name: "German Classes",
-    description:
-      "German is one of the major languages of the world. It is the most spoken native language within the European Union.",
+    description: "German is one of the major languages of the world.",
     price: 0,
     category: "Foreign Language",
   },
   {
     id: "spanish",
     name: "Spanish Classes",
-    description:
-      "As a Romance language, Spanish is a descendant of Latin and has one of the smaller degrees of difference from it",
+    description: "Spanish is a descendant of Latin.",
     price: 0,
     category: "Foreign Language",
   },
   {
     id: "spoken-english-group",
     name: "Spoken English Group Classes",
-    description:
-      "Learn spoken English in group classes with expert trainers certified by British Council and Cambridge. Join the course to remove your hesitation of public speaking",
+    description: "Learn spoken English in group classes with expert trainers.",
     price: 0,
     category: "Spoken English",
   },
   {
     id: "spoken-english-personal",
     name: "Spoken English Personal Training",
-    description:
-      "If you want more personalised classes to improve your communication skills in English you can join National Institute of Language's spoken English personal training sessions.",
+    description: "Personalized classes to improve communication skills.",
     price: 0,
     category: "Spoken English",
   },
   {
     id: "business-english",
     name: "Business English-Advanced",
-    description:
-      "If you are looking to improve your communication skills for Business Communication this is the best course for you.",
+    description: "Improve communication skills for Business Communication.",
     price: 0,
     category: "Spoken English",
   },
   {
     id: "ielts-academic",
     name: "IELTS Academic",
-    description:
-      "Study at a university or college at undergraduate or postgraduate level. IELTS Academic is for people planning to study in higher education. Or, for example, if you seek professional registration. This test assesses if you're ready to begin studying or training where English is the language used.",
+    description: "For people planning to study in higher education.",
     price: 0,
     category: "IELTS Preparation",
   },
   {
     id: "ielts-general",
     name: "IELTS General",
-    description:
-      "IELTS General Training measures English language proficiency in a practical, everyday context. The tasks and tests reflect both workplace and social situations.",
+    description: "Measures English language proficiency in everyday context.",
     price: 0,
     category: "IELTS Preparation",
   },
   {
     id: "kids-service",
     name: "Spoken English Classes",
-    description:
-      "If you want to give your child experience of communicating with a group of people while participating in learning activities, this is the best platform to do that.",
+    description: "For kids to experience communicating in groups.",
     price: 0,
     category: "Kids Classes",
   },
 ]
 
-const categories = [
-  {
-    id: "ielts",
-    name: "IELTS Preparation",
-    services: 2,
-    image: "../home/book-demo-images/ielts.jpg?height=40&width=40",
-  },
-  {
-    id: "spoken",
-    name: "Spoken English",
-    services: 3,
-    image: "../home/book-demo-images/spoken-english.webp?height=40&width=40",
-  },
-  { id: "kids", name: "Kids Classes", services: 1, image: "../home/book-demo-images/kids.jpg?height=40&width=40" },
-  { id: "foreign", name: "Foreign Language", services: 3, image: "../home/book-demo-images/fl.jpg?height=40&width=40" },
-]
-
-const timeSlots: TimeSlot[] = [
+const defaultTimeSlots: TimeSlot[] = [
   { id: "morning", time: "11:00 am - 12:00 pm", available: true },
   { id: "afternoon", time: "04:00 pm - 05:00 pm", available: true },
   { id: "evening", time: "08:00 pm - 09:00 pm", available: true },
 ]
-
-// Generate a random confirmation code
-const generateConfirmationCode = () => {
-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-  let result = ""
-  for (let i = 0; i < 7; i++) {
-    result += chars.charAt(Math.floor(Math.random() * chars.length))
-  }
-  return result
-}
-
-const generateGoogleCalendarLink = (date: string, timeSlot: TimeSlot, course: Course, timezone: string) => {
-  const startDate = new Date(
-    date + "T" + (timeSlot?.time?.split(" - ")[0]?.replace(" am", ":00").replace(" pm", ":00") || "")
-  )
-  if (timeSlot.time.includes("pm") && !timeSlot.time.includes("12:")) {
-    startDate.setHours(startDate.getHours() + 12)
-  }
-
-  const endDate = new Date(startDate)
-  endDate.setHours(endDate.getHours() + 1) // 1 hour duration
-
-  const formatDate = (date: Date) => {
-    return date.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z"
-  }
-
-  const params = new URLSearchParams({
-    action: "TEMPLATE",
-    text: `${course.name} - Demo Class`,
-    dates: `${formatDate(startDate)}/${formatDate(endDate)}`,
-    details: `Demo class for ${course.name}. ${course.description}`,
-    location: "Online Meeting",
-    ctz: timezone,
-  })
-
-  return `https://calendar.google.com/calendar/render?${params.toString()}`
-}
 
 export default function BookingSystem() {
   const [timezones, setTimezones] = useState<string[]>([])
@@ -187,7 +139,7 @@ export default function BookingSystem() {
   const [isLoadingTimezones, setIsLoadingTimezones] = useState(false)
   const [step, setStep] = useState(1)
   const [selectedCategory, setSelectedCategory] = useState<string>("")
-  const [currentMonth, setCurrentMonth] = useState(new Date(2025, 5)) // June 2025
+  const [currentMonth, setCurrentMonth] = useState(new Date())
   const [selectedDate, setSelectedDate] = useState<string>("")
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [confirmationCode, setConfirmationCode] = useState("")
@@ -207,10 +159,99 @@ export default function BookingSystem() {
       comments: "",
       language: "I prefer Hindi-English Mixed",
     },
+    timezone: "Asia/Kolkata",
   })
   const [calendarLink, setCalendarLink] = useState<string>("")
+  const [courses, setCourses] = useState<Course[]>(defaultCourses)
+  const [timeSlots, setTimeSlots] = useState<TimeSlot[]>(defaultTimeSlots)
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  // Add useEffect to fetch timezones
+  const categories = [
+    {
+      id: "ielts",
+      name: "IELTS Preparation",
+      services: 2,
+      image: "../home/book-demo-images/ielts.jpg?height=40&width=40",
+    },
+    {
+      id: "spoken",
+      name: "Spoken English",
+      services: 3,
+      image: "../home/book-demo-images/spoken-english.webp?height=40&width=40",
+    },
+    {
+      id: "kids",
+      name: "Kids Classes",
+      services: 1,
+      image: "../home/book-demo-images/kids.jpg?height=40&width=40",
+    },
+    {
+      id: "foreign",
+      name: "Foreign Language",
+      services: 3,
+      image: "../home/book-demo-images/fl.jpg?height=40&width=40",
+    },
+  ]
+
+  // Fetch initial data
+  useEffect(() => {
+    const fetchInitialData = async () => {
+      try {
+        // Try to fetch courses from API
+        try {
+          const coursesRes = await fetch(`${BASE_API_URL}/courses`)
+          if (coursesRes.ok) {
+            const coursesData = await coursesRes.json()
+            setCourses(coursesData)
+          }
+        } catch (error) {
+          console.error("Failed to fetch courses:", error)
+        }
+
+        // Fetch timezones
+        setIsLoadingTimezones(true)
+        try {
+          const timezonesRes = await fetch(`${BASE_API_URL}/timezones`)
+          if (timezonesRes.ok) {
+            const timezonesData = await timezonesRes.json()
+            setTimezones(timezonesData)
+          } else {
+            throw new Error("Failed to fetch timezones")
+          }
+        } catch (error) {
+          console.error("Failed to fetch timezones:", error)
+          setTimezones(["Asia/Kolkata", "UTC", "America/New_York", "Europe/London"])
+        }
+      } finally {
+        setIsLoadingTimezones(false)
+      }
+    }
+
+    fetchInitialData()
+  }, [])
+
+  // Fetch time slots when date is selected
+  useEffect(() => {
+    if (selectedDate) {
+      const fetchTimeSlots = async () => {
+        try {
+          const res = await fetch(`${BASE_API_URL}/timeslots/${selectedDate}`)
+          if (res.ok) {
+            const data = await res.json()
+            setTimeSlots(data)
+          } else {
+            throw new Error("Failed to fetch timeslots")
+          }
+        } catch (error) {
+          console.error("Failed to fetch time slots:", error)
+          setTimeSlots(defaultTimeSlots)
+        }
+      }
+      fetchTimeSlots()
+    }
+  }, [selectedDate])
+
+  // Generate calendar link when on confirmation step
   useEffect(() => {
     if (step === 7 && currentBooking.date && currentBooking.timeSlot && currentBooking.course) {
       const link = generateGoogleCalendarLink(
@@ -222,27 +263,33 @@ export default function BookingSystem() {
       setCalendarLink(link)
     }
   }, [step, currentBooking, selectedTimezone])
-
   const { qrCode, loading: qrLoading } = useQRCode(calendarLink)
 
-  useEffect(() => {
-    const fetchTimezones = async () => {
-      setIsLoadingTimezones(true)
-      try {
-        const response = await fetch("https://timeapi.io/api/timezone/availabletimezones")
-        const data = await response.json()
-        setTimezones(data)
-      } catch (error) {
-        console.error("Failed to fetch timezones:", error)
-        // Fallback to some common timezones
-        setTimezones(["Asia/Kolkata", "Asia/Mumbai", "Asia/Delhi", "UTC", "America/New_York", "Europe/London"])
-      } finally {
-        setIsLoadingTimezones(false)
-      }
+  const generateGoogleCalendarLink = (date: string, timeSlot: TimeSlot, course: Course, timezone: string) => {
+    const startDate = new Date(
+      date + "T" + (timeSlot?.time?.split(" - ")[0]?.replace(" am", ":00").replace(" pm", ":00") || ""),
+    )
+    if (timeSlot.time.includes("pm") && !timeSlot.time.includes("12:")) {
+      startDate.setHours(startDate.getHours() + 12)
+    }
+    const endDate = new Date(startDate)
+    endDate.setHours(endDate.getHours() + 1)
+
+    const formatDate = (date: Date) => {
+      return date.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z"
     }
 
-    fetchTimezones()
-  }, [])
+    const params = new URLSearchParams({
+      action: "TEMPLATE",
+      text: `${course.name} - Demo Class`,
+      dates: `${formatDate(startDate)}/${formatDate(endDate)}`,
+      details: `Demo class for ${course.name}. ${course.description}`,
+      location: "Online Meeting",
+      ctz: timezone,
+    })
+
+    return `https://calendar.google.com/calendar/render?${params.toString()}`
+  }
 
   const validateField = (field: string, value: string): string => {
     if (field === "country" && !value) {
@@ -273,7 +320,7 @@ export default function BookingSystem() {
 
   const handleCourseSelect = (course: Course) => {
     setCurrentBooking((prev) => ({ ...prev, course }))
-    setStep(3) // Now step 3 will be country selection
+    setStep(3)
   }
 
   const handleDateSelect = (date: string) => {
@@ -285,8 +332,9 @@ export default function BookingSystem() {
       ...prev,
       date: selectedDate,
       timeSlot,
+      timezone: selectedTimezone,
     }))
-    setStep(5) // Go to personal info step
+    setStep(5)
   }
 
   const handleUserInfoChange = (field: string, value: string) => {
@@ -294,27 +342,22 @@ export default function BookingSystem() {
       ...prev,
       userInfo: { ...prev.userInfo, [field]: value },
     }))
-
-    // Clear error when user types
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: "" }))
     }
   }
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (step === 3) {
-      // Validate country field
       const countryError = validateField("country", currentBooking.userInfo.country)
       if (countryError) {
         setErrors((prev) => ({ ...prev, country: countryError }))
         return
       }
-      setStep(4) // Go from country selection to date selection
+      setStep(4)
     } else if (step === 5) {
-      // Validate user info fields
       const newErrors: Record<string, string> = {}
       const fieldsToValidate = ["firstName", "lastName", "email", "phone"]
-
       fieldsToValidate.forEach((field) => {
         const error = validateField(field, currentBooking.userInfo[field as keyof UserInfo] as string)
         if (error) {
@@ -326,23 +369,62 @@ export default function BookingSystem() {
         setErrors(newErrors)
         return
       }
-
-      setStep(6) // Go to verification step
+      setStep(6)
     } else if (step === 6) {
-      // Generate confirmation code and move to confirmation step
-      const code = generateConfirmationCode()
-      setConfirmationCode(code)
+      setIsSubmitting(true)
+      try {
+        const bookingData = {
+          course: currentBooking.course,
+          date: currentBooking.date,
+          timeSlot: currentBooking.timeSlot,
+          userInfo: currentBooking.userInfo,
+          timezone: selectedTimezone,
+        }
 
-      // Add booking ID
-      const bookingWithId = {
-        ...currentBooking,
-        id: Date.now().toString(),
+        console.log("Submitting booking data:", bookingData)
+
+        const response = await fetch('http://localhost:5000/api/book-demo', {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(bookingData),
+        })
+
+        console.log("Response status:", response.status)
+
+        if (!response.ok) {
+          const errorText = await response.text()
+          console.error("Error response:", errorText)
+          throw new Error(`HTTP error! status: ${response.status}`)
+        }
+
+        const savedBooking = await response.json()
+        console.log("Saved booking:", savedBooking)
+
+        setConfirmationCode(savedBooking.confirmationCode)
+        const bookingWithId = {
+          ...currentBooking,
+          id: savedBooking._id || Date.now().toString(),
+          confirmationCode: savedBooking.confirmationCode,
+        }
+        setBookings((prev) => [...prev, bookingWithId])
+        setStep(7)
+      } catch (error) {
+        console.error("Booking submission failed:", error)
+        // Fallback to client-side if API fails
+        const code = generateConfirmationCode()
+        setConfirmationCode(code)
+        const bookingWithId = {
+          ...currentBooking,
+          id: Date.now().toString(),
+          confirmationCode: code,
+        }
+        setBookings((prev) => [...prev, bookingWithId])
+        setStep(7)
+      } finally {
+        setIsSubmitting(false)
       }
-
-      // Add to bookings list
-      setBookings((prev) => [...prev, bookingWithId])
-
-      setStep(7) // Go to confirmation step
     }
   }
 
@@ -353,7 +435,6 @@ export default function BookingSystem() {
   }
 
   const handleAddMore = () => {
-    // Reset current booking but keep user info
     const userInfo = currentBooking.userInfo
     setCurrentBooking({
       id: "",
@@ -361,10 +442,11 @@ export default function BookingSystem() {
       date: "",
       timeSlot: {} as TimeSlot,
       userInfo,
+      timezone: selectedTimezone,
     })
     setSelectedCategory("")
     setSelectedDate("")
-    setStep(1) // Go back to first step
+    setStep(1)
   }
 
   const getDaysInMonth = (date: Date) => {
@@ -380,17 +462,19 @@ export default function BookingSystem() {
     const firstDay = getFirstDayOfMonth(currentMonth)
     const days = []
 
-    // Previous month days
     for (let i = 0; i < firstDay; i++) {
       const prevDate = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), -firstDay + i + 1)
       days.push(
-        <button key={`prev-${i}`} className="w-10 h-10 text-gray-400 hover:bg-gray-100 rounded" disabled>
+        <button
+          key={`prev-${i}`}
+          className="w-8 h-8 md:w-10 md:h-10 text-gray-400 hover:bg-gray-100 rounded text-sm"
+          disabled
+        >
           {prevDate.getDate()}
         </button>,
       )
     }
 
-    // Current month days
     for (let day = 1; day <= daysInMonth; day++) {
       const dateStr = `${currentMonth.getFullYear()}-${String(currentMonth.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`
       const isAvailable = day >= 11 && day <= 30 && ![21, 28].includes(day)
@@ -401,10 +485,10 @@ export default function BookingSystem() {
           key={day}
           onClick={() => isAvailable && handleDateSelect(dateStr)}
           className={`w-8 h-8 md:w-10 md:h-10 rounded text-sm ${isSelected
-              ? "bg-blue-500 text-white"
-              : isAvailable
-                ? "bg-green-100 text-green-800 hover:bg-green-200"
-                : "text-gray-400 hover:bg-gray-100"
+            ? "bg-blue-500 text-white"
+            : isAvailable
+              ? "bg-green-100 text-green-800 hover:bg-green-200"
+              : "text-gray-400 hover:bg-gray-100"
             }`}
           disabled={!isAvailable}
         >
@@ -445,11 +529,11 @@ export default function BookingSystem() {
   }
 
   return (
-    <div>
-      <div className="bg-gray-50 flex flex-col   md:flex-row m-2 md:m-30 border-2 md:border-4">
+    <div className="min-h-screen bg-gray-50">
+      <div className="flex flex-col lg:flex-row max-w-7xl mx-auto bg-white shadow-lg">
         {/* Left Sidebar */}
-        <div className="w-full md:w-80 bg-white p-4 md:p-6 shadow-md md:shadow-lg">
-          <div className="flex flex-col items-center text-center space-y-6">
+        <div className="w-full lg:w-80 bg-white p-4 lg:p-6 border-b lg:border-r lg:border-b-0">
+          <div className="flex flex-col items-center text-center space-y-4 lg:space-y-6">
             <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
               {step === 7 ? (
                 <div className="flex justify-center">
@@ -464,21 +548,21 @@ export default function BookingSystem() {
             <div>
               {step === 7 ? (
                 <>
-                  <h2 className="text-xl font-semibold">Confirmation</h2>
+                  <h2 className="text-lg lg:text-xl font-semibold">Confirmation</h2>
                   <p className="text-sm text-gray-600">
                     Your appointment has been successfully scheduled. Please retain this confirmation for your record.
                   </p>
                 </>
               ) : step === 6 ? (
                 <>
-                  <h2 className="text-xl font-semibold">Verify Details</h2>
+                  <h2 className="text-lg lg:text-xl font-semibold">Verify Details</h2>
                   <p className="text-sm text-gray-600">
                     Double check your appointment details and click submit button if everything is correct
                   </p>
                 </>
               ) : step === 5 ? (
                 <>
-                  <h2 className="text-xl font-semibold">Enter Information</h2>
+                  <h2 className="text-lg lg:text-xl font-semibold">Enter Information</h2>
                   <p className="text-sm text-gray-600">
                     Please provide your contact details(with country code in number) so we can send you a confirmation
                     and other contact info
@@ -486,13 +570,13 @@ export default function BookingSystem() {
                 </>
               ) : step === 3 ? (
                 <>
-                  <h2 className="text-xl font-semibold">Where are you from?</h2>
+                  <h2 className="text-lg lg:text-xl font-semibold">Where are you from?</h2>
                   <p className="text-sm text-gray-600">This will ensure proper communication</p>
                 </>
               ) : (
                 <>
                   <div>
-                    <h2 className="font-semibold text-3xl mb-8">Select Demo</h2>
+                    <h2 className="font-semibold text-2xl lg:text-3xl mb-4 lg:mb-8">Select Demo</h2>
                     <p className="text-sm text-gray-600 mt-2">
                       Please select a course for which you want to schedule an appointment
                     </p>
@@ -502,12 +586,11 @@ export default function BookingSystem() {
             </div>
           </div>
 
-          <div className="space-y-6 p-6 bg-gray-50 border-t mt-4">
+          <div className="space-y-4 lg:space-y-6 p-4 lg:p-6 bg-gray-50 border-t mt-4">
             <div>
               <h3 className="font-semibold mb-2">Questions?</h3>
               <p className="text-sm text-gray-600">Call +91 9569285185 for help</p>
             </div>
-
             {step >= 3 && (
               <div>
                 <Label htmlFor="timezone">Times are in:</Label>
@@ -529,11 +612,11 @@ export default function BookingSystem() {
         </div>
 
         {/* Main Content */}
-        <div className="flex-1 flex flex-col md:flex-row">
-          <div className="flex-1 p-4 md:p-8">
+        <div className="flex-1 flex flex-col lg:flex-row">
+          <div className="flex-1 p-4 lg:p-8">
             {step === 1 && (
               <div>
-                <h1 className="text-2xl font-bold mb-6 text-center">Book Free Demo</h1>
+                <h1 className="text-xl lg:text-2xl font-bold mb-6 text-center lg:text-left">Book Free Demo</h1>
                 <div className="space-y-4">
                   {categories.map((category) => (
                     <Card
@@ -541,16 +624,16 @@ export default function BookingSystem() {
                       className={`cursor-pointer transition-all hover:shadow-md`}
                       onClick={() => handleCategorySelect(category.id)}
                     >
-                      <CardContent className="flex items-center gap-2 md:gap-4 p-3 md:p-4">
+                      <CardContent className="flex items-center gap-2 lg:gap-4 p-3 lg:p-4">
                         <img
                           src={category.image || "/placeholder.svg"}
                           alt={category.name}
-                          className="w-8 h-8 md:w-10 md:h-10 rounded"
+                          className="w-8 h-8 lg:w-10 lg:h-10 rounded"
                         />
                         <div className="flex-1">
-                          <h3 className="font-semibold text-sm md:text-base">{category.name}</h3>
+                          <h3 className="font-semibold text-sm lg:text-base">{category.name}</h3>
                         </div>
-                        <span className="text-xs md:text-sm text-gray-500">{category.services} Services</span>
+                        <span className="text-xs lg:text-sm text-gray-500">{category.services} Services</span>
                       </CardContent>
                     </Card>
                   ))}
@@ -560,7 +643,7 @@ export default function BookingSystem() {
 
             {step === 2 && (
               <div>
-                <h1 className="text-2xl font-bold mb-6">Book Free Demo</h1>
+                <h1 className="text-xl lg:text-2xl font-bold mb-6">Book Free Demo</h1>
                 <div className="space-y-4">
                   {filteredCourses.map((course) => (
                     <Card
@@ -568,8 +651,8 @@ export default function BookingSystem() {
                       className={`cursor-pointer transition-all hover:shadow-md `}
                       onClick={() => handleCourseSelect(course)}
                     >
-                      <CardContent className="p-6">
-                        <h3 className="font-semibold text-lg mb-2">{course.name}</h3>
+                      <CardContent className="p-4 lg:p-6">
+                        <h3 className="font-semibold text-base lg:text-lg mb-2">{course.name}</h3>
                         <p className="text-gray-600 text-sm">{course.description}</p>
                       </CardContent>
                     </Card>
@@ -584,14 +667,13 @@ export default function BookingSystem() {
 
             {step === 3 && (
               <div>
-                <h1 className="text-2xl font-bold mb-2">Your country of current residence</h1>
+                <h1 className="text-xl lg:text-2xl font-bold mb-2">Your country of current residence</h1>
                 <p className="text-gray-600 mb-6">This will ensure proper communication</p>
-
-                <div className="bg-white rounded-lg p-6 space-y-4">
+                <div className="bg-white rounded-lg p-4 lg:p-6 space-y-4">
                   <div>
                     <Label htmlFor="country">Country of current residence (Eg. India)</Label>
                     {errors.country && (
-                      <Alert className="mb-4  bg-red-50 text-red-800 border-red-200">
+                      <Alert className="mb-4 bg-red-50 text-red-800 border-red-200">
                         <AlertDescription>{errors.country}</AlertDescription>
                       </Alert>
                     )}
@@ -603,7 +685,6 @@ export default function BookingSystem() {
                       className={errors.country ? "border-red-500" : ""}
                     />
                   </div>
-
                   <div>
                     <Label htmlFor="whatsapp" className="mb-2">
                       WhatsApp Number (For meeting link sharing) Leave blank if both numbers are same.
@@ -616,17 +697,12 @@ export default function BookingSystem() {
                     />
                   </div>
                 </div>
-
-                <div className="flex justify-between mt-4 md:mt-6">
-                  <Button
-                    variant="ghost"
-                    className="flex items-center gap-1 md:gap-2 text-sm md:text-base"
-                    onClick={handleBack}
-                  >
-                    <ArrowLeft className="w-3 h-3 md:w-4 md:h-4" />
+                <div className="flex flex-col sm:flex-row justify-between gap-4 mt-6">
+                  <Button variant="ghost" className="flex items-center gap-2 text-sm lg:text-base" onClick={handleBack}>
+                    <ArrowLeft className="w-4 h-4" />
                     Back
                   </Button>
-                  <Button className="text-sm md:text-base" onClick={handleNext}>
+                  <Button className="text-sm lg:text-base" onClick={handleNext}>
                     Next →
                   </Button>
                 </div>
@@ -635,10 +711,10 @@ export default function BookingSystem() {
 
             {step === 4 && (
               <div>
-                <h1 className="text-2xl font-bold mb-6">Date & Time Selection</h1>
-                <div className="bg-white rounded-lg p-6">
+                <h1 className="text-xl lg:text-2xl font-bold mb-6">Date & Time Selection</h1>
+                <div className="bg-white rounded-lg p-4 lg:p-6">
                   <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-lg font-semibold">
+                    <h2 className="text-base lg:text-lg font-semibold">
                       {currentMonth.toLocaleDateString("en-US", { month: "long", year: "numeric" })}
                     </h2>
                     <div className="flex gap-2">
@@ -662,20 +738,17 @@ export default function BookingSystem() {
                       </Button>
                     </div>
                   </div>
-
                   <div className="grid grid-cols-7 gap-1 mb-4">
                     {["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"].map((day) => (
-                      <div key={day} className="text-center text-xs md:text-sm font-medium text-gray-500 p-1 md:p-2">
+                      <div key={day} className="text-center text-xs lg:text-sm font-medium text-gray-500 p-1 lg:p-2">
                         {day}
                       </div>
                     ))}
                   </div>
-
                   <div className="grid grid-cols-7 gap-1 mb-6">{renderCalendar()}</div>
-
                   {selectedDate && (
                     <div className="border-t pt-6">
-                      <h3 className="text-lg font-semibold mb-4">
+                      <h3 className="text-base lg:text-lg font-semibold mb-4">
                         Pick a slot for{" "}
                         {new Date(selectedDate).toLocaleDateString("en-US", {
                           day: "numeric",
@@ -683,11 +756,11 @@ export default function BookingSystem() {
                         })}
                       </h3>
                       <p className="text-sm text-gray-600 mb-4">TIMEZONE: {selectedTimezone.toUpperCase()}</p>
-                      <div className="flex flex-wrap gap-2 md:gap-3">
+                      <div className="flex flex-wrap gap-2 lg:gap-3">
                         {timeSlots.map((slot) => (
                           <Button
                             key={slot.id}
-                            className={`text-xs md:text-sm `}
+                            className={`text-xs lg:text-sm `}
                             onClick={() => handleTimeSlotSelect(slot)}
                           >
                             {slot.time}
@@ -706,21 +779,20 @@ export default function BookingSystem() {
 
             {step === 5 && (
               <div>
-                <h1 className="text-2xl font-bold mb-6">Your Information</h1>
+                <h1 className="text-xl lg:text-2xl font-bold mb-6">Your Information</h1>
                 <div className="flex items-center mb-4">
                   <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <button className="bg-blue-100 text-blue-600 px-4 py-2 rounded-md font-medium">
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2">
+                      <button className="bg-blue-100 text-blue-600 px-4 py-2 rounded-md font-medium text-sm">
                         Contact Information
                       </button>
-                      <span className="text-gray-400">Not You?</span>
-                      <button className="text-blue-600">Logout</button>
+                      <span className="text-gray-400 text-sm">Not You?</span>
+                      <button className="text-blue-600 text-sm">Logout</button>
                     </div>
                   </div>
                 </div>
-
-                <div className="bg-white rounded-lg p-6 space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="bg-white rounded-lg p-4 lg:p-6 space-y-4">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <div>
                       <Label htmlFor="firstName">First Name</Label>
                       {errors.firstName && (
@@ -752,8 +824,7 @@ export default function BookingSystem() {
                       />
                     </div>
                   </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <div>
                       <Label htmlFor="phone">Phone Number</Label>
                       {errors.phone && (
@@ -762,7 +833,9 @@ export default function BookingSystem() {
                         </Alert>
                       )}
                       <div className="flex">
-                        <div className="flex items-center px-3 border border-r-0 rounded-l bg-gray-50">🇮🇳 +91</div>
+                        <div className="flex items-center px-3 border border-r-0 rounded-l bg-gray-50 text-sm">
+                          🇮🇳 +91
+                        </div>
                         <Input
                           id="phone"
                           placeholder="81234 56789"
@@ -789,7 +862,6 @@ export default function BookingSystem() {
                       />
                     </div>
                   </div>
-
                   <div>
                     <Label htmlFor="comments">Add Comments</Label>
                     <Textarea
@@ -799,7 +871,6 @@ export default function BookingSystem() {
                       onChange={(e) => handleUserInfoChange("comments", e.target.value)}
                     />
                   </div>
-
                   <div>
                     <Label>Would you like your demo class in English or Bilingual (Hindi-English Mixed)</Label>
                     <Select
@@ -816,17 +887,12 @@ export default function BookingSystem() {
                     </Select>
                   </div>
                 </div>
-
-                <div className="flex justify-between mt-4 md:mt-6">
-                  <Button
-                    variant="ghost"
-                    className="flex items-center gap-1 md:gap-2 text-sm md:text-base"
-                    onClick={handleBack}
-                  >
-                    <ArrowLeft className="w-3 h-3 md:w-4 md:h-4" />
+                <div className="flex flex-col sm:flex-row justify-between gap-4 mt-6">
+                  <Button variant="ghost" className="flex items-center gap-2 text-sm lg:text-base" onClick={handleBack}>
+                    <ArrowLeft className="w-4 h-4" />
                     Back
                   </Button>
-                  <Button className="text-sm md:text-base" onClick={handleNext}>
+                  <Button className="text-sm lg:text-base" onClick={handleNext}>
                     Next →
                   </Button>
                 </div>
@@ -835,31 +901,28 @@ export default function BookingSystem() {
 
             {step === 6 && (
               <div>
-                <h1 className="text-2xl font-bold mb-6">Verify Booking Details</h1>
-
-                <div className="bg-white rounded-lg p-6 space-y-6">
+                <h1 className="text-xl lg:text-2xl font-bold mb-6">Verify Booking Details</h1>
+                <div className="bg-white rounded-lg p-4 lg:p-6 space-y-6">
                   <div>
-                    <h2 className="text-xl font-semibold mb-2">{currentBooking.course.name}</h2>
+                    <h2 className="text-lg lg:text-xl font-semibold mb-2">{currentBooking.course.name}</h2>
                     <p className="text-gray-600">
                       {formatDate(currentBooking.date)}, {currentBooking.timeSlot.time} ({selectedTimezone})
                     </p>
                   </div>
-
                   <div className="space-y-2">
-                    <p className="text-gray-600">
+                    <p className="text-gray-600 text-sm lg:text-base">
                       Country of current residence (Eg. India):{" "}
                       <span className="font-medium">{currentBooking.userInfo.country}</span>
                     </p>
                     {currentBooking.userInfo.whatsapp && (
-                      <p className="text-gray-600">
+                      <p className="text-gray-600 text-sm lg:text-base">
                         WhatsApp Number (For meeting link sharing):{" "}
                         <span className="font-medium">{currentBooking.userInfo.whatsapp}</span>
                       </p>
                     )}
                   </div>
-
                   <div className="border-t pt-4">
-                    <h3 className="text-lg font-semibold mb-2">Customer</h3>
+                    <h3 className="text-base lg:text-lg font-semibold mb-2">Customer</h3>
                     <div className="flex items-center gap-3">
                       <Avatar className="h-10 w-10 bg-gray-200">
                         <AvatarFallback>
@@ -867,42 +930,35 @@ export default function BookingSystem() {
                         </AvatarFallback>
                       </Avatar>
                       <div>
-                        <p className="font-medium">
+                        <p className="font-medium text-sm lg:text-base">
                           {currentBooking.userInfo.firstName} {currentBooking.userInfo.lastName}
                         </p>
                         <p className="text-sm text-gray-600">{currentBooking.userInfo.email}</p>
                       </div>
                     </div>
                   </div>
-
                   <div className="border-t pt-4">
                     <h4 className="font-semibold text-sm text-gray-600 mb-2">COST BREAKDOWN</h4>
-                    <div className="flex justify-between">
+                    <div className="flex justify-between text-sm lg:text-base">
                       <span>{currentBooking.course.name}</span>
                       <span>₹{currentBooking.course.price.toFixed(2)}</span>
                     </div>
-                    <div className="flex justify-between font-semibold text-lg mt-2 pt-2 border-t">
+                    <div className="flex justify-between font-semibold text-base lg:text-lg mt-2 pt-2 border-t">
                       <span>Total Price</span>
                       <span>₹{currentBooking.course.price.toFixed(2)}</span>
                     </div>
                   </div>
-
                   <Button className="w-full" onClick={() => handleNext()}>
                     Add more items to this order
                   </Button>
                 </div>
-
-                <div className="flex justify-between mt-4 md:mt-6">
-                  <Button
-                    variant="ghost"
-                    className="flex items-center gap-1 md:gap-2 text-sm md:text-base"
-                    onClick={handleBack}
-                  >
-                    <ArrowLeft className="w-3 h-3 md:w-4 md:h-4" />
+                <div className="flex flex-col sm:flex-row justify-between gap-4 mt-6">
+                  <Button variant="ghost" className="flex items-center gap-2 text-sm lg:text-base" onClick={handleBack}>
+                    <ArrowLeft className="w-4 h-4" />
                     Back
                   </Button>
-                  <Button className="text-sm md:text-base" onClick={handleNext}>
-                    Submit →
+                  <Button className="text-sm lg:text-base" onClick={handleNext} disabled={isSubmitting}>
+                    {isSubmitting ? "Submitting..." : "Submit →"}
                   </Button>
                 </div>
               </div>
@@ -910,13 +966,12 @@ export default function BookingSystem() {
 
             {step === 7 && (
               <div>
-                <h1 className="text-2xl font-bold mb-6">Appointment Confirmation</h1>
-
-                <div className="bg-white rounded-lg p-6 space-y-6">
-                  <div className="flex flex-col md:flex-row justify-between items-center md:items-start">
+                <h1 className="text-xl lg:text-2xl font-bold mb-6">Appointment Confirmation</h1>
+                <div className="bg-white rounded-lg p-4 lg:p-6 space-y-6">
+                  <div className="flex flex-col lg:flex-row justify-between items-center lg:items-start gap-4">
                     <div>
                       <p className="text-gray-600 text-sm">CONFIRMATION #</p>
-                      <h2 className="text-xl md:text-3xl font-bold">{confirmationCode}</h2>
+                      <h2 className="text-xl lg:text-3xl font-bold">{confirmationCode}</h2>
                     </div>
                     <div className="text-center mt-4 md:mt-0">
                       <div className="bg-gray-100 p-4 rounded-lg mb-1">
@@ -937,11 +992,10 @@ export default function BookingSystem() {
                       <p className="text-xs text-gray-600">SCAN TO ADD TO CALENDAR</p>
                     </div>
                   </div>
-
-                  <div className="flex flex-col md:flex-row gap-2 w-full">
+                  <div className="flex flex-col sm:flex-row gap-2 w-full">
                     <Button
                       variant="outline"
-                      className="flex items-center gap-2 justify-center"
+                      className="flex items-center gap-2 justify-center text-sm bg-transparent"
                       onClick={() => {
                         if (calendarLink) {
                           window.open(calendarLink, "_blank")
@@ -951,34 +1005,31 @@ export default function BookingSystem() {
                       <Calendar className="w-4 h-4" />
                       Add to Google Calendar
                     </Button>
-                    <Button variant="outline" className="flex items-center gap-2 justify-center">
+                    <Button variant="outline" className="flex items-center gap-2 justify-center text-sm bg-transparent">
                       <Printer className="w-4 h-4" />
                       Print
                     </Button>
                   </div>
-
                   <div>
-                    <h2 className="text-xl font-semibold mb-2">{currentBooking.course.name}</h2>
-                    <p className="text-gray-600">
+                    <h2 className="text-lg lg:text-xl font-semibold mb-2">{currentBooking.course.name}</h2>
+                    <p className="text-gray-600 text-sm lg:text-base">
                       {formatDate(currentBooking.date)}, {currentBooking.timeSlot.time} ({selectedTimezone})
                     </p>
                   </div>
-
                   <div className="space-y-2">
-                    <p className="text-gray-600">
+                    <p className="text-gray-600 text-sm lg:text-base">
                       Country of current residence (Eg. India):{" "}
                       <span className="font-medium">{currentBooking.userInfo.country}</span>
                     </p>
                     {currentBooking.userInfo.whatsapp && (
-                      <p className="text-gray-600">
+                      <p className="text-gray-600 text-sm lg:text-base">
                         WhatsApp Number (For meeting link sharing):{" "}
                         <span className="font-medium">{currentBooking.userInfo.whatsapp}</span>
                       </p>
                     )}
                   </div>
-
                   <div className="border-t pt-4">
-                    <h3 className="text-lg font-semibold mb-2">Customer</h3>
+                    <h3 className="text-base lg:text-lg font-semibold mb-2">Customer</h3>
                     <div className="flex items-center gap-3">
                       <Avatar className="h-10 w-10 bg-gray-200">
                         <AvatarFallback>
@@ -986,31 +1037,29 @@ export default function BookingSystem() {
                         </AvatarFallback>
                       </Avatar>
                       <div>
-                        <p className="font-medium">
+                        <p className="font-medium text-sm lg:text-base">
                           {currentBooking.userInfo.firstName} {currentBooking.userInfo.lastName}
                         </p>
                         <p className="text-sm text-gray-600">{currentBooking.userInfo.email}</p>
                       </div>
                     </div>
                   </div>
-
                   <div className="border-t pt-4">
                     <h4 className="font-semibold text-sm text-gray-600 mb-2">COST BREAKDOWN</h4>
-                    <div className="flex justify-between">
+                    <div className="flex justify-between text-sm lg:text-base">
                       <span>{currentBooking.course.name}</span>
                       <span>₹{currentBooking.course.price.toFixed(2)}</span>
                     </div>
-                    <div className="flex justify-between text-gray-600 mt-2">
+                    <div className="flex justify-between text-gray-600 mt-2 text-sm lg:text-base">
                       <span>Payments and Credits</span>
                       <span>₹0.00</span>
                     </div>
-                    <div className="flex justify-between font-semibold text-lg mt-2 pt-2 border-t">
+                    <div className="flex justify-between font-semibold text-base lg:text-lg mt-2 pt-2 border-t">
                       <span>Balance Due</span>
                       <span>₹{currentBooking.course.price.toFixed(2)}</span>
                     </div>
                   </div>
                 </div>
-
                 <Button variant="ghost" className="mt-6 flex items-center gap-2" onClick={handleBack}>
                   <ArrowLeft className="w-4 h-4" />
                   Back
@@ -1020,11 +1069,11 @@ export default function BookingSystem() {
           </div>
 
           {/* Right Summary Panel */}
-          <div className="w-full md:w-80 bg-white p-4 md:p-6 shadow-md md:shadow-lg border-t md:border-l">
+          <div className="w-full lg:w-80 bg-white p-4 lg:p-6 border-t lg:border-l lg:border-t-0">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-semibold">Summary</h2>
+              <h2 className="text-lg lg:text-xl font-semibold">Summary</h2>
               {step === 5 && (
-                <Button variant="link" className="text-blue-500 p-0">
+                <Button variant="link" className="text-blue-500 p-0 text-sm">
                   Checkout →
                 </Button>
               )}
@@ -1035,16 +1084,15 @@ export default function BookingSystem() {
               <div className="space-y-4 mb-6">
                 <div>
                   <div className="flex items-center justify-between">
-                    <h3 className="font-semibold">{currentBooking.course.name}</h3>
+                    <h3 className="font-semibold text-sm lg:text-base">{currentBooking.course.name}</h3>
                     {step >= 5 && <button className="text-gray-400 hover:text-gray-600">—</button>}
                   </div>
                   {currentBooking.date && currentBooking.timeSlot && (
-                    <p className="text-sm text-gray-600">
+                    <p className="text-xs lg:text-sm text-gray-600">
                       {formatDate(currentBooking.date)}, {currentBooking.timeSlot.time} ({selectedTimezone})
                     </p>
                   )}
                 </div>
-
                 {currentBooking.userInfo.firstName && (
                   <div className="text-sm">
                     <p className="text-gray-600">
@@ -1055,15 +1103,14 @@ export default function BookingSystem() {
                     </p>
                   </div>
                 )}
-
                 {currentBooking.userInfo.country && (
                   <div>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-xs lg:text-sm text-gray-600">
                       Country of current residence (Eg. India):{" "}
                       <span className="font-medium">{currentBooking.userInfo.country}</span>
                     </p>
                     {currentBooking.userInfo.whatsapp && (
-                      <p className="text-sm text-gray-600">
+                      <p className="text-xs lg:text-sm text-gray-600">
                         WhatsApp Number (For meeting link sharing):{" "}
                         <span className="font-medium">{currentBooking.userInfo.whatsapp}</span>
                       </p>
@@ -1079,12 +1126,12 @@ export default function BookingSystem() {
                 {bookings.map((booking) => (
                   <div key={booking.id} className="border-t pt-4">
                     <div className="flex items-center justify-between">
-                      <h3 className="font-semibold">{booking.course.name}</h3>
+                      <h3 className="font-semibold text-sm lg:text-base">{booking.course.name}</h3>
                     </div>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-xs lg:text-sm text-gray-600">
                       {formatDate(booking.date)}, {booking.timeSlot.time} ({selectedTimezone})
                     </p>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-xs lg:text-sm text-gray-600">
                       Customer:{" "}
                       <span className="font-medium">
                         {booking.userInfo.firstName} {booking.userInfo.lastName}
@@ -1096,7 +1143,11 @@ export default function BookingSystem() {
             )}
 
             {step >= 4 && currentBooking.course?.name && (
-              <Button variant="outline" className="w-full flex items-center gap-2 mb-6" onClick={handleAddMore}>
+              <Button
+                variant="outline"
+                className="w-full flex items-center gap-2 mb-6 text-sm bg-transparent"
+                onClick={handleAddMore}
+              >
                 <Plus className="w-4 h-4" />
                 Add More
               </Button>
@@ -1106,18 +1157,18 @@ export default function BookingSystem() {
               <div className="border-t pt-4">
                 <h4 className="font-semibold text-sm text-gray-600 mb-2">COST BREAKDOWN</h4>
                 {currentBooking.course?.name && (
-                  <div className="flex justify-between">
+                  <div className="flex justify-between text-sm">
                     <span>{currentBooking.course.name}</span>
                     <span>₹{currentBooking.course.price.toFixed(2)}</span>
                   </div>
                 )}
                 {bookings.map((booking) => (
-                  <div key={booking.id} className="flex justify-between">
+                  <div key={booking.id} className="flex justify-between text-sm">
                     <span>{booking.course.name}</span>
                     <span>₹{booking.course.price.toFixed(2)}</span>
                   </div>
                 ))}
-                <div className="flex justify-between font-semibold text-lg mt-2 pt-2 border-t">
+                <div className="flex justify-between font-semibold text-base lg:text-lg mt-2 pt-2 border-t">
                   <span>Total Price</span>
                   <span>₹{(getTotalPrice() + (currentBooking.course?.price || 0)).toFixed(2)}</span>
                 </div>
