@@ -41,7 +41,50 @@ const EnrollForm: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
     console.log("Form Data Submitted:", formData);
+
+    setMessage("");
+    setError("");
+
+    const isValid = validateForm();
+    if (!isValid) return;
+
+    try {
+
+      const response = await fetch("http://localhost:5000/api/enroll", {
+
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+      if (response.ok && result.success) {
+        setMessage("✅ Enrollment submitted successfully!");
+        setFormData({
+          firstName: "",
+          lastName: "",
+          birthDate: "",
+          gender: "",
+          address: "",
+          contact: "",
+          email: "",
+          education: "",
+          parentName: "",
+          parentRelation: "",
+          parentContact: "",
+          parentEmail: "",
+        });
+        setFieldErrors({});
+      } else {
+        setError(result.message || "❌ Submission failed.");
+      }
+    } catch (err: any) {
+      console.error("Error:", err);
+      setError("❌ Server error: " + err.message);
+    }
+
   };
 
   return (

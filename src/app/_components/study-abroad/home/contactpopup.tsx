@@ -22,7 +22,7 @@ interface FormData {
 }
 
 const ContactPopup = ({ isOpen, onClose, title = "Virtual meeting", description }: ContactPopupProps) => {
-    const { control, handleSubmit: handleFormSubmit, formState: { errors } } = useForm();
+    const { control, handleSubmit: handleFormSubmit, formState: { errors }, reset } = useForm();
     const [formData, setFormData] = useState<FormData>({
         name: '',
         email: '',
@@ -46,9 +46,23 @@ const ContactPopup = ({ isOpen, onClose, title = "Virtual meeting", description 
             file: null
         }));
     };
-
     const onSubmit = async (data: any) => {
-        const formDataToSend = new FormData();
+        const formDataToSend = {
+            name: formData.name,
+            email: formData.email,
+            course: data.Courses,
+            country: data.StudyCountry,
+        };
+
+        try {
+            const response = await fetch("http://localhost:5000/api/virtualcontact", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(formDataToSend),
+            });
+
 
         formDataToSend.append('name', formData.name);
         formDataToSend.append('email', formData.email);
@@ -57,7 +71,26 @@ const ContactPopup = ({ isOpen, onClose, title = "Virtual meeting", description 
         formDataToSend.append('studyCountry', data.Country);
         formDataToSend.append('startDate', formData.startDate || '');   
 
+            if (!response.ok) throw new Error("Failed to submit contact form");
+
+
+            alert("Contact form submitted successfully!");
+            reset(); // for react-hook-form controlled fields
+            setFormData({
+                name: '',
+                email: '',
+                message: '',
+                country: '',
+                course: ''
+            });
+
+            onClose();
+        } catch (err) {
+            console.error("Submission error:", err);
+            alert("Something went wrong. Please try again.");
+        }
     };
+
     if (!isOpen) return null;
 
     return (
@@ -129,7 +162,11 @@ const ContactPopup = ({ isOpen, onClose, title = "Virtual meeting", description 
                                                         <SelectTrigger
                                                             className={`bg-transparent border-2 text-white h-12 rounded-lg ${errors.course ? "border-red-400" : "border-white/30"}`}
                                                         >
+
                                                             <SelectValue placeholder="Academic Degree" className="text-white/60" />
+
+                                                            <SelectValue placeholder="Select Course" className="text-white/60" />
+
                                                         </SelectTrigger>
                                                         <SelectContent>
                                                             {[
