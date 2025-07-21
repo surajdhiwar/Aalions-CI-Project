@@ -4,7 +4,7 @@ import React from 'react';
 import Navigation from '../_components/Navigation';
 import Footer from '../_components/Footer';
 import HeroSection from '../_components/advantEdges/HeroSection';
-import TestimonialScroller from '../_components/advantEdges/TestimoninalScroller';
+import TestimonialScroller from '../_components/advantEdges/TestimoninalScroller'
 import WhyLearnEnglishSection from '../_components/advantEdges/whyLearnEnglish';
 import CoursePlans from '../_components/advantEdges/Courses';
 import NILFamilySection from '../_components/advantEdges/Nilfamily';
@@ -20,7 +20,7 @@ const heroContent = {
   highlight: "Clarity & Confidence",
   badge: "Best Online Spoken English Course",
   description:
-    "National Institute of Language’s Online Spoken English course is one of the best online course in the industry and includes personality development modules to cover all aspect of communication skills.",
+    "CI’s Online Spoken English course is one of the best online course in the industry and includes personality development modules to cover all aspect of communication skills.",
   courseLink: "#",
   features: [
     "Multiple Course Levels",
@@ -83,65 +83,56 @@ const Page = () => {
       </FadeInOnScroll>
 
       <FadeInOnScroll>
-<InstituteInfo
-  sections={[
-    {
-      title: "",
-      image: "/advertEdge1.jpg",
-      description: [
-        "NIL-National Institute of Language provides its classes through the most advanced ",
-        { text: "online portal", url: "#" },
-        " developed just for Online Education, which can run on any laptop, desktop, tablet or mobile phone without downloading anything. You can talk with the trainer and other students also on video just like a regular physical classroom but better, because the trainer can show videos, presentations and even run quizzes to facilitate best learning possible.",
-      ],
-    },
-    {
-      title: "",
-      image: "/advantEdge2.jpg",
-      description: [
-        "NIL is the only Institute, which provides  you dual certified trainers both from British Council and Cambridge. We have the best pool of trainers across the world ready to take every challenge in the industry. Not only they are certified from the most authentic and trusted organisations in the world, but also they hold vast experience of training. All NIL trainers have at least 8 years of experience, so when we say we are the best, we mean it.  ",
-        { text: "", url: "#" },
-        " and ",
-       
-      ],
-    },
-    {
-      title: "",
-      image: "/advantEdge3.jpg",
-      description: [
-        "NIL – National Institute of Language is an official partner with both British Council and IDP who conduct the most valued and popular English Test in the world",
-        { text: "IELTS (International English Language Testing System)", url: "#" },
-        " . NIL also has ties with more than 2000 international colleges and universities to help students get admission in international universities for advanced studies.",
-      ],
-    },
-
-        {
-      title: "",
-      image: "/advantEdge4.jpg",
-      description: [
-        "ISO 9001 is defined as the international standard that specifies requirements for a",
-        { text: "quality management system (QMS)", url: "#" },
-        " Organizations use the standard to demonstrate the ability to consistently provide products and services that meet customer and regulatory requirements. It is the most popular standard in the ",
-        { text: " ISO 9000 series", url: "#" },
-
-        " and the only standard in the series to which organizations can certify.",
-   
-      ],
-    },
-
+        <InstituteInfo
+          sections={[
             {
-      title: "",
-      image: "/advantEdge5.jpg",
-      description: [
-       
-        { text: "NIL-National Institute of Language", url: "#" },
-        " goes the extra mile to help the students whenever they are in need. We make sure we solve every query, doubt or complain to the best of our abilities. Being a student of NIL means being a part of a family that listens to its members and works upon improving the realationships.",
-     
-   
-      ],
-    },
-  ]}
-/>
-
+              title: "",
+              image: "/advertEdge1.jpg",
+              description: [
+                "CI provides its classes through the most advanced ",
+                { text: "online portal", url: "#" },
+                " developed just for Online Education, which can run on any laptop, desktop, tablet or mobile phone without downloading anything. You can talk with the trainer and other students also on video just like a regular physical classroom but better, because the trainer can show videos, presentations and even run quizzes to facilitate best learning possible.",
+              ],
+            },
+            {
+              title: "",
+              image: "/advantEdge2.jpg",
+              description: [
+                "CI is the only Institute, which provides you dual certified trainers both from British Council and Cambridge. We have the best pool of trainers across the world ready to take every challenge in the industry. Not only they are certified from the most authentic and trusted organisations in the world, but also they hold vast experience of training. All CI trainers have at least 8 years of experience, so when we say we are the best, we mean it.  ",
+                { text: "", url: "#" },
+                " and ",
+              ],
+            },
+            {
+              title: "",
+              image: "/advantEdge3.jpg",
+              description: [
+                "CI is an official partner with both British Council and IDP who conduct the most valued and popular English Test in the world ",
+                { text: "IELTS (International English Language Testing System)", url: "#" },
+                ". CI also has ties with more than 2000 international colleges and universities to help students get admission in international universities for advanced studies.",
+              ],
+            },
+            {
+              title: "",
+              image: "/advantEdge4.jpg",
+              description: [
+                "ISO 9001 is defined as the international standard that specifies requirements for a ",
+                { text: "quality management system (QMS)", url: "#" },
+                " Organizations use the standard to demonstrate the ability to consistently provide products and services that meet customer and regulatory requirements. It is the most popular standard in the ",
+                { text: " ISO 9000 series", url: "#" },
+                " and the only standard in the series to which organizations can certify.",
+              ],
+            },
+            {
+              title: "",
+              image: "/advantEdge5.jpg",
+              description: [
+                { text: "CI", url: "#" },
+                " goes the extra mile to help the students whenever they are in need. We make sure we solve every query, doubt or complain to the best of our abilities. Being a student of CI means being a part of a family that listens to its members and works upon improving the relationships.",
+              ],
+            },
+          ]}
+        />
       </FadeInOnScroll>
 
       <FadeInOnScroll>
@@ -170,7 +161,7 @@ const Page = () => {
             {
               title: 'English is Important in all the phase of life.',
               description:
-                'We all have grown up by hearing this, how important English is to survive. In this modern age as it is crystal clear that there is no place which has not been influenced by English whether we throw a light on professional life or as well as personal life. English polishes our personality and makes us able to be fulfil our goals. If you have to crack an interview or your goal is to achieve good marks in your academics and also if you want to be famous in the society and so on, you must be good in English. Need not to worry NIL, National Institute of language is always there to assist you from the grass root level to advance level.',
+                'We all have grown up by hearing this, how important English is to survive. In this modern age as it is crystal clear that there is no place which has not been influenced by English whether we throw a light on professional life or as well as personal life. English polishes our personality and makes us able to be fulfil our goals. If you have to crack an interview or your goal is to achieve good marks in your academics and also if you want to be famous in the society and so on, you must be good in English. Need not to worry, CI is always there to assist you from the grass root level to advance level.',
             },
           ]}
         />

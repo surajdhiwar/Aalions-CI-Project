@@ -10,28 +10,28 @@ const testimonials = [
     role: 'Advisor at ICICI Lombard',
     image: '/prof-pic-GMAT.png',
     feedback:
-      'One of the biggest benefits of taking a course at NIL was the significant boost in my confidence. The trainers not only helped me improve my language skills but also encouraged me to participate actively in class discussions. This helped me overcome my hesitation and speak English more fluently.',
+      'One of the biggest benefits of taking a course at CI was the significant boost in my confidence. The trainers not only helped me improve my language skills but also encouraged me to participate actively in class discussions. This helped me overcome my hesitation and speak English more fluently.',
   },
   {
     name: 'Rahul Sharma',
     role: 'Graduate Student',
     image: '/prof-pic-GRE.png',
     feedback:
-      'Joining NIL was the best decision. The live classes and personal mentorship gave me the confidence to crack interviews. The trainers were always available and extremely supportive.',
+      'Joining CI was the best decision. The live classes and personal mentorship gave me the confidence to crack interviews. The trainers were always available and extremely supportive.',
   },
   {
     name: 'Geet Singh',
     role: 'Advisor at ICICI Lombard',
     image: '/prof-pic-IELTS.png',
     feedback:
-      'One of the biggest benefits of taking a course at NIL was the significant boost in my confidence. The trainers not only helped me improve my language skills but also encouraged me to participate actively in class discussions. This helped me overcome my hesitation and speak English more fluently.',
+      'One of the biggest benefits of taking a course at CI was the significant boost in my confidence. The trainers not only helped me improve my language skills but also encouraged me to participate actively in class discussions. This helped me overcome my hesitation and speak English more fluently.',
   },
   {
     name: 'Rami Sharma',
     role: 'Graduate Student',
     image: '/prof-pic-PTE.png',
     feedback:
-      'Joining NIL was the best decision. The live classes and personal mentorship gave me the confidence to crack interviews. The trainers were always available and extremely supportive.',
+      'Joining CI was the best decision. The live classes and personal mentorship gave me the confidence to crack interviews. The trainers were always available and extremely supportive.',
   },
 ];
 
@@ -65,7 +65,7 @@ export default function TestimonialScroller() {
         Most Trusted Platform
       </h1>
       <p className="max-w-3xl text-center mx-auto text-gray-300 mb-12">
-        National Institute Of Language is the most trusted platform for online education. Thousands of students have benefited from our services and 95% of them recommend National Institute of Language to their friends.
+       CI is the most trusted platform for online education. Thousands of students have benefited from our services and 95% of them recommendCI to their friends.
       </p>
 
       <div className="flex flex-col md:flex-row justify-between items-start gap-10">

@@ -1,8 +1,26 @@
 "use client";
 
 import React, { useState } from "react";
-import Footer from "../_components/footer1";
-import Navigation from "../_components/navigation1";
+import Footer from "../_components/Footer";
+import Navigation from "../_components/Navigation";
+import { User, BookOpen, Users } from "lucide-react";
+
+const NeonInput = ({ label, name, type, value, onChange }: any) => (
+  <div className="flex flex-col w-full">
+    <label htmlFor={name} className="text-sm font-semibold text-white mb-2 tracking-wide">
+      {label}
+    </label>
+    <input
+      type={type}
+      id={name}
+      name={name}
+      value={value}
+      onChange={onChange}
+      className="bg-white/10 border border-cyan-400/30 rounded-xl p-3 text-white placeholder-gray-400 shadow-inner focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
+      placeholder={`Enter ${label}`}
+    />
+  </div>
+);
 
 const EnrollForm: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -11,155 +29,80 @@ const EnrollForm: React.FC = () => {
     birthDate: "",
     gender: "",
     address: "",
-    contact: "",
     email: "",
-    education: "",
-    parentName: "",
-    parentRelation: "",
-    parentContact: "",
-    parentEmail: "",
+    phone: "",
+    qualification: "",
+    course: "",
   });
 
-  const [fieldErrors, setFieldErrors] = useState<Partial<typeof formData>>({});
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    setFieldErrors((prev) => ({ ...prev, [name]: "" }));
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const validateForm = () => {
-    const errors: Partial<typeof formData> = {};
-    if (!formData.firstName.trim()) errors.firstName = "First name is required.";
-    if (!formData.lastName.trim()) errors.lastName = "Last name is required.";
-    if (
-      !formData.email.trim() ||
-      !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(formData.email)
-    ) errors.email = "Valid email address is required.";
-
-    setFieldErrors(errors);
-    return Object.keys(errors).length === 0;
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setMessage("");
-    setError("");
-
-    const isValid = validateForm();
-    if (!isValid) return;
-
-    try {
-      const response = await fetch("http://localhost:5050/api/enroll", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      const result = await response.json();
-      if (response.ok && result.success) {
-        setMessage("✅ Enrollment submitted successfully!");
-        setFormData({
-          firstName: "",
-          lastName: "",
-          birthDate: "",
-          gender: "",
-          address: "",
-          contact: "",
-          email: "",
-          education: "",
-          parentName: "",
-          parentRelation: "",
-          parentContact: "",
-          parentEmail: "",
-        });
-        setFieldErrors({});
-      } else {
-        setError(result.message || "❌ Submission failed.");
-      }
-    } catch (err: any) {
-      console.error("Error:", err);
-      setError("❌ Server error: " + err.message);
-    }
+    console.log("Form Data Submitted:", formData);
   };
 
   return (
-    <>
-      <Navigation />
-      <section className="bg-cyan-100 py-10 min-h-screen">
-        <div className="max-w-3xl mx-auto p-6 bg-white shadow-2xl rounded-2xl">
-          <h1 className="text-4xl font-bold text-center text-cyan-700 mb-6">
-            Enrollment Form
-          </h1>
+    <section className="min-h-screen bg-gradient-to-tr from-black via-[#0f172a] to-black text-white font-futuristic">
+      <div className="pb-4">
+        <Navigation />
+      </div>
 
-          {message && <div className="text-green-600 bg-green-50 p-2 mb-4 rounded text-center">{message}</div>}
-          {error && <div className="text-red-600 bg-red-50 p-2 mb-4 rounded text-center">{error}</div>}
+      <div className="max-w-6xl mx-auto bg-white/10 border border-cyan-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-xl">
+        <h2 className="text-3xl sm:text-5xl font-bold mb-10 text-center text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-500 animate-pulse">
+          🚀 Enroll Now
+        </h2>
 
-          <form className="space-y-6" onSubmit={handleSubmit}>
-            <Section title="Personal Information">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Input label="First Name" name="firstName" value={formData.firstName} onChange={handleChange} error={fieldErrors.firstName} />
-                <Input label="Last Name" name="lastName" value={formData.lastName} onChange={handleChange} error={fieldErrors.lastName} />
-                <Input label="Birth Date" name="birthDate" type="date" value={formData.birthDate} onChange={handleChange} />
-                <Input label="Gender" name="gender" value={formData.gender} onChange={handleChange} />
-                <Input label="Address" name="address" value={formData.address} onChange={handleChange} />
-                <Input label="Contact Number" name="contact" value={formData.contact} onChange={handleChange} />
-                <Input label="Email" name="email" value={formData.email} onChange={handleChange} error={fieldErrors.email} />
-              </div>
-            </Section>
+        <form onSubmit={handleSubmit} className="space-y-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            <NeonInput label="First Name" name="firstName" type="text" value={formData.firstName} onChange={handleChange} />
+            <NeonInput label="Last Name" name="lastName" type="text" value={formData.lastName} onChange={handleChange} />
+            <NeonInput label="Birth Date" name="birthDate" type="date" value={formData.birthDate} onChange={handleChange} />
 
-            <Section title="Education">
-              <Input label="Education Level" name="education" value={formData.education} onChange={handleChange} />
-            </Section>
+            <div className="flex flex-col w-full">
+              <label htmlFor="gender" className="text-sm font-semibold text-white mb-2 tracking-wide">
+                Gender
+              </label>
+<select
+  id="gender"
+  name="gender"
+  value={formData.gender}
+  onChange={handleChange}
+  className="bg-white/10 border border-cyan-400/30 rounded-xl p-3 text-black shadow-inner focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
+>
+  <option value="">Select Gender</option>
+  <option value="Male">Male</option>
+  <option value="Female">Female</option>
+  <option value="Other">Other</option>
+</select>
 
-            <Section title="Parent/Guardian">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Input label="Parent Name" name="parentName" value={formData.parentName} onChange={handleChange} />
-                <Input label="Relation" name="parentRelation" value={formData.parentRelation} onChange={handleChange} />
-                <Input label="Parent Contact" name="parentContact" value={formData.parentContact} onChange={handleChange} />
-                <Input label="Parent Email" name="parentEmail" value={formData.parentEmail} onChange={handleChange} />
-              </div>
-            </Section>
-
-            <div className="text-center">
-              <button type="submit" className="bg-cyan-700 text-white px-6 py-3 rounded hover:bg-cyan-800 cursor-pointer">
-                Submit Enrollment
-              </button>
             </div>
-          </form>
-        </div>
-      </section>
-      <Footer />
-    </>
+
+            <NeonInput label="Address" name="address" type="text" value={formData.address} onChange={handleChange} />
+            <NeonInput label="Email" name="email" type="email" value={formData.email} onChange={handleChange} />
+            <NeonInput label="Phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} />
+            <NeonInput label="Qualification" name="qualification" type="text" value={formData.qualification} onChange={handleChange} />
+            <NeonInput label="Course Interested In" name="course" type="text" value={formData.course} onChange={handleChange} />
+          </div>
+
+          <div className="flex justify-center pt-4">
+            <button
+              type="submit"
+              className="relative inline-flex items-center justify-center px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-lg font-semibold text-white transition-all duration-300 bg-gradient-to-r from-cyan-500 to-indigo-500 rounded-full hover:scale-105 hover:shadow-2xl shadow-lg"
+            >
+              🎯 Submit Enrollment
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div className="mt-20">
+        <Footer />
+      </div>
+    </section>
   );
 };
-
-interface InputProps {
-  label: string;
-  name: string;
-  value: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  type?: string;
-  error?: string;
-}
-
-const Input: React.FC<InputProps> = ({ label, name, value, onChange, type = "text", error }) => (
-  <div>
-    <label className="block text-sm font-semibold text-gray-700">{label}</label>
-    <input type={type} name={name} value={value} onChange={onChange} className={`w-full p-2 border rounded ${error ? 'border-red-500' : 'border-gray-300'}`} />
-    {error && <p className="text-red-600 text-sm mt-1">{error}</p>}
-  </div>
-);
-
-const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
-  <div>
-    <h3 className="text-xl font-semibold text-gray-800 mb-2 border-b pb-1">{title}</h3>
-    {children}
-  </div>
-);
 
 export default EnrollForm;

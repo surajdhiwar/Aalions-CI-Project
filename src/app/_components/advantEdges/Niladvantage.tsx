@@ -1,16 +1,16 @@
-export default function NILAdvantage() {
+export default function CIAdvantage() {
   return (
     <section className="py-16 px-6 md:px-12 max-w-7xl mx-auto">
       <div className="grid md:grid-cols-2 gap-10 items-start">
         <div>
-          <h4 className="text-purple-600 font-semibold mb-3 text-lg">NIL Advantage</h4>
+          <h4 className="text-purple-600 font-semibold mb-3 text-lg">CI Advantage</h4>
           <h2 className="text-4xl font-bold text-black leading-tight mb-6">
             We are here to extend <br /> all the support you need
           </h2>
         </div>
         <div>
           <p className="text-gray-600 text-base leading-relaxed">
-            National Institute of Language strives for perfection in anything it does. We are committed to provide you quality education without any compromises. We provide <span className="text-blue-600 font-semibold">India’s best online spoken English course</span> with best in class faculty. You will not only have access to online classes but also will be in touch with a large community of students and trainers who can guide you throughout your <span className="text-blue-600 font-semibold">English learning</span> journey.
+           CI strives for perfection in anything it does. We are committed to provide you quality education without any compromises. We provide <span className="text-blue-600 font-semibold">India’s best online spoken English course</span> with best in class faculty. You will not only have access to online classes but also will be in touch with a large community of students and trainers who can guide you throughout your <span className="text-blue-600 font-semibold">English learning</span> journey.
           </p>
         </div>
       </div>
