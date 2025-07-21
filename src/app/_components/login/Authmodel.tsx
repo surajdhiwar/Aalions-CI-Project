@@ -11,12 +11,12 @@ export default function AuthModal({ show, onClose }: AuthModalProps) {
   if (!show) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center">
+    <div className="fixed inset-0 z-50  bg-opacity-50 flex items-center justify-center">
       <div className="bg-white w-full max-w-2xl rounded-lg shadow-lg relative overflow-hidden flex">
         {/* Overlay Section */}
         <div className="hidden md:flex justify-center items-center text-white w-1/2 transition-all">
           <img
-            src="/login/pexels-mikhail-nilov-6893955.jpg"
+            src="/pexels-mikhail-nilov-6893955.jpg"
             alt="Login Side"
             className="max-w-full h-auto"
           />

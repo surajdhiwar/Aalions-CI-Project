@@ -68,7 +68,7 @@ const HeroSection = ({ data }: { data: HeroData }) => {
           </div>
 
           <p className="text-gray-700 mt-4 leading-relaxed">
-            National Institute of Language’s{' '}
+           CI{' '}
             <a
               href={data.courseLink}
               className="text-blue-500 hover:text-blue-600 font-medium cursor-pointer no-underline"

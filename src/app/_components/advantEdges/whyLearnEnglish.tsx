@@ -69,13 +69,13 @@ export default function WhyLearnEnglishSection() {
 
       <div className="mt-20 max-w-3xl">
         <h2 className="text-3xl font-bold text-[#0e1d57] mb-2">
-          Exclusive Features & Facilities by NIL
+          Exclusive Features & Facilities by CI
         </h2>
         <h4 className="text-lg font-semibold text-[#0e1d57] mb-4">
           Simply The Best Quality In Industry
         </h4>
         <p className="text-gray-700 text-sm md:text-base leading-relaxed">
-          National Institute of Language does beyond a normal English Communication Development Course. You will not
+         CI does beyond a normal English Communication Development Course. You will not
           only get access to live classes everyday but also we provide you certification from British Council if you
           need to show your skills to the world and want an International Certification added to your resume.
         </p>

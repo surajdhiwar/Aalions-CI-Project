@@ -58,11 +58,16 @@ const navItems = [
 
   { label: "Fees", href: "/fees", icon: FileText },
 
-  { label: "JOC", href: "/joc-page", icon: GraduationCap },
+  { label: "JOC", href: "/joc-home-page", icon: GraduationCap },
+  { label: "Study Abroad", href: "/study-abroad", isButton: true, icon: Globe },
+
+
+
 
 
 
  { label: "Study Abroad", href: "/study-abroad", isButton: true, icon: Globe },
+
 
 
 
