@@ -34,7 +34,7 @@ const PricingPlans: React.FC = () => {
   return (
     <section className="py-20 bg-gradient-to-r from-violet-50 to-indigo-100" id="pricing">
       <div className="max-w-5xl mx-auto px-6 text-center">
-        <h2 className="text-5xl font-extrabold mb-4 text-gray-800 tracking-tight">Unlock Your Potential</h2>
+        <h3 className=" font-bold mb-4 text-gray-800 tracking-tight">Unlock Your Potential</h3>
         <p className="text-gray-600 mb-12 text-lg">
           One complete plan to transform your skills and career with expert-led support and premium resources.
         </p>

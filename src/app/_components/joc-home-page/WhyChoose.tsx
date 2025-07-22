@@ -66,7 +66,7 @@ const AnimatedNumber = ({ target, duration = 2000 }: { target: number; duration?
 
 const WhyChooseUs = () => (
   <section className="bg-[#f8fbff] py-20 text-center px-4">
-    <h2 className="text-4xl font-bold text-gray-900 mb-3">
+  <h2 className="text-3xl md:text-4xl font-bold flex justify-center items-center gap-2 text-black mb-3">
       Why Choose Us for Job-Oriented English?
     </h2>
     <p className="text-md text-gray-700 mb-2 font-medium">

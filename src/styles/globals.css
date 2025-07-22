@@ -7,12 +7,15 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
+
 html {
   scroll-behavior: smooth;
 }
+
 .drop-shadow-glow {
   filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.5));
 }
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -50,15 +53,13 @@ html {
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 }
-/* NProgress Custom Styles */
 
-/* 🔥 Custom NProgress Bar Styles */
 #nprogress {
   pointer-events: none;
 }
 
 #nprogress .bar {
-  background: linear-gradient(to right, #06b6d4, #3b82f6); /* cyan-500 to blue-500 */
+  background: linear-gradient(to right, #06b6d4, #3b82f6);
   position: fixed;
   z-index: 9999;
   top: 0;
@@ -70,7 +71,6 @@ html {
   animation: pulseBar 1.2s ease-in-out infinite;
 }
 
-/* Optional peg styling */
 #nprogress .peg {
   display: block;
   position: absolute;
@@ -82,12 +82,10 @@ html {
   transform: rotate(3deg) translate(0px, -4px);
 }
 
-/* Hide spinner (optional) */
 #nprogress .spinner {
   display: none;
 }
 
-/* 🔁 Animation */
 @keyframes pulseBar {
   0% {
     opacity: 0.8;
@@ -99,7 +97,6 @@ html {
     opacity: 0.8;
   }
 }
-
 
 :root {
   --radius: 0.625rem;
@@ -169,13 +166,14 @@ html {
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 }
+
 .scroll-hide {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE 10+ */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .scroll-hide::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Edge */
+  display: none;
 }
 
 @layer base {
@@ -186,46 +184,35 @@ html {
     @apply bg-background text-foreground;
   }
 }
+
 @keyframes scroll-horizontally {
-  0% { transform: translateX(0); }
-  10% { transform: translateX(0); }
-
-  15% { transform: translateX(-4.5rem); }
-  25% { transform: translateX(-4.5rem); }
-
-  30% { transform: translateX(-9rem); }
-  40% { transform: translateX(-9rem); }
-
-  45% { transform: translateX(-13.5rem); }
-  55% { transform: translateX(-13.5rem); }
-
-  60% { transform: translateX(-18rem); }
-  70% { transform: translateX(-18rem); }
-
-  75% { transform: translateX(-22.5rem); }
-  85% { transform: translateX(-22.5rem); }
-
-  90% { transform: translateX(-27rem); }
-  100% { transform: translateX(-27rem); }
-  85% { transform: translateX(-22.5rem); }
-  75% { transform: translateX(-22.5rem); }
-  70% { transform: translateX(-18rem); }
-  60% { transform: translateX(-18rem); }
-  55% { transform: translateX(-13.5rem); }
-  45% { transform: translateX(-13.5rem); }
-  40% { transform: translateX(-9rem); }
-  30% { transform: translateX(-9rem); }
-  25% { transform: translateX(-4.5rem); }
-  15% { transform: translateX(-4.5rem); }
-  10% { transform: translateX(0); }
-   0% { transform: translateX(0); }
+  0%, 10% {
+    transform: translateX(0);
+  }
+  15%, 25% {
+    transform: translateX(-4.5rem);
+  }
+  30%, 40% {
+    transform: translateX(-9rem);
+  }
+  45%, 55% {
+    transform: translateX(-13.5rem);
+  }
+  60%, 70% {
+    transform: translateX(-18rem);
+  }
+  75%, 85% {
+    transform: translateX(-22.5rem);
+  }
+  90%, 100% {
+    transform: translateX(-27rem);
+  }
 }
-
-
 
 .scroll-text {
   animation: scroll-horizontally 5s infinite ease-in-out;
 }
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -236,42 +223,43 @@ html {
     transform: translateY(0);
   }
 }
+
 .animate-fadeIn {
   animation: fadeIn 0.3s ease forwards;
 }
 
-
-
-
 .scrollbar-hide-mauritius {
   -ms-overflow-style: none;
-  scrollbar-width: none;     
-}
-.scrollbar-hide-mauritius::-webkit-scrollbar {
-  display: none;            
+  scrollbar-width: none;
 }
 
-/* Custom scrollbar for contact us section  added by ayushpoddar for contact us*/
+.scrollbar-hide-mauritius::-webkit-scrollbar {
+  display: none;
+}
+
 .contactusscrool::-webkit-scrollbar {
   width: 6px;
 }
+
 .contactusscrool::-webkit-scrollbar-track {
   background: transparent;
 }
+
 .contactusscrool::-webkit-scrollbar-thumb {
   background-color: rgba(255, 255, 255, 0.5);
   border-radius: 4px;
 }
+
 .contactusscrool {
-  scrollbar-width: thin; 
+  scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.5) transparent;
 }
 
-/* global horizontal scroll hide by ayushpoddar */
 .scrollbar-hide {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE 10+ */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
+
 .scrollbar-hide::-webkit-scrollbar {
-  display: none; /* Safari and Chrome */
+  display: none;
 }

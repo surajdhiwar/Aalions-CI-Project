@@ -66,7 +66,6 @@ const navItems = [
 
 
 
- { label: "Study Abroad", href: "/study-abroad", isButton: true, icon: Globe },
 
 
 
