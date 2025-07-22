@@ -13,7 +13,7 @@ export default function JobListings() {
   return (
     <section className="py-16 px-6 bg-gray-50">
       <div className="max-w-6xl mx-auto text-center">
-        <h2 className="text-3xl font-bold text-gray-800 mb-2">
+        <h2 className="text-3xl md:text-4xl font-bold flex justify-center items-center gap-2 text-black mb-3">
           Our Job <span className="underline decoration-red-500 decoration-5 underline">Openings</span>
         </h2>
         <p className="text-gray-600 mb-8 max-w-2xl mx-auto">

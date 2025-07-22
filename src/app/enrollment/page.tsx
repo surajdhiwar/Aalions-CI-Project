@@ -34,12 +34,32 @@ const EnrollForm: React.FC = () => {
     qualification: "",
     course: "",
   });
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<{ [key: string]: string }>({});
+
+  // Simple form validation
+  const validateForm = () => {
+    const errors: { [key: string]: string } = {};
+    if (!formData.firstName) errors.firstName = "First name is required";
+    if (!formData.lastName) errors.lastName = "Last name is required";
+    if (!formData.birthDate) errors.birthDate = "Birth date is required";
+    if (!formData.gender) errors.gender = "Gender is required";
+    if (!formData.address) errors.address = "Address is required";
+    if (!formData.email) errors.email = "Email is required";
+    if (!formData.phone) errors.phone = "Phone is required";
+    if (!formData.qualification) errors.qualification = "Qualification is required";
+    if (!formData.course) errors.course = "Course is required";
+
+    setFieldErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     console.log("Form Data Submitted:", formData);
@@ -68,13 +88,10 @@ const EnrollForm: React.FC = () => {
           birthDate: "",
           gender: "",
           address: "",
-          contact: "",
           email: "",
-          education: "",
-          parentName: "",
-          parentRelation: "",
-          parentContact: "",
-          parentEmail: "",
+          phone: "",
+          qualification: "",
+          course: "",
         });
         setFieldErrors({});
       } else {

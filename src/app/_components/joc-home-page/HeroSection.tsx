@@ -11,11 +11,11 @@ const HeroSection = () => (
         <span className="bg-blue-800/30 px-4 py-1 rounded-md font-bold text-cyan-200">Master job communication,</span> ace interviews, and showcase your skills with <span className="text-yellow-300">real projects & recruiter connections.</span>
       </p>
       <div className="flex flex-col sm:flex-row justify-center gap-4 mt-10 mb-6">
-        <a href="#browse">
+        <Link href="/fees">
         <button className="px-10 py-4 rounded-full bg-yellow-400 hover:bg-yellow-500 font-bold text-lg text-gray-900 shadow-xl transition transform hover:scale-105">
           Browse Courses
         </button>
-        </a>
+        </Link>
     <Link href="/book-demo" >
         <button className="px-10 py-4 rounded-full border-2 border-white text-white hover:bg-white hover:text-blue-800 font-bold text-lg shadow-lg transition transform hover:scale-105">
           Book Demo
