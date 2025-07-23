@@ -47,10 +47,14 @@ function Whystudy() {
           {/* Left - Reasons */}
           <div className="md:col-span-2">
             <h2 className="text-3xl md:text-4xl font-semibold mb-8">
+<<<<<<< HEAD
               Why{" "}
               <span className="font-bold text-black underline decoration-red-500">
                 Study In Singapore?
               </span>
+=======
+              Why <span className="font-bold text-black underline decoration-red-500">Study In Singapore?</span>
+>>>>>>> c905e845c088ce8d0565024af868d4bc3ae4def9
             </h2>
 
             <ul className="space-y-6">
@@ -126,5 +130,9 @@ function Whystudy() {
     </>
   );
 }
+<<<<<<< HEAD
 
 export default Whystudy;
+=======
+export default Whystudy;
+>>>>>>> c905e845c088ce8d0565024af868d4bc3ae4def9

@@ -1,8 +1,7 @@
 
 import Footer from "../_components/Footer";
-
 import Navigation from "../_components/Navigation";
-import Kids_courses from "../_components/kids_courses/kids_courses";
+import Kids_courses from "../_components/Kids_Courses/kids";
 
 import React from 'react'
 

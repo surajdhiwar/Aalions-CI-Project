@@ -17,6 +17,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
+import SoftskillPesronTraining from "../soft-skills-personal-training/page";
 
 const logoUrl = "/placeholder.svg?height=32&width=120";
 
@@ -31,6 +32,7 @@ const navItems = [
       {
         label: "Spoken English",
         dropdown: [
+        
           {
             label: "English Courses",
             dropdown: [
@@ -38,11 +40,15 @@ const navItems = [
               { label: "English Business Personal", href: "/english-business-course" },
               { label: "English Advanced Personal", href: "/english-advanced-course" },
               { label: "Soft Skills Personal Training", href: "/soft-skills-personal-training" },
+<<<<<<< HEAD
 
               { label: "Corporate Training English", href: "/corporate-training-english" },
 
               { label: "Corporate Training English", href: "/" },
 
+=======
+              { label: "Corporate Training English", href: "/corporate-training-english" },
+>>>>>>> c905e845c088ce8d0565024af868d4bc3ae4def9
             ],
           },
         ],
@@ -55,23 +61,53 @@ const navItems = [
       { label: "Kids Courses (Languages)", href: "/Kids_Courses" },
 
       { label: "Online Mock Tests", href: "/online-mock-test" },
-    ],
-  },
+              
+            ],
+          },
+     
   { label: "Book Demo", href: "/book-demo", isButton: true, icon: CalendarCheck },
+
+
   { label: "Fees", href: "/fees", icon: FileText },
-  { label: "JOC", href: "/joc-page", icon: GraduationCap },
+
+  { label: "JOC", href: "/joc-home-page", icon: GraduationCap },
   { label: "Study Abroad", href: "/study-abroad", isButton: true, icon: Globe },
+
+
+
+
+
+
+
+
+
+
+
+
   {
     label: "About CI",
     icon: Info,
     dropdown: [
 
+<<<<<<< HEAD
       { label: "About Us", href: "/about_us" },
       { label: "Careers", href: "/career" },
       { label: "Community", href: "/community" },
       { label: "Contact Us", href: "/contact-us" },
       { label: "Terms of Service", href: "/terms-of-service" },
       { label: "Privacy Policy", href: "/privacy-policy" },
+=======
+      { label: "About us", href: "/about_us" },
+      { label: "Careers", href: "/career" },
+
+     ,
+
+      { label: "Community", href: "/Community" },
+
+      { label: "Contact us", href: "/ContactUs" },
+      { label: "Terms of Service", href: "/term_of_service" },
+      { label: "Privacy Policy", href: "/privecy_policy" },
+>>>>>>> c905e845c088ce8d0565024af868d4bc3ae4def9
 
 
     ],
@@ -217,7 +253,7 @@ const DropdownMenu = ({
     </div>
   );
 };
-
+//file changes 
 const NavigationItem = ({ item, closeMenu }: { item: any; closeMenu?: () => void }) => {
   const [isHovered, setIsHovered] = useState(false);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -376,4 +412,8 @@ export default function Navigation() {
       )}
     </nav>
   );
+<<<<<<< HEAD
 }
+=======
+};
+>>>>>>> c905e845c088ce8d0565024af868d4bc3ae4def9

@@ -504,7 +504,7 @@ export default function NavigationSection() {
 
                         <div className="pt-2 border-t border-gray-200/50">
                             <Link
-                                href="/contact"
+                                href="/Contact"
                                 onClick={closeMenu}
                                 className="flex items-center justify-center px-3 py-2 border border-blue-600/50 text-blue-600 font-medium rounded-xl hover:bg-blue-50 transition-all duration-300 text-sm shadow-lg"
                             >

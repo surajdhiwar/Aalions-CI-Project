@@ -69,5 +69,8 @@ function WhyStudy() {
     </div>
   );
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> c905e845c088ce8d0565024af868d4bc3ae4def9
 export default WhyStudy;

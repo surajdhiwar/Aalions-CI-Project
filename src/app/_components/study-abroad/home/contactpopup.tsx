@@ -18,16 +18,18 @@ interface FormData {
     message: string;
     country: string
     course: string;
+    startDate?: string;
 }
 
 const ContactPopup = ({ isOpen, onClose, title = "Virtual meeting", description }: ContactPopupProps) => {
-    const { control, handleSubmit: handleFormSubmit, formState: { errors } } = useForm();
+    const { control, handleSubmit: handleFormSubmit, formState: { errors }, reset } = useForm();
     const [formData, setFormData] = useState<FormData>({
         name: '',
         email: '',
         message: '',
         country: '',
-        course: ''
+        course: '',
+        startDate: ''
     });
     const [showBooking, setShowBooking] = useState(false);
 
@@ -44,17 +46,51 @@ const ContactPopup = ({ isOpen, onClose, title = "Virtual meeting", description 
             file: null
         }));
     };
-
     const onSubmit = async (data: any) => {
-        const formDataToSend = new FormData();
+        const formDataToSend = {
+            name: formData.name,
+            email: formData.email,
+            course: data.Courses,
+            country: data.StudyCountry,
+        };
+
+        try {
+            const response = await fetch("http://localhost:5000/api/virtualcontact", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(formDataToSend),
+            });
+
 
         formDataToSend.append('name', formData.name);
         formDataToSend.append('email', formData.email);
         formDataToSend.append('message', formData.message);
         formDataToSend.append('studyCourse', data.course);
         formDataToSend.append('studyCountry', data.Country);
+        formDataToSend.append('startDate', formData.startDate || '');   
 
+            if (!response.ok) throw new Error("Failed to submit contact form");
+
+
+            alert("Contact form submitted successfully!");
+            reset(); // for react-hook-form controlled fields
+            setFormData({
+                name: '',
+                email: '',
+                message: '',
+                country: '',
+                course: ''
+            });
+
+            onClose();
+        } catch (err) {
+            console.error("Submission error:", err);
+            alert("Something went wrong. Please try again.");
+        }
     };
+
     if (!isOpen) return null;
 
     return (
@@ -116,7 +152,7 @@ const ContactPopup = ({ isOpen, onClose, title = "Virtual meeting", description 
 
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div>
-                                            <Label className="text-white text-sm mb-2 block">When do you plan to study?</Label>
+                                            <Label className="text-white text-sm mb-2 block">what do you plan to study?</Label>
                                             <Controller
                                                 name="Courses"
                                                 control={control}
@@ -126,11 +162,15 @@ const ContactPopup = ({ isOpen, onClose, title = "Virtual meeting", description 
                                                         <SelectTrigger
                                                             className={`bg-transparent border-2 text-white h-12 rounded-lg ${errors.course ? "border-red-400" : "border-white/30"}`}
                                                         >
-                                                            <SelectValue placeholder="Select Month" className="text-white/60" />
+
+                                                            <SelectValue placeholder="Academic Degree" className="text-white/60" />
+
+                                                            <SelectValue placeholder="Select Course" className="text-white/60" />
+
                                                         </SelectTrigger>
                                                         <SelectContent>
                                                             {[
-                                                                "Bachelors", "Masters", "Phd", "Diploma"
+                                                                "Diploma", "Undergraduate", "Postgraduate", "Master's","PHD", "English spoken", "English Corporate","English Business","IELTS Classes","Soft Skills","Special Classes","Foreign Languages","Other"
                                                             ].map(course => (
                                                                 <SelectItem key={course.toLowerCase()} value={course.toLowerCase()}>
                                                                     {course}
@@ -149,7 +189,7 @@ const ContactPopup = ({ isOpen, onClose, title = "Virtual meeting", description 
 
                                         <div className="gap-4">
                                             <div>
-                                                <Label className="text-white text-sm mb-2 block">Country you want to study?</Label>
+                                                <Label className="text-white text-sm mb-2 block">Where do you want to study?</Label>
                                                 <Controller
                                                     name="StudyCountry"
                                                     control={control}
@@ -164,7 +204,7 @@ const ContactPopup = ({ isOpen, onClose, title = "Virtual meeting", description 
                                                             <SelectContent>
                                                                 {[
                                                                     "INDIA", "USA", "UK", "CANADA", "NEW ZEALAND", "NETHER LAND", "FRANCE", "ITALY", "SPAIN", "SWITZER LAND", "IRELAND", "AUSTRALIA",
-                                                                    "MALASYIA", "SINGAPORE", "GERMANY"
+                                                                    "MALASYIA", "SINGAPORE", "GERMANY","Other"
                                                                 ].map(country => (
                                                                     <SelectItem key={country.toLowerCase()} value={country.toLowerCase()}>
                                                                         {country}
@@ -180,6 +220,19 @@ const ContactPopup = ({ isOpen, onClose, title = "Virtual meeting", description 
                                                     </p>
                                                 )}
                                             </div>
+                                        </div>
+    <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
+    <div>
+    <Label className="text-white text-sm mb-2 block">Date</Label>
+    <input
+      type="date"
+      name="startDate"
+      value={formData.startDate}
+      onChange={handleChange}
+      className="bg-transparent w-full px-3 py-2 sm:px-4 sm:py-3  border-2 border-white/30 rounded-lg focus:ring-2 focus:ring-white-400 focus:border-white-400 text-black placeholder-gray-600"
+      required
+    />
+  </div>
                                         </div>
 
                                         <p className="mt-1 sm:mt-2 text-xs text-white">

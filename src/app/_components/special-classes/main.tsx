@@ -6,8 +6,33 @@ import { Card, CardContent } from '~/components/ui/card';
 import {Newspaper, Mic, Users, Star, CheckCircle, Award,Clock, MessageCircle, HelpCircle, Quote, Video
 } from 'lucide-react';
 import { motion } from 'framer-motion';
-
+import Link from 'next/link';
 const TARGET_DATE = new Date('2025-07-01T00:00:00');
+
+const trainingPrograms = [
+  {
+    title: "English Foundation (Personal)",
+    description: "Build a strong foundation in English grammar, vocabulary, and basic conversation skills suitable for beginners.",
+  },
+  {
+    title: "English Business (Personal)",
+    description: "Develop professional communication, email writing, and presentation skills tailored for business environments.",
+  },
+  {
+    title: "English Advanced (Personal)",
+    description: "Master advanced grammar, fluent communication, and high-level comprehension to communicate confidently in complex settings.",
+  },
+  {
+    title: "Soft Skill Personal Training",
+    description: "Improve soft skills including public speaking, teamwork, leadership, time management, and emotional intelligence.",
+  },
+  {
+    title: "Corporate Training (English)",
+    description: "Customized English training programs for corporate teams focused on workplace communication and collaboration.",
+  },
+];
+
+
 export default function SpokenWithPDCCPage() {
     const [timeLeft, setTimeLeft] = useState('');
     useEffect(() => {
@@ -55,7 +80,26 @@ export default function SpokenWithPDCCPage() {
             </section>
 
             <section className="py-10">
-                <h2 className="text-3xl font-semibold text-center mb-8">What’s Included in the Program</h2>
+                <h2 className="text-3xl font-semibold text-center mb-8">What’s Included in the Program
+                    <section className="py-12 bg-gray-50">
+  <h2 className="text-3xl font-semibold text-center mb-8 text-cyan-700">
+    Training Programs Offered
+  </h2>
+  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto px-4">
+    {trainingPrograms.map((program, index) => (
+      <Card key={index} className="hover:shadow-md transition duration-300">
+        <CardContent className="p-6">
+          <h3 className="text-xl font-bold text-blue-700 mb-2">
+            {program.title}
+          </h3>
+          <p className="text-gray-600">{program.description}</p>
+        </CardContent>
+      </Card>
+    ))}
+  </div>
+</section>
+
+                </h2>
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     {[
                         { title: '1:1 Mentorship', description: 'Work closely with a personal mentor for feedback and progress tracking.', icon: <Users /> },
@@ -137,9 +181,10 @@ export default function SpokenWithPDCCPage() {
             <section className="text-center py-12 bg-gray-100 rounded-xl mt-12">
                 <h2 className="text-2xl md:text-3xl font-bold mb-4">Course Fee & Inclusions</h2>
                 <p className="text-lg text-gray-700 mb-2">₹25,000 – one-time payment</p>
-                <a href="https://buy.stripe.com/test_faKEStripeLinkforEnrollment" target="_blank" rel="noopener noreferrer">
+                <Link href="/enrollment">
                     <Button className="text-lg px-6 py-3 mt-4">Pay & Enroll</Button>
-                </a>
+                    </Link>
+                
             </section>
 
             <section className="py-12 bg-green-50 text-center">
