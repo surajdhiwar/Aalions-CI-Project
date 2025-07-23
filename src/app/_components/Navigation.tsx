@@ -73,12 +73,6 @@ const navItems = [
       { label: "Terms of Service", href: "/terms-of-service" },
       { label: "Privacy Policy", href: "/privacy-policy" },
 
-      { label: "About us", href: "/about_us" },
-      { label: "Careers", href: "/career" },
-      { label: "Community", href: "/community" },
-      { label: "Contact us", href: "/contact_us" },
-      { label: "Terms of Service", href: "/term_of_service" },
-      { label: "Privacy Policy", href: "/privecy_policy" },
 
     ],
   },

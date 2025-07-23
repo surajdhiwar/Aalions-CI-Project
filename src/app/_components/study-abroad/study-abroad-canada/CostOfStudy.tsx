@@ -8,7 +8,9 @@ function CostOfStudy() {
           {/* Left Section */}
           <div className="md:w-2/5 mb-5 px-5">
             <h1 className="text-[28px] md:text-5xl font-bold my-3 leading-snug md:px-5">
-              Cost Of Studying<br />In Canada
+              Cost Of Studying
+              <br />
+              In Canada
             </h1>
             <p className="text-xl md:p-5">
               The cost of studying in Canada for international students depends on several factors,
@@ -24,12 +26,12 @@ function CostOfStudy() {
             <div className="border font-semibold md:w-1/2 rounded-xl px-5 py-4 text-xl text-gray-500 my-6">
               Tuition Fees (Average per annum)
             </div>
+
             <div className="bg-white border border-gray-200 rounded-xl p-5 text-lg font-semibold flex flex-col md:flex-row md:justify-between">
               <p className="mb-2 md:mb-0">PG Diploma, Diploma & Certificate Program</p>
               <p>CAD 15,000 – 20,000</p>
             </div>
 
-<<<<<<< HEAD
             <div className="bg-white border border-gray-200 rounded-xl p-5 text-lg font-semibold flex flex-col md:flex-row md:justify-between my-4">
               <p className="mb-2 md:mb-0">Bachelor's</p>
               <p>CAD 15,000 – 30,000</p>
@@ -47,9 +49,6 @@ function CostOfStudy() {
             <div className="bg-white border border-gray-200 rounded-xl px-5 py-4 font-semibold flex justify-end text-lg">
               Approx. CAD 20,000
             </div>
-=======
-            <main className="bg-blue-50 rounded-4xl text-black font-sans min-h-screen md:px-5">
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
 
             {/* Accommodation */}
             <h2 className="border font-semibold md:w-1/2 rounded-xl px-5 py-4 text-xl text-gray-500 my-6">
@@ -65,7 +64,7 @@ function CostOfStudy() {
             </div>
             <div className="bg-white border border-gray-200 rounded-xl p-5 text-lg font-semibold flex flex-col md:flex-row md:justify-between">
               <p className="mb-2 md:mb-0">Homestay</p>
-              <p>CAD 1000 – 1,300</p>
+              <p>CAD 1,000 – 1,300</p>
             </div>
           </div>
         </div>

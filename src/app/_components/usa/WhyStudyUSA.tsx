@@ -10,9 +10,6 @@ import {
 import React from "react";
 // import StudyAbroadForm from "./study-abroad/StudyAbroadForm";
 
-
-
-
 const reasons = [
   {
     icon: Globe,
@@ -45,6 +42,7 @@ const WhyStudyUsa = () => {
   return (
     <section className="bg-white py-16 px-4 lg:px-24">
       <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-start">
+        {/* Left: Reasons */}
         <div className="space-y-6">
           <h2 className="text-3xl font-bold text-gray-900 mb-4 underline decoration-red-500 decoration-2 underline-offset-5">
             Why Study in the USA?
@@ -59,31 +57,23 @@ const WhyStudyUsa = () => {
                 <div className="bg-blue-100 p-3 rounded-full">
                   <item.icon className="w-5 h-5 text-blue-700" />
                 </div>
-<<<<<<< HEAD
                 <div>
                   <h4 className="text-lg font-semibold text-gray-900">
                     {item.title}
                   </h4>
                   <p className="text-sm text-gray-600 mt-1">{item.desc}</p>
-=======
-
-
-
-                {/* Right: Your Finalized Form */}
-                <div className="w-full">
-                    {/* <StudyAbroadForm /> */}
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        Right: Your Finalized Form
-         {/* <div className="w-full">
-          <StudyAbroadForm />
-        </div> */}
-     </div>
+        {/* Right: Your Finalized Form */}
+        <div className="w-full">
+          {/* Uncomment when you have the form */}
+          {/* <StudyAbroadForm /> */}
+        </div>
+      </div>
     </section>
   );
 };

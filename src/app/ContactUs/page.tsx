@@ -142,6 +142,7 @@ const Contact = () => {
 
       <Navigation />
       <HeroSection />
+      
 
       <section id="contact" className="py-10 container px-4  mb-8 mx-auto bg-gradient-to-br from-blue-950 to-slate-700  rounded-lg relative overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">

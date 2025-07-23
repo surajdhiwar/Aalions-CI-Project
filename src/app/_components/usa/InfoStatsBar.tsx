@@ -36,22 +36,19 @@ const InfoStatsBar = () => {
       variants={container}
       initial="hidden"
       whileInView="show"
-<<<<<<< HEAD
-      viewport={{ once: false, amount: 0.5 }} // 👈 triggers every time 50% of it enters view
+      viewport={{ once: true, amount: 0.5 }} // ✅ only one viewport prop
       transition={{ duration: 0.6, ease: "easeOut" }}
-=======
-      viewport={{ once: true, amount: 0.5 }}
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
       className="mt-10 md:mt-16 bg-[#e9eef6] rounded-3xl px-6 py-6 md:px-10 md:py-8 flex flex-col md:flex-row justify-between items-center text-center shadow-sm"
     >
       {stats.map((stat, index) => (
         <motion.div
           key={index}
           variants={item}
-          className={`flex-1 px-4 py-4 ${index < stats.length - 1
+          className={`flex-1 px-4 py-4 ${
+            index < stats.length - 1
               ? "border-b md:border-b-0 md:border-r border-gray-300"
               : ""
-            }`}
+          }`}
         >
           <h3 className="text-2xl font-bold text-[#1f3f98]">{stat.number}</h3>
           <p className="text-gray-800 font-medium mt-1">{stat.label}</p>

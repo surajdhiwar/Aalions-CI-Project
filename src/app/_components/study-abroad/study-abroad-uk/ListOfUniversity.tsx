@@ -1,7 +1,7 @@
-<<<<<<< HEAD
-=======
 
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
+
+
+
 import ScrollContainer from "react-indiana-drag-scroll";
 
 function ListOfUniversity() {
@@ -73,23 +73,23 @@ function ListOfUniversity() {
       <div className="bg-[#e9eff6] py-16 px-4 overflow-x-hidden">
         <div className="max-w-7xl mx-auto">
           <h3 className="text-3xl font-bold text-center mb-6">
-<<<<<<< HEAD
+
             <span className="text-blue-600 underline decoration-red-500">
               List of Universities
             </span>{" "}
             in the UK
-=======
+
             <span className="text-blue-600 underline decoration-red-500">List of Universities</span> in the UK
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
+
           </h3>
 
           <p className="text-center text-gray-700 max-w-3xl mx-auto mb-10">
             The UK is an educational hub for international students to attain a
-<<<<<<< HEAD
+
             globally recognized education. Here are some of the top{" "}
-=======
+
             globally recognized education. Here are some of the top
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
+
             <a
               href="https://www.edwiseinternational.com/blogs/best-universities-in-the-uk-2021-for-international-students.html"
               className="text-blue-700 font-medium ml-1 underline"
@@ -140,11 +140,11 @@ function ListOfUniversity() {
         </div>
       </div>
     </section>
-<<<<<<< HEAD
+
   );
-=======
-  )
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
+
+  
+
 }
 
 export default ListOfUniversity;

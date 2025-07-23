@@ -5,12 +5,12 @@ import Image from "next/image";
 export default function SpainHeroSection({ onFreeConsultClick }: { onFreeConsultClick: () => void }) {
   return (
     <section className="relative bg-white">
-<<<<<<< HEAD
+
       <div className="max-w-7xl mx-auto px-4 py-16 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-=======
+
       {/* -------- Hero -------- */}
       <div className="max-w-7xl mx-auto px-4 pt-16 pb-0 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
+
         {/* Text */}
         <div>
           <h1 className="text-4xl sm:text-5xl font-light leading-snug text-black">
@@ -49,6 +49,7 @@ export default function SpainHeroSection({ onFreeConsultClick }: { onFreeConsult
           <StatItem value="220K+" label="International Students" />
           <StatItem value="1 Year" label="Post-Study Work Visa" />
         </div>
+      </div>
       </div>
     </section>
   );

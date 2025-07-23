@@ -1,62 +1,68 @@
-<<<<<<< HEAD
-'use client';
+"use client";
 
-import { FileBadge2 } from 'lucide-react';
-import BookConsultationForm from '../BookConsultationForm';
+import { FileBadge2 } from "lucide-react";
+import BookConsultationForm from "../BookConsultationForm";
 
 function WhyStudy() {
+  const sections = [
+    {
+      title: "GLOBAL RECOGNITION",
+      content:
+        "Students who have studied at the universities in New Zealand are earning a reputation as innovative thinkers and are being addressed as “The New World Class”. Qualifications are recognized internationally.",
+    },
+    {
+      title: "BEST OF BOTH WORLDS QUALIFICATION",
+      content:
+        "Coupled with lower costs and international recognition, New Zealand essentially offers the Best of Both Worlds. New Zealand's qualifications have a reputation for being both practical and modern.",
+    },
+    {
+      title: "MIGRATION AND JOB SEARCH OPPORTUNITY",
+      content:
+        "Students are given a visa to search for a job after completion of their course and also have a good opportunity to immigrate. They also get 2–3 years of post-study work visa if they study in New Zealand.",
+    },
+    {
+      title: "INSTITUTIONS AND COURSES ACCREDITED BY NZQA",
+      content:
+        "The New Zealand Quality Assurance Framework (NZQA) assures the quality of the programs offered by state institutions and private establishments, which in turn ensures that New Zealand offers programs of international standards.",
+    },
+    {
+      title: "1–3 YEARS OF POST STUDY WORK VISA",
+      content:
+        "You can apply for a PSW if you have recently finished your studies in New Zealand. It allows you to stay and work for up to 3 years depending on the course you have undertaken.",
+    },
+    {
+      title: "LOW TUITION FEES",
+      content:
+        "The cost for students who wish to study abroad in New Zealand, including accommodation, food, and transportation, is relatively lower compared to many other study destinations. This makes studying in New Zealand more financially feasible for many students.",
+    },
+  ];
+
   return (
     <div className="p-6 md:flex md:justify-between md:items-start gap-10 max-w-7xl mx-auto">
       {/* Left content */}
       <div className="md:w-2/3 mt-10">
         <h1 className="text-4xl md:text-5xl font-light mb-6">
-          Why <span className="text-black font-semibold">Study In New Zealand?</span>
+          Why{" "}
+          <span className="text-black font-semibold">
+            Study In New Zealand?
+          </span>
         </h1>
 
-        {[
-          {
-            title: 'GLOBAL RECOGNITION',
-            content:
-              'Students who have studied at the universities in New Zealand are earning a reputation as innovative thinkers and are being addressed as “The New World Class”. Qualifications are recognized internationally.',
-          },
-          {
-            title: 'BEST OF BOTH WORLDS QUALIFICATION',
-            content:
-              "Coupled with lower costs and international recognition, New Zealand essentially offers the Best of Both Worlds. New Zealand's qualifications have a reputation for being both practical and modern.",
-          },
-          {
-            title: 'MIGRATION AND JOB SEARCH OPPORTUNITY',
-            content:
-              'Students are given a visa to search for a job after completion of their course and also have a good opportunity to immigrate. They also get 2-3 years of post-study work visa if they study in New Zealand.',
-          },
-          {
-            title: 'INSTITUTIONS AND COURSES ACCREDITED BY NZQA',
-            content:
-              'The New Zealand Quality Assurance Framework (NZQA) assures the quality of the programs offered by state institutions and private establishments, which in turn ensures that New Zealand offers programs of international standards.',
-          },
-          {
-            title: '1 - 3 YEARS OF POST STUDY WORK VISA',
-            content:
-              'You can apply for PSW if you have currently finished your studies in New Zealand. It allows you to stay and work for up to 3 years depending on the course you have undertaken.',
-          },
-          {
-            title: 'LOW TUITION FEES',
-            content:
-              'The cost for students who wish to study abroad in New Zealand, including accommodation, food, and transportation, is relatively lower compared to many other study destinations. This makes studying in New Zealand more financially feasible for many students.',
-          },
-        ].map((section, index) => (
+        {sections.map((section, index) => (
           <section key={index} className="mb-6 mt-10">
             <h2 className="font-bold text-2xl flex items-center gap-2">
-              <FileBadge2 />
+              <FileBadge2 className="text-blue-900" />
               {section.title}
             </h2>
             <p className="text-xl text-gray-700 mt-5 ml-10">{section.content}</p>
-            <hr className="border-t border-gray-300 mt-6" />
+            {index < sections.length - 1 && (
+              <hr className="border-t border-gray-300 mt-6" />
+            )}
           </section>
         ))}
       </div>
 
-      {/* Right content: BookConsultationForm */}
+      {/* Right content */}
       <div className="md:w-1/3 mt-10">
         <BookConsultationForm />
       </div>
@@ -65,87 +71,3 @@ function WhyStudy() {
 }
 
 export default WhyStudy;
-=======
-'use client'
-import { FileBadge2, FileText, IdCardLanyard } from 'lucide-react'
-import { useEffect, useRef, useState, type JSX } from 'react';
-import BookConsultationForm from '../BookConsultationForm';
-function WhyStudy() {
-  return (
-    <>
-
-      <div className="ml-20 p-6 md:flex md:justify-between md:items-start gap-10 max-w-6xl mx-auto">
-        <div className="md:w-2/3 mt-10">
-          <h1 className="text-4xl md:text-5xl font-lightl mb-6">
-            Why <span className="text-black font-semibold">Study In New Zealand?
-            </span>
-          </h1>
-          <section className="mb-6 mt-10">
-            <h2 className="font-bold text-2xl flex items-center gap-2 top-5">
-              <span><FileBadge2 /></span> GLOBAL RECOGNITION
-            </h2>
-            <p className="text-xl text-gray-700 mt-5 text justify-center ml-10">
-              Students who have studied at the universities in New Zealand are earning a reputation as
-              innovative thinkers and are being addressed as “The New World Class”. Qualifications are
-              recognized internationally.
-            </p>
-          </section>
-          <hr className="border-t border-gray-300" />
-
-          <section className="mb-6 mt-10">
-            <h2 className="font-bold text-2xl flex items-center gap-2 top-5">
-              <span><FileBadge2 /></span> BEST OF BOTH WORLDS QUALIFICATION
-            </h2>
-            <p className="text-xl text-gray-700 mt-5 text justify-center ml-10">
-              Coupled with lower costs and international recognition, New Zealand essentially offers the Best of Both Worlds. New Zealand's qualifications have a reputation for being both practical and modern.
-            </p>
-          </section>
-          <hr className="border-t border-gray-300" />
-
-          <section className="mb-6 mt-10">
-            <h2 className="font-bold text-2xl flex items-center gap-2 top-5">
-              <span><FileBadge2 /></span> MIGRATION AND JOB SEARCH OPPORTUNITY
-            </h2>
-            <p className="text-xl text-gray-700 mt-5 text justify-center ml-10">
-              Students are given a visa to search for a job after completion of their course and also have a good opportunity to immigrate. They also get 2-3 years of post-study work visa if they study in New Zealand.
-            </p>
-          </section>
-          <hr className="border-t border-gray-300" />
-
-          <section className="mb-6 mt-10">
-            <h2 className="font-bold text-2xl flex items-center gap-2 top-5">
-              <span><FileBadge2 /></span> INSTITUTIONS AND COURSES ACCREDITED BY NZQA
-            </h2>
-            <p className="text-xl text-gray-700 mt-5 text justify-center ml-10">
-              The New Zealand Quality Assurance Framework (NZQA) assures the quality of the programs offered by state institutions and private establishments, which in turn ensures that New Zealand offers programs of international standards.
-            </p>
-          </section>
-          <hr className="border-t border-gray-300" />
-
-          <section className="mb-6 mt-10">
-            <h2 className="font-bold text-2xl flex items-center gap-2 top-5">
-              <span><FileBadge2 /></span> 1 - 3 YEARS OF POST STUDY WORK VISA
-            </h2>
-            <p className="text-xl text-gray-700 mt-5 text justify-center ml-10">
-              You can apply for PSW if you have currently finished your studies in New Zealand. It allows you to stay and work for up to 3 years depending on the course you have undertaken.
-            </p>
-          </section>
-          <hr className="border-t border-gray-300" />
-
-          <section className="mb-6 mt-10">
-            <h2 className="font-bold text-2xl flex items-center gap-2 top-5">
-              <span><FileBadge2 /></span> LOW TUITION FEES
-            </h2>
-            <p className="text-xl text-gray-700 mt-5 text justify-center ml-10">
-              The cost for students who wish to study abroad in New Zealand, including accommodation, food, and transportation, is relatively lower compared to many other study destinations. This makes studying in New Zealand more financially feasible for many students.                 </p>
-          </section>
-
-          <hr className="border-t border-gray-300" />
-
-        </div>
-      </div>
-    </>
-  )
-}
-export default WhyStudy;
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3

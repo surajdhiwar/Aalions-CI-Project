@@ -1,36 +1,24 @@
 "use client";
 
-<<<<<<< HEAD
-import Navigation from "~/app/_components/navigation1";
-import HeroSectiondubaipage from "~/app/_components/dubai/Hero";
-import StatsCard from "~/app/_components/dubai/next";
-import WhyStudyInDubai from "~/app/_components/dubai/left";
-import ContactFormSection from "~/app/_components/study-abroad/home/contact-form";
-=======
 import { useState } from "react";
 
-import TOC from "~/app/_components/dubai/TOC";
+import Navigation from "~/app/_components/navigation1";
 import Hero from "~/app/_components/dubai/Hero";
 import ConsultationForm from "~/app/_components/dubai/Consultation form";
 import StatsCard from "~/app/_components/dubai/next";
 import WhyStudyInDubai from "~/app/_components/dubai/left";
-import Navigation from "~/app/_components/navigation1";
-import ContactFormSection from '~/app/_components/study-abroad/home/contact-form';
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
+import ContactFormSection from "~/app/_components/study-abroad/home/contact-form";
 import UniversitiesListSection from "~/app/_components/dubai/cadrs";
 import PopularCoursesSection from "~/app/_components/dubai/cardsdubai";
 import CostOfStudying from "~/app/_components/dubai/costofstudying";
 import ScholarshipsSection from "~/app/_components/dubai/ScholarshipsSection";
 import CareerProspectsSection from "~/app/_components/dubai/CareerProspectsSection";
+import TOC from "~/app/_components/dubai/TOC";
 import SuccessStories from "~/app/_components/dubai/SuccessStories";
 import FAQ from "~/app/_components/study-abroad/faq";
 import YourJourney from "~/app/_components/study-abroad/your-journey";
 import FooterSection from "~/app/_components/footer1";
 
-<<<<<<< HEAD
-=======
-// FAQs
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
 const IndiaFAQs = [
   {
     question: "Is it possible to do part-time jobs on a student visa in Dubai?",
@@ -40,49 +28,25 @@ const IndiaFAQs = [
   {
     question: "What are the different job opportunities in Dubai?",
     answer:
-<<<<<<< HEAD
-      "Over the past few decades, Dubai has become a land of opportunities. The country is going through a phase of immense growth, expansion, and development; it needs people from different backgrounds and countries with the right experience and education, and that too in large numbers.",
-=======
       "Dubai offers jobs in tech, healthcare, hospitality, business, and more due to fast-paced development.",
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
   },
   {
     question: "Is IELTS mandatory for studying in Dubai?",
     answer:
-<<<<<<< HEAD
-      "Yes, to study in UAE for Indian students, IELTS is mandatory. Universities generally prefer IELTS for assessing English language proficiency.",
-=======
       "Yes. Most Dubai universities require IELTS or equivalent English proficiency test scores.",
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
   },
   {
     question: "What is the cost of studying in Dubai?",
     answer:
-<<<<<<< HEAD
-      "To study in UAE for Indian students the costs are: Foundation: AED 44,250 to AED 109,145 (INR 10L to 24.7L); Bachelors: AED 37,000 to AED 109,145 (INR 16.2L to 22.6L); Masters: AED 48,000 to AED 134,671 (INR 10.8L to 30.4L).",
-=======
       "Foundation: AED 44,250 to 109,145; Bachelors: AED 37,000 to 109,145; Masters: AED 48,000 to 134,671.",
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
   },
   {
     question: "What are the best Master’s degree programs in Dubai for Indian students?",
     answer:
-<<<<<<< HEAD
-      "Universities in Dubai provide excellent options for Master’s programs, such as: MBA, engineering, accounting and finance, tourism and hospitality, architecture, aviation, and design studies.",
-  },
-];
-
-export default function Studyabroad() {
-  return (
-    <>
-      <Navigation />
-      <HeroSectiondubaipage />
-=======
       "Popular choices include MBA, engineering, architecture, aviation, finance, and hospitality.",
   },
 ];
 
-// Documents
 const doc_items = [
   {
     heading: "Documents required to study in Dubai",
@@ -101,7 +65,6 @@ const doc_items = [
   },
 ];
 
-// Visa
 const visa_items = [
   {
     heading: "Dubai Study Visa Process",
@@ -118,12 +81,12 @@ const visa_items = [
   },
 ];
 
-// Component for Docs & Visa
 function MoreAboutDubai({ onFreeConsultClick }: { onFreeConsultClick: () => void }) {
   return (
     <>
       <h1 className="text-3xl lg:text-5xl text-center my-10">
-        More About <span className="font-semibold underline decoration-red-600 underline-offset-4">Dubai</span>
+        More About{" "}
+        <span className="font-semibold underline decoration-red-600 underline-offset-4">Dubai</span>
       </h1>
 
       <div className="flex flex-col md:flex-row lg:justify-evenly lg:mx-15">
@@ -132,17 +95,13 @@ function MoreAboutDubai({ onFreeConsultClick }: { onFreeConsultClick: () => void
         </div>
 
         <section>
-          {/* Documents Section */}
           <div id="document" className="m-4 md:m-10 scroll-m-20">
             {doc_items.map((item, idx) => (
               <div key={idx} className="border-2 p-5 md:p-10 rounded-4xl">
                 <h2 className="text-2xl font-semibold mb-3">{item.heading}</h2>
                 {item.description}
                 <button
-                  onClick={() => {
-                    console.log("Document Button Clicked");
-                    onFreeConsultClick();
-                  }}
+                  onClick={onFreeConsultClick}
                   className="mt-6 px-6 py-3 bg-[#183D8C] hover:bg-[#102b6a] text-white font-semibold rounded-xl shadow-md"
                 >
                   Free Expert Consultation
@@ -151,17 +110,13 @@ function MoreAboutDubai({ onFreeConsultClick }: { onFreeConsultClick: () => void
             ))}
           </div>
 
-          {/* Visa Section */}
           <div id="visa" className="m-4 md:m-10">
             {visa_items.map((item, idx) => (
               <div key={idx} className="border-2 p-5 md:p-10 rounded-4xl">
                 <h2 className="text-2xl font-semibold mb-3">{item.heading}</h2>
                 {item.description}
                 <button
-                  onClick={() => {
-                    console.log("Visa Button Clicked");
-                    onFreeConsultClick();
-                  }}
+                  onClick={onFreeConsultClick}
                   className="mt-6 px-6 py-3 bg-[#183D8C] hover:bg-[#102b6a] text-white font-semibold rounded-xl shadow-md"
                 >
                   Free Expert Consultation
@@ -175,7 +130,6 @@ function MoreAboutDubai({ onFreeConsultClick }: { onFreeConsultClick: () => void
   );
 }
 
-// Main Page
 export default function StudyAbroadDubaiPage() {
   const [showModal, setShowModal] = useState(false);
 
@@ -184,7 +138,6 @@ export default function StudyAbroadDubaiPage() {
       <Navigation />
       <Hero onFreeConsultClick={() => setShowModal(true)} />
       <ConsultationForm show={showModal} onClose={() => setShowModal(false)} />
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
       <StatsCard />
       <WhyStudyInDubai />
       <ContactFormSection />
@@ -193,19 +146,11 @@ export default function StudyAbroadDubaiPage() {
       <CostOfStudying />
       <ScholarshipsSection />
       <CareerProspectsSection />
-<<<<<<< HEAD
-      <MoreAboutDubai />
-=======
       <MoreAboutDubai onFreeConsultClick={() => setShowModal(true)} />
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
       <SuccessStories />
       <FAQ faqs={IndiaFAQs} title="FAQs" />
       <YourJourney />
       <FooterSection />
     </>
   );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 4c72df5976ca02799aeb9fef27864296e63e77f3
