@@ -5,7 +5,7 @@ import { ArrowLeft, Briefcase, Calendar, MapPin } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Navigation from "~/app/_components/Navigation";
 import Footer from "~/app/_components/Footer";
-
+import Link from "next/link";
 export default function JobDetailsPage({ params }: { params: { id: string } }) {
   const router = useRouter();
   const job = jobList.find((job) => job.id === params.id);
@@ -40,9 +40,11 @@ export default function JobDetailsPage({ params }: { params: { id: string } }) {
         </span>
       </div>
 
+  <Link href={`/joc-jobdetails-form/${job.id}`} className="block">
       <button className="bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-md font-semibold mb-10">
         Apply Now
       </button>
+  </Link>
 
       <div className="space-y-6 text-gray-700 leading-relaxed">
         <div>
