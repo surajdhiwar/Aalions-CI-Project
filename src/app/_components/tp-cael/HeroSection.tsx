@@ -1,10 +1,15 @@
 "use client"
 import Image from "next/image";
-import StudyAbroadModal from "../study-abroad/study-mauritius/StudyAbroadModal";
-import { useState } from "react";
 
-function HeroSection() {
-  const [showModal, setShowModal] = useState(false);
+import { useState } from "react";
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+
+
+function HeroSection({ onConsultClick }: HeroSectionProps
+) {
+  
 
   return (
     <section className="bg-gray-100 py-12" data-aos="fade-in" data-duration="0">
@@ -32,7 +37,7 @@ function HeroSection() {
             <button
               id="openPopup"
               className="bg-blue-900 hover:bg-blue-700 text-white font-medium py-2 px-5 rounded transition cursor-pointer"
-                onClick={() => setShowModal(true)} >
+                onClick={onConsultClick} >
               Free Expert Consultation
             </button>
           </div>
@@ -49,7 +54,7 @@ function HeroSection() {
           </div>
         </div>
       </div>
-      {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
+    
     </section>
   );
 }

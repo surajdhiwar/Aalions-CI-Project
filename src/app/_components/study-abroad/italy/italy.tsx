@@ -5,12 +5,17 @@ import { BookOpen, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import React from "react";
 import Image from "next/image";
 import { FileText, FileSearch } from "lucide-react";
-import BookConsultationForm from "../BookConsultationForm";
+//import BookConsultationForm from '../BookCosultationForm';
 import Link from "next/link";
 import FAQ from "~/app/_components/study-abroad/faq";
 import YourJourney from "~/app/_components/study-abroad/your-journey";
+import FreeExpertConsultation from '~/app/_components/FreeExpertConsultation';
+import ContactFormSection from '~/app/_components/study-abroad/home/contact-form';
 
-const Herosection = () => {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+const Herosection = ({ onConsultClick }: HeroSectionProps) => {
     const [showModal, setShowModal] = useState(false);
     return (
         <>
@@ -24,7 +29,7 @@ const Herosection = () => {
                         </h1>
                         
                             <button className="mt-6 bg-[#143B85] text-white hover:bg-white hover:text-[#143B85] border border-[#143B85] px-6 py-3 rounded-md font-semibold transition-colors duration-300"
-                             onClick={() => setShowModal(true)}
+                              onClick={onConsultClick}
                              >
                                 Free Expert Consultation
                             </button>
@@ -65,7 +70,7 @@ const Herosection = () => {
                         </div>
                     </div>
                 </div>
-                {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
+                
             </section>
         </>
     );
@@ -141,7 +146,6 @@ const Secondsection = () => {
         </section>
     );
 };
-
 const universities = [
     {
         name: "Istituto Marangoni",
@@ -208,10 +212,10 @@ const UniversityList = () => {
     return (
         <div className="bg-[#e8eff8] py-10 px-4">
             <h2 className="text-3xl font-bold text-center">
-                <span className="underline decoration-red-500 underline-offset-4">List of Universities</span> In Mauritius
+                <span className="underline decoration-red-500 underline-offset-4">List of Universities</span> In Itely
             </h2>
             <p className="text-center text-gray-600 mt-2">
-                Mauritius is a top choice for international students seeking a prestigious education.
+                Itley is a top choice for international students seeking a prestigious education.
                 <br />
                 Here are some top universities where we have successfully placed students.
             </p>
@@ -271,13 +275,14 @@ const UniversityList = () => {
                 )}
             </div>
 
-            <div className="flex justify-center items-center p-8">
-                <Link href="/partnered-universities">
-                    <button className="bg-white hover:bg-[#143B85] text-blue-800 hover:text-white font-semibold py-3 px-8 rounded-lg border-2 border-[#143B85] shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-blue-300">
-                        View our Partnered Universities
-                    </button>
-                </Link>
-            </div>
+            <div className="text-center mt-8">
+            <a
+              href="/study-abroad/partnered-universities"
+              className="inline-block border border-blue-900 text-blue-900 px-6 py-2 rounded-full hover:bg-blue-900 hover:text-white transition"
+            >
+              View Our Partnered Universities
+            </a>
+          </div>
         </div>
     );
 };
@@ -546,7 +551,7 @@ const CareerProspects = () => {
     );
 };
 
-const Moredetailsection = () => {
+const Moredetailsection = ({ onConsultClick }: HeroSectionProps) => {
     const [activeTab, setActiveTab] = useState("documents");
     const documentsRef = useRef<HTMLDivElement>(null);
     const visaRef = useRef<HTMLDivElement>(null);
@@ -638,11 +643,12 @@ const Moredetailsection = () => {
                                     <li>Other entrance exams (GRE/GMAT) scores</li>
                                     <li>Recommendation Letters (LORs)</li>
                                 </ul>
-                                <Link href="/study-abroad">
-                                    <button className="mt-6 bg-white text-[#143B85] hover:bg-[#143B85] hover:text-white border border-[#143B85] px-6 py-3 rounded-md font-semibold transition-colors duration-300">
+                                
+                                    <button className="mt-6 bg-white text-[#143B85] hover:bg-[#143B85] hover:text-white border border-[#143B85] px-6 py-3 rounded-md font-semibold transition-colors duration-300"
+                                     onClick={onConsultClick}>
                                         Free Expert Consultation
                                     </button>
-                                </Link>
+                               
                             </div>
 
                             <div ref={visaRef} className="bg-gray-50 p-6 rounded-2xl shadow-lg scroll-mt-24">
@@ -662,11 +668,12 @@ const Moredetailsection = () => {
                                     <li>Air Ticket (depends)</li>
                                     <li>Proof of Accommodation</li>
                                 </ul>
-                                <Link href="/study-abroad">
-                                    <button className="mt-6 bg-white text-[#143B85] hover:bg-[#143B85] hover:text-white border border-[#143B85] px-6 py-3 rounded-md font-semibold transition-colors duration-300">
+                                
+                                    <button className="mt-6 bg-white text-[#143B85] hover:bg-[#143B85] hover:text-white border border-[#143B85] px-6 py-3 rounded-md font-semibold transition-colors duration-300"
+                                    onClick={onConsultClick}>
                                         Free Expert Consultation
                                     </button>
-                                </Link>
+                                
                             </div>
                         </div>
                     </div>
@@ -936,10 +943,12 @@ const FaqItaly = [
 ];
 
 const Italy = () => {
+    const [showModal, setShowModal] = useState(false);
     return (
         <div>
-            <Herosection />
+            <Herosection onConsultClick={() => setShowModal(true)}/>
             <Secondsection />
+            <ContactFormSection/>
             <UniversityList />
             <PopularCoursesSection />
             <Costofstudying />
@@ -947,11 +956,13 @@ const Italy = () => {
             <Scholarships />
             <CareerProspects />
 
-            <Moredetailsection />
+            <Moredetailsection onConsultClick={() => setShowModal(true)} />
 
             <SucscessStories />
             <FAQ faqs={FaqItaly} title="FAQs" />
             <YourJourney />
+             {/* Modal Component */}
+                          <FreeExpertConsultation show={showModal} onClose={() => setShowModal(false)} />
         </div>
     );
 };

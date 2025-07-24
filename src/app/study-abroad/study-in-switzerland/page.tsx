@@ -33,7 +33,6 @@ const StudyInSwitzerland = () => {
       <Scholarships />
       <CareerProspectsSection />
       <MoreAbout onFreeConsultClick={() => setShowModal(true)} /> 
-      <RelatedArticles />
       <SuccessStories />
       <Faq faqs={[
          {

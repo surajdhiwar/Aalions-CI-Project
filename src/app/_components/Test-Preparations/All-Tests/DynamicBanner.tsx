@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import StudyAbroadModal from "../../study-abroad/study-mauritius/StudyAbroadModal";
+import MultiStepConsultationForm from "../../FreeExpertConsultation";
+
 
 interface DynamicBannerProps {
   titleTop: string;
@@ -26,7 +27,12 @@ export default function DynamicBanner({
   gradientFrom = "white",
   gradientTo = "#fef5f5",
 }: DynamicBannerProps) {
+  
   const [showModal, setShowModal] = useState(false);
+
+function onConsultClick(): void {
+  setShowModal(true);
+}
 
   return (
     <section
@@ -48,8 +54,7 @@ export default function DynamicBanner({
 
           <button
             className="mt-8 bg-[#143B85] text-white px-7 py-4 rounded-md text-lg font-semibold"
-            onClick={() => setShowModal(true)}
-          >
+            onClick={onConsultClick}>
             {buttonText}
           </button>
         </div>
@@ -65,7 +70,8 @@ export default function DynamicBanner({
           />
         </div>
       </div>
-      {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
+     {/* Modal Component */}
+      <MultiStepConsultationForm show={showModal} onClose={() => setShowModal(false)} />
     </section>
   );
 }

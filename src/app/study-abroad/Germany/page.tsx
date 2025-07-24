@@ -57,7 +57,6 @@ export default function GermanyPage() {
       <CareerProspectsSection />
       <MoreAbout onFreeConsultClick={() => setShowModal(true)} />
 
-      <RelatedArticles />
       <SuccessStories />
       <FAQ faqs={[
         {

@@ -1,9 +1,12 @@
+"use client"
 import StudyabroadSection from "~/app/_components/study-abroad/abroad/StudyabroadSection";
 import NavigationSection from "~/app/_components/navigation1";
 import FooterSection from "~/app/_components/footer1";
 import FAQ from "~/app/_components/study-abroad/faq";
 import YourJourney from "~/app/_components/study-abroad/your-journey";
 import ContactFormSection from "../../_components/study-abroad/home/contact-form";
+import { useState } from "react";
+import FreeExpertConsulation from "~/app/_components/FreeExpertConsultation";
 
  const Abroadfaqs = [
   {
@@ -34,14 +37,17 @@ import ContactFormSection from "../../_components/study-abroad/home/contact-form
 
 
 const Studyabroad = () => {
+  const [showModal, setShowModal] = useState(false);
    return (
   <main>
    <NavigationSection />
-    <StudyabroadSection />
+    <StudyabroadSection onConsultClick={() => setShowModal(true)}/>
     <ContactFormSection />
     <FAQ faqs={Abroadfaqs} title="Frequently Asked Questions" />
     <YourJourney/>
     <FooterSection />
+     {/* Modal Component */}
+          <FreeExpertConsulation show={showModal} onClose={() => setShowModal(false)} />
   </main>
    );
 };

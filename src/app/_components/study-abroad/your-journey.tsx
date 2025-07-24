@@ -55,9 +55,11 @@ const YourJourney: React.FC<JourneyHeroProps> = ({
                   >
                     <div className="absolute inset-0 bg-black transform translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></div>
                     <span className="relative z-10 flex items-center justify-center group-hover:text-white transition-colors duration-300">
+                     <Link href="/Contact">
                       <span className="transform group-hover:scale-105 transition-transform duration-300">
                         Contact Us
                       </span>
+                      </Link>
                       <svg
                         className="ml-2 w-4 h-4 transform group-hover:translate-x-1 group-hover:scale-110 transition-all duration-300"
                         fill="none"

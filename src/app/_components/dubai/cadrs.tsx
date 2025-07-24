@@ -147,11 +147,14 @@ export default function UniversityList() {
           </div>
         )}
       </div>
-      <div className="flex justify-center mt-10">
-        <button className="px-6 py-3 bg-white text-blue-700 border border-blue-600 rounded-xl text-lg font-medium shadow hover:bg-blue-50 transition-all duration-300">
-          View Our Partnered Universities
-        </button>
-      </div>
+      <div className="text-center mt-8">
+            <a
+              href="/study-abroad/partnered-universities"
+              className="inline-block border border-blue-600 text-blue-600 px-6 py-2 rounded-full hover:bg-blue-600 hover:text-white transition"
+            >
+              View Our Partnered Universities
+            </a>
+          </div>
     </div>
   );
 }

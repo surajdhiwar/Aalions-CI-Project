@@ -1,8 +1,18 @@
 "use client";
+import Link from "next/link";
+
 import Image from "next/image";
-function HeroSection2() {
+
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+
+function HeroSection2({ onConsultClick }: HeroSectionProps)
+{
+    
     return (
         <>
+
             <section className="bg-blue-50 py-10 px-6 lg:px-24 flex flex-col lg:flex-row justify-between items-center">
                 <div className="max-w-2xl">
                     <h1 className="text-4xl font-semibold text-blue-900 mb-2">SAT – 2025</h1>
@@ -26,7 +36,8 @@ function HeroSection2() {
                             </p>
                         </div>
                     </div>
-                    <button className="bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition">
+                    <button className="bg-blue-900 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition" 
+                    onClick={onConsultClick}>
                         Free Expert Consultation
                     </button>
                 </div>
@@ -34,7 +45,7 @@ function HeroSection2() {
                 <div className="mt-10 lg:mt-0 lg:ml-12 text-right">
                     <div className="rounded-3xl overflow-hidden shadow-md">
                         <Image
-                            src="/writing-the-notes.jpg"
+                            src="/cael.jpg"
                             alt="ACT Preparation"
                             width={300}
                             height={300}
@@ -47,6 +58,7 @@ function HeroSection2() {
                         Last updated – 19 October '24
                     </p>
                 </div>
+                
             </section>
         </>
     );

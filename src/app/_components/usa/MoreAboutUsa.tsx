@@ -3,7 +3,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { FileText, BadgeCheck, ArrowRight } from "lucide-react";
 
-const MoreAboutUsa = () => {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+ export default function MoreAbout({ onConsultClick }: HeroSectionProps)  {
   const [activeSection, setActiveSection] = useState("documents");
 
   const documentsRef = useRef<HTMLDivElement | null>(null);
@@ -140,7 +143,8 @@ const MoreAboutUsa = () => {
               <li>Declaration Certificate of Finance</li>
               <li>Test Score Report</li>
             </ul>
-            <button className="inline-flex items-center gap-2 bg-blue-700 text-white px-6 py-3 rounded-xl hover:bg-blue-800 transition">
+            <button className="inline-flex items-center gap-2 bg-blue-700 text-white px-6 py-3 rounded-xl hover:bg-blue-800 transition"
+            onClick={onConsultClick}>
               Free Expert Consultation
               <ArrowRight className="w-4 h-4" />
             </button>
@@ -167,7 +171,8 @@ const MoreAboutUsa = () => {
                 Attend scheduled appointment with all the necessary documents
               </li>
             </ul>
-            <button className="inline-flex items-center gap-2 bg-blue-700 text-white px-6 py-3 rounded-xl hover:bg-blue-800 transition">
+            <button className="inline-flex items-center gap-2 bg-blue-700 text-white px-6 py-3 rounded-xl hover:bg-blue-800 transition"
+            onClick={onConsultClick}>
               Free Expert Consultation
               <ArrowRight className="w-4 h-4" />
             </button>
@@ -177,5 +182,3 @@ const MoreAboutUsa = () => {
     </section>
   );
 };
-
-export default MoreAboutUsa;

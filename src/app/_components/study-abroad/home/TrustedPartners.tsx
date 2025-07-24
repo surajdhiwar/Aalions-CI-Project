@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 
 import { ChevronLeft, ChevronRight, GraduationCap, Users, Globe, Award, BookOpen } from "lucide-react"
 import { Button } from "~/components/ui/button"
-import ConsultationForm from "../../celpip/ConsultationForm"
+import FreeExpertConsulation from "~/app/_components/FreeExpertConsultation";
 
 const cardData = [
     {
@@ -118,7 +118,7 @@ export default function EducationServices() {
                                     >
                                         &times;
                                     </button>
-                                    <ConsultationForm show={isOpen} onClose={() => setIsOpen(false)} />
+                                    <FreeExpertConsulation show={isOpen} onClose={() => setIsOpen(false)} />
                                 </div>
                             </div>
                         )}
@@ -185,7 +185,7 @@ export default function EducationServices() {
                             >
                                 &times;
                             </button>
-                            <ConsultationForm show={isOpen} onClose={() => setIsOpen(false)} />
+                            <FreeExpertConsulation show={isOpen} onClose={() => setIsOpen(false)} />
                         </div>
                     </div>
                 )}

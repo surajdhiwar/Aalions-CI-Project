@@ -13,7 +13,7 @@ import Training from "../_components/ACT-Preparation/Training"
 import Miscellaneous from "../_components/ACT-Preparation/Miscellaneous"
 import FAQ from "../_components/ACT-Preparation/FAQ"
 import SuccessStories from "../_components/study-abroad/Germany/SuccessStories"
-import ConsultationForm from "../_components/study-abroad/study-abroad-france/ConsultationForm"
+import MultiStepConsultationForm from "../_components/FreeExpertConsultation";
 import { useState } from 'react'
 
 
@@ -24,11 +24,7 @@ export default function ACT_Preparation() {
     return (
         <><NavigationSection />
 
-            <Hero onFreeConsultClick={() => setShowModal(true)} />
-            <>
-                <ConsultationForm show={showModal} onClose={() => setShowModal(false)} />
-            </>
-
+            <Hero onConsultClick={() => setShowModal(true)}/>
             <Scrollingnavbar />
             <Overview />
             <Pattern />
@@ -39,11 +35,10 @@ export default function ACT_Preparation() {
             <Miscellaneous />
             <FAQ />
             <SuccessStories />
-
-
             <YourJourney />
             <FooterSection />
-
+            {/* Modal Component */}
+      <MultiStepConsultationForm show={showModal} onClose={() => setShowModal(false)} />
 
         </>
 

@@ -1,17 +1,22 @@
+"use client"
+import { useState } from "react";
 import GallerySection from "../_components/events/gallerySection";
 import HeroSection from "../_components/events/heroSection";
 import SectionNav from "../_components/events/sectionNav";
 import FooterSection from "../_components/footer1";
 import NavigationSection from "../_components/navigation1";
 import YourJourney from "../_components/study-abroad/your-journey";
+import FreeExpertConsulation from "../_components/FreeExpertConsultation";
 
 
 
 export default function Events() {
+    const [showModal, setShowModal] = useState(false);
     return (
         <>
             <NavigationSection />
-            <HeroSection />
+            <HeroSection onConsultClick={() => setShowModal(true)}/>
+                 <FreeExpertConsulation show={showModal} onClose={() => setShowModal(false)} />
             <SectionNav/>
 
             <section id="section1" className="mt-16 test-dtl-sections active animate-fade-in duration-200">

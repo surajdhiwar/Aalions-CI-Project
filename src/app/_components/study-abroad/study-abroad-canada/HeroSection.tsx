@@ -7,8 +7,11 @@ interface StatItem {
     label: string;
 }
 
-function HeroSection() {
-    const [showModal, setShowModal] = useState(false);
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+ function HeroSection({ onConsultClick }: HeroSectionProps) {
+    
     const stats: StatItem[] = [
         {
             number: "200+",
@@ -40,7 +43,7 @@ function HeroSection() {
                         </h1>
                         <div className="space-y-2 my-5 md:my-0 lg:space-x-3 lg:pl-10">
                             <button className="md:mt-10 border py-2 px-5 lg:p-3 rounded-2xl text-sm md:text-lg text-white border-blue-900 bg-blue-900 hover:text-white"
-                                onClick={() => setShowModal(true)}
+                                onClick={onConsultClick}
                             >Free Expert Consultation</button>
                             <a
                                 href="#"
@@ -71,7 +74,7 @@ function HeroSection() {
                         </div>
                     </div>
                 </div>
-                {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
+    
             </section>
         </>);
 }

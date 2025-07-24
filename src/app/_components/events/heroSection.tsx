@@ -1,9 +1,9 @@
-
 "use client"
 import { useState } from "react";
-import StudyAbroadModal from "../study-abroad/study-mauritius/StudyAbroadModal";
-
-function HeroSection(){
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+function HeroSection({ onConsultClick }: HeroSectionProps){
   const [showModal, setShowModal] = useState(false);
     return(
         <>
@@ -24,7 +24,7 @@ function HeroSection(){
               id="openPopup"
               className="inline-block bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-900 transition open-popup"
               style={{ cursor: "pointer" }}
-              onClick={() => setShowModal(true)}
+              onClick={onConsultClick}
             >
               Free Expert Consultation
             </a>
@@ -41,7 +41,7 @@ function HeroSection(){
           />
         </div>
       </div>
-      {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
+    
     </div>
     </>
     );

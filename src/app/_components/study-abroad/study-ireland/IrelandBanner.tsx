@@ -1,59 +1,45 @@
-"use client";
+"use client"
+import React from "react";
+import StudyAbroadModal from '../study-mauritius/StudyAbroadModal';
 import { useState } from "react";
-import Image from "next/image";
-import StudyAbroadModal from "../study-mauritius/StudyAbroadModal";
-
-export default function IrelandBanner() {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+const ScholarHeroSection = ({ onConsultClick }: HeroSectionProps) => {
   const [showModal, setShowModal] = useState(false);
   return (
-    <section className=" bg-gradient-to-br from-white via-red-50 to-green-500 px-4 md:px-20 py-10">
-      <div className="max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center gap-10">
-        <div className="text-center md:text-left flex-1">
-          <h1 className="text-3xl md:text-5xl font-medium leading-tight">
-            <span className="font-bold text-black">Ireland:</span> Learn, explore and <br /> grow in a vibrant <br />international community.
-          </h1>
+    <div className="inner-hero-wrap scholar-hero-wrap flex flex-col md:flex-row items-center justify-between px-6 py-12 bg-gray-100">
+      {/* Left Content */}
+      <div className="inner-hero-left md:w-1/2 mb-8 md:mb-0">
+        <h2 className="hero-title-txt text-3xl md:text-4xl font-bold text-gray-900">
+          Total Study Abroad Scholarship Edwise Students have Received{" "}
+          <span className="highlighter text-red-600">9 crore+</span>
+        </h2>
+
+        <div className="comm-para mt-6">
+          {/* Uncomment below if paragraph is needed */}
+          {/* <p className="text-gray-700">Edwise’s expert guidance is here to help you secure the best scholarship for Indian students to study abroad.</p> */}
           <button
-            className="mt-6 bg-[#143B85] text-white px-6 py-3 rounded-md font-semibold"
-            onClick={() => setShowModal(true)}
-          >
+            id="openPopup"
+            className="button open-popup bg-blue-900 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded mt-4"
+             onClick={onConsultClick}>
+          
             Free Expert Consultation
           </button>
-              <button
-            className="mt-6 ml-4 bg-[#143B85] text-white px-6 py-3 rounded-md font-semibold"
-           
-          >
-            View & Download Brochure
-          </button>
-        </div>
-        <div className="flex-1 relative w-full max-w-sm mx-auto">
-          <Image
-            src="/study-mauritius1.png"
-            alt="Student"
-            width={400}
-            height={400}
-            className="w-full h-auto"
-          />
         </div>
       </div>
-      <div className="bg-[#EDF2FA] mt-10 rounded-3xl p-6 md:p-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-        <div>
-          <p className="text-2xl md:text-3xl font-bold text-[#143B85]">28+</p>
-          <p className="text-gray-700 mt-2 font-medium">Universities</p>
-        </div>
-        <div>
-          <p className="text-2xl md:text-3xl font-bold text-[#143B85]">€7k-€30k</p>
-          <p className="text-gray-700 mt-2 font-medium">Annual tuition fees</p>
-        </div>
-        <div>
-          <p className="text-2xl md:text-3xl font-bold text-[#143B85]">30k+</p>
-          <p className="text-gray-700 mt-2 font-medium">International Students</p>
-        </div>
-        <div>
-          <p className="text-2xl md:text-3xl font-bold text-[#143B85]">2 Years</p>
-          <p className="text-gray-700 mt-2 font-medium">Post-Study Work Visa</p>
-        </div>
+
+      {/* Right Image */}
+      <div className="inner-hero-right md:w-1/2 flex justify-center rounded-2xl">
+        <img
+          src="/scholarship/herosection.jpg"
+          alt="Scholarship"
+          className="max-w-full h-auto rounded-2xl"
+        />
       </div>
-      {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
-    </section>
+     
+    </div>
   );
-}
+};
+
+export default ScholarHeroSection;

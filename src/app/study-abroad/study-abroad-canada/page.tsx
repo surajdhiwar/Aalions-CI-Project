@@ -1,3 +1,4 @@
+"use client"
 import CostOfStudy from "~/app/_components/study-abroad/study-abroad-canada/CostOfStudy";
 import MoreAbout from "~/app/_components/study-abroad/study-abroad-canada/MoreAbout";
 import PopularCoursesSection from "~/app/_components/study-abroad/study-abroad-canada/PopularCourse";
@@ -13,9 +14,13 @@ import FooterSection from "~/app/_components/footer1";
 import SuccessStory from "~/app/_components/study-abroad/study-abroad-canada/SuccessStory";
 import YourJourney from "~/app/_components/study-abroad/your-journey";
 import FAQ from "~/app/_components/study-abroad/faq";
+import FreeExpertConsulation from '~/app/_components/FreeExpertConsultation';
+import { useEffect, useRef, useState, type JSX } from 'react';
+
 
 
 function StudyInCanada() {
+  const [showModal, setShowModal] = useState(false);
   const FrontendFAQ = [
     {
       question: "How many hours of IELTS training is provided by Edwise?",
@@ -48,7 +53,7 @@ function StudyInCanada() {
   return (
     <>
       <NavigationSection />
-      <HeroSection />
+      <HeroSection onConsultClick={() => setShowModal(true)} />
       <WhyStudy />
       <ContactFormSection />
       <UniversityList />
@@ -56,12 +61,14 @@ function StudyInCanada() {
       <CostOfStudy />
       <Scholarships />
       <CareerProspect />
-      <MoreAbout />
-      <RelatedArticles />
+      <MoreAbout onConsultClick={() => setShowModal(true)}/>
       <SuccessStory />
       <FAQ faqs={FrontendFAQ} />
       <YourJourney />
       <FooterSection />
+      {/* Modal Component */}
+            <FreeExpertConsulation show={showModal} onClose={() => setShowModal(false)} />
+          
     </>
   )
 

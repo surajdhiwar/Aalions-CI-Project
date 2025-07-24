@@ -119,16 +119,14 @@ export default function UniversityList({
         )}
       </div>
 
-      <div className="mt-8 flex justify-center">
-        <button
-    onClick={() =>
-  router.push(`/study-abroad/partnered-universities?country=${country.toLowerCase()}`)
-}
-          className="mt-6 border border-blue-600 text-blue-600 px-4 py-2 rounded-md hover:bg-blue-900 hover:text-white transition-colors duration-200"
-        >
-          View Partnered Universities in {country}
-        </button>
-      </div>
+      <div className="text-center mt-8">
+            <a
+              href="/study-abroad/partnered-universities"
+              className="inline-block border border-blue-600 text-blue-600 px-6 py-2 rounded-full hover:bg-blue-600 hover:text-white transition"
+            >
+              View Our Partnered Universities
+            </a>
+          </div>
     </div>
   );
 }

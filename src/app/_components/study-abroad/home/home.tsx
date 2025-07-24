@@ -14,7 +14,7 @@ import FAQ from "../faq";
 import YourJourney from "../your-journey";
 import { useScroll } from "~/hooks/use-scroll";
 import Link from "next/link";
-
+import FreeExpertConsulation from "~/app/_components/FreeExpertConsultation";
 const StatsSection = () => {
     const stats = [
         {
@@ -422,21 +422,23 @@ const HomeFAQ = [
 ]
 
 export default function Homepage() {
+     const [showModal, setShowModal] = useState(false);
     return (
         <>
-            <HeroCarousel />
+            <HeroCarousel onConsultClick={() => setShowModal(true)}/>
             <StatsSection />
             <SuccessStories />
             <ContactFormSection />
             <UniversityPartners />
             <StudyDestinationSection />
-            <StepsToDestination />
+            <StepsToDestination onConsultClick={() => setShowModal(true)} />
             <EducationServices />
             <TrendingCourses />
             <TrendingInsightsPage />
             <RecognitionsSection />
             <FAQ faqs={HomeFAQ} />
             <YourJourney />
+            <FreeExpertConsulation show={showModal} onClose={() => setShowModal(false)} />
         </>
     )
 }

@@ -1,7 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-export default function StudyTabs() {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+ export default function MoreAbout({ onConsultClick }: HeroSectionProps) 
+  {
   const [activeTab, setActiveTab] = useState("documents");
 
   const documentsRef = useRef<HTMLDivElement | null>(null);
@@ -98,7 +102,8 @@ export default function StudyTabs() {
               <li>Others (certificates/achievements at the State and National Level and extra curricular activities).</li>
              
             </ul>
-            <button className="mt-6 border border-blue-600 text-blue-600 px-4 py-2 rounded-md hover:bg-blue-50">
+            <button className="mt-6 border border-blue-600 text-blue-600 px-4 py-2 rounded-md hover:bg-blue-50"
+            onClick={onConsultClick}>
               Free Expert Consultation
             </button>
           </div>
@@ -121,7 +126,8 @@ export default function StudyTabs() {
               <li>Passpost</li>
               
             </ul>
-            <button className="mt-6 border border-blue-600 text-blue-600 px-4 py-2 rounded-md hover:bg-blue-50">
+            <button className="mt-6 border border-blue-600 text-blue-600 px-4 py-2 rounded-md hover:bg-blue-50"
+            onClick={onConsultClick}>
               Free Expert Consultation
             </button>
           </div>

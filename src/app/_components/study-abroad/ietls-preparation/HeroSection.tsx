@@ -1,5 +1,10 @@
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
 
-function HeroSection() {
+
+function HeroSection({ onConsultClick }: HeroSectionProps
+) {
     return (
         <>
             {/* Hero Section  */}
@@ -31,7 +36,8 @@ function HeroSection() {
                             </p>
                         </div>
                     </div>
-                    <button className="bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition">
+                    <button className="bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition"
+                    onClick={onConsultClick}>
                         Free Expert Consultation
                     </button>
                 </div>

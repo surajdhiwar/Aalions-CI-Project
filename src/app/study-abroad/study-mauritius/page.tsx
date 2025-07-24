@@ -1,3 +1,4 @@
+
 'use client';
 import CostOfStudying from '../../_components/study-abroad/study-mauritius/CostOfStudying';
 import Navigation from '../../_components/navigation1';
@@ -18,6 +19,8 @@ import FAQ from '~/app/_components/study-abroad/faq';
 import YourJourney from "~/app/_components/study-abroad/your-journey";
 import SuccessStories from "~/app/_components/Test-Preparations/All-Tests/SuccessStories";
 import { Award } from "lucide-react";
+import MultiStepConsultationForm from '~/app/_components/FreeExpertConsultation';
+import { useState } from 'react';
 const faqs = [
   {
     question: "What are the documents required to study in Mauritius?",
@@ -141,10 +144,13 @@ const mauritiusReasons = [
 ];
 
 export default function Page() {
+
+  const [showModal, setShowModal] = useState(false);
   return (
     <>
       <Navigation />
-      <MauritiusBanner />
+      <MauritiusBanner onConsultClick={() => setShowModal(true)}/>
+        <MultiStepConsultationForm show={showModal} onClose={() => setShowModal(false)} />
       <FadeInOnScroll><WhyStudySection country="Mauritius" reasons={mauritiusReasons} />;</FadeInOnScroll>
       <FadeInOnScroll><ContactFormSection /></FadeInOnScroll>
       <FadeInOnScroll><UniversityList universities={mauritiusUniversities} country="Mauritius" /></FadeInOnScroll>
@@ -165,7 +171,7 @@ export default function Page() {
 
       </FadeInOnScroll>
       <FadeInOnScroll><CareerProspects /></FadeInOnScroll>
-      <FadeInOnScroll><StudyTabs /></FadeInOnScroll>
+      <FadeInOnScroll><StudyTabs onConsultClick={() => setShowModal(true)}/></FadeInOnScroll>
       {/* <FadeInOnScroll><SuccessStories /></FadeInOnScroll>  //  */}
 
       <FadeInOnScroll> <SuccessStories testimonials={stories} /></FadeInOnScroll>
@@ -175,3 +181,14 @@ export default function Page() {
     </>
   );
 }
+
+
+
+
+
+
+
+
+
+
+

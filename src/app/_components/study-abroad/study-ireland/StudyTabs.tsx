@@ -2,8 +2,10 @@
 import { useEffect, useRef, useState } from "react";
 import { File, BookOpenText } from "lucide-react";
 import StudyAbroadModal from '~/app/_components/study-abroad/study-mauritius/StudyAbroadModal';
-
-export default function StudyTabs() {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+export default function StudyTabs({ onConsultClick }: HeroSectionProps) {
   const [showModal, setShowModal] = useState(false);
   const [activeTab, setActiveTab] = useState("documents");
   const documentsRef = useRef<HTMLDivElement | null>(null);
@@ -89,7 +91,7 @@ export default function StudyTabs() {
 
             <button
               className="mt-6 border border-blue-600 text-blue-600 px-4 py-2 rounded-md hover:bg-blue-50"
-              onClick={() => setShowModal(true)}
+              onClick={onConsultClick}
             >
               Free Expert Consultation
             </button>
@@ -113,7 +115,7 @@ export default function StudyTabs() {
 
             <button
               className="mt-6 border border-blue-600 text-blue-600 px-4 py-2 rounded-md hover:bg-blue-50"
-              onClick={() => setShowModal(true)}
+              onClick={onConsultClick}
             >
               Free Expert Consultation
             </button>
@@ -121,7 +123,7 @@ export default function StudyTabs() {
         </div>
       </div>
 
-      {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
+      
     </div>
   );
 }

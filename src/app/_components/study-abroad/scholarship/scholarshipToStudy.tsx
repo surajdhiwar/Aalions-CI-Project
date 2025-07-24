@@ -1,4 +1,5 @@
-"use client";
+'use client';
+
 import React, { useState, useEffect } from 'react';
 
 interface CardData {
@@ -8,7 +9,11 @@ interface CardData {
   buttonText?: string;
 }
 
-const ScrollCardAnimation2: React.FC = () => {
+type Props = {
+  onConsultClick: () => void;
+};
+
+const ScrollCardAnimation2: React.FC<Props> = ({ onConsultClick }) => {
   const [scrollProgress, setScrollProgress] = useState<number>(0);
 
   const cardData: CardData[] = [
@@ -16,26 +21,26 @@ const ScrollCardAnimation2: React.FC = () => {
       id: 1,
       title: "Merit-based scholarships",
       description: "Awarded for academic, athletic, artistic, or extracurricular achievements.",
-      buttonText: "Free Expert Consultation"
+      buttonText: "Free Expert Consultation",
     },
     {
       id: 2,
       title: "Student-specific scholarships",
       description: "These foreign scholarship for Indian students are available to applicants of specific genders, races, religions, ethnicities, or medical histories.",
-      buttonText: "Free Expert Consultation"
+      buttonText: "Free Expert Consultation",
     },
     {
       id: 3,
       title: "Need-based scholarships",
       description: "Awarded to students based on financial need.",
-      buttonText: "Free Expert Consultation"
+      buttonText: "Free Expert Consultation",
     },
     {
       id: 4,
       title: "Program-based scholarships",
       description: "These study abroad scholarships are provided by individual programs or universities based on academic and personal achievements.",
-      buttonText: "Free Expert Consultation"
-    }
+      buttonText: "Free Expert Consultation",
+    },
   ];
 
   useEffect(() => {
@@ -43,11 +48,8 @@ const ScrollCardAnimation2: React.FC = () => {
       const scrollY = window.scrollY;
       const windowHeight = window.innerHeight;
       const documentHeight = document.documentElement.scrollHeight;
-
-      // Calculate scroll progress (0 to 1)
       const maxScroll = documentHeight - windowHeight;
-      const progress = Math.min(scrollY / (maxScroll * 0.6), 1); // Use 60% of scroll for animation
-
+      const progress = Math.min(scrollY / (maxScroll * 0.6), 1);
       setScrollProgress(progress);
     };
 
@@ -62,9 +64,8 @@ const ScrollCardAnimation2: React.FC = () => {
     if (scrollProgress === 0) {
       return {
         transform: 'translateY(0px) scale(1)',
-        // opacity: 1,
         zIndex: 10 - index,
-        marginBottom: index === 0 ? '60px' : '20px' // Extra space after first card
+        marginBottom: index === 0 ? '60px' : '20px',
       };
     }
 
@@ -72,20 +73,17 @@ const ScrollCardAnimation2: React.FC = () => {
     const scale = 1 - (animationProgress * index * 0.05);
     const rotate = index % 2 === 0 ? animationProgress * 2 : -animationProgress * 2;
 
-
     return {
       transform: `translateY(${translateY}px) scale(${scale}) rotate(${rotate}deg)`,
-
       zIndex: 10 - index,
-      marginBottom: index === 0 ? '120px' : '80px', // Maintain extra space during animation
+      marginBottom: index === 0 ? '120px' : '80px',
       transition: 'all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1)',
-      boxShadow: `0 ${10 + index * 5}px ${15 + index * 5}px -5px rgba(0, 0, 0, ${0.1 + index * 0.05})`
+      boxShadow: `0 ${10 + index * 5}px ${15 + index * 5}px -5px rgba(0, 0, 0, ${0.1 + index * 0.05})`,
     };
   };
 
   return (
-    <div className=" bg-blue-50">
-      {/* Header */}
+    <div className="bg-blue-50">
       <div className="text-center py-8 relative z-20">
         <h1 className="text-5xl font-bold text-black mb-4 drop-shadow-lg">
           Scholarships To Study Abroad
@@ -93,10 +91,9 @@ const ScrollCardAnimation2: React.FC = () => {
         <div className="w-24 h-1 bg-gradient-to-r from-orange-400 to-red-400 mx-auto rounded-full"></div>
       </div>
 
-      {/* Main Content */}
       <div className="max-w-7xl mx-auto px-6 pb-0">
         <div className="flex items-start gap-10 relative">
-          {/* Cards Container */}
+          {/* Cards */}
           <div className="flex-1 relative">
             <div className="space-y-2">
               {cardData.map((card, index) => (
@@ -120,7 +117,10 @@ const ScrollCardAnimation2: React.FC = () => {
                           {card.description}
                         </p>
                         {card.buttonText && (
-                          <button className="bg-gradient-to-r from-blue-500 to-cyan-400 text-white px-6 py-3 rounded-full font-medium hover:shadow-lg transform hover:scale-105 transition-all duration-200">
+                          <button
+                            className="bg-gradient-to-r from-blue-500 to-cyan-400 text-white px-6 py-3 rounded-full font-medium hover:shadow-lg transform hover:scale-105 transition-all duration-200"
+                            onClick={onConsultClick}
+                          >
                             {card.buttonText}
                           </button>
                         )}
@@ -143,7 +143,6 @@ const ScrollCardAnimation2: React.FC = () => {
                     className="max-w-full h-auto rounded-2xl"
                   />
                 </div>
-
               </div>
             </div>
           </div>
@@ -151,14 +150,18 @@ const ScrollCardAnimation2: React.FC = () => {
       </div>
 
       <style jsx>{`
-                @keyframes float {
-                    0%, 100% { transform: translateY(0px); }
-                    50% { transform: translateY(-15px); }
-                }
-                .hover-float:hover {
-                    animation: float 3s ease-in-out infinite;
-                }
-            `}</style>
+        @keyframes float {
+          0%, 100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-15px);
+          }
+        }
+        .hover-float:hover {
+          animation: float 3s ease-in-out infinite;
+        }
+      `}</style>
     </div>
   );
 };

@@ -2,9 +2,12 @@
 import { FileText, IdCardLanyard } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-function More() {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+ export default function MoreAbout({ onConsultClick }: HeroSectionProps) {
   const [select, Selected] = useState("doc");
-
+  const [showModal, setShowModal] = useState(false);
   const docRef = useRef<HTMLDivElement>(null);
   const visaRef = useRef<HTMLDivElement>(null);
 
@@ -103,6 +106,7 @@ function More() {
             <a
               href="#"
               className="border-1 p-2 sm:p-3 rounded-xl border-blue-700 hover:text-white hover:bg-blue-800"
+              onClick={onConsultClick}
             >
               Free Expert Consultation
             </a>
@@ -132,6 +136,7 @@ function More() {
             <a
               href="#"
               className="border-1 p-3 rounded-xl border-blue-700 hover:text-white hover:bg-blue-800"
+              onClick={onConsultClick}
             >
               Free Expert Consultation
             </a>
@@ -141,5 +146,3 @@ function More() {
     </>
   );
 }
-
-export default More;

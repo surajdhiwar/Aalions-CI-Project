@@ -1,7 +1,9 @@
 import StudyAbroadModal from "../study-mauritius/StudyAbroadModal";
 import { useState } from "react";
-
-function HeroSection() {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+function HeroSection({ onConsultClick }: HeroSectionProps) {
 
   const [showModal, setShowModal] = useState(false);
 
@@ -43,7 +45,7 @@ function HeroSection() {
                 <button
                   id="openPopup"
                   className="bg-blue-600 text-white px-6 py-3 rounded-md shadow-md hover:bg-blue-700 transition cursor-pointer"
-                              onClick={() => setShowModal(true)} >
+                               onClick={onConsultClick}>
                   Free Expert Consultation
                 </button>
                 {/* <a

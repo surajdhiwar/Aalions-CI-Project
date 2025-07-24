@@ -1,3 +1,4 @@
+"use client";
 import FooterSection from "~/app/_components/footer1";
 import NavigationSection from "~/app/_components/navigation1";
 import DuolingoInfo from "~/app/_components/duolingo/HeroBanner";
@@ -8,6 +9,8 @@ import FAQ from "~/app/_components/study-abroad/faq";
 import SuccessStories from "~/app/_components/dubai/SuccessStories";
 
 import YourJourney from "~/app/_components/study-abroad/your-journey";
+import MultiStepConsultationForm from "../_components/FreeExpertConsultation";
+import { useState } from "react";
 
 
 
@@ -40,18 +43,16 @@ const IndiaFAQs = [
 
 ];
 
-
-
-
-
-
-
 export default function duolingo() {
+
+  const [showModal, setShowModal] = useState(false);
+
   return (
     <>
 
       <NavigationSection />
-      < DuolingoInfo />
+      < DuolingoInfo onConsultClick={() => setShowModal(true)}
+/>
       <ScrollableTabs />
       <DuolingoTest />
 
@@ -64,7 +65,8 @@ export default function duolingo() {
 
       <FooterSection />
 
-
+      {/* Modal Component */}
+      <MultiStepConsultationForm show={showModal} onClose={() => setShowModal(false)} />
 
     </>
   )

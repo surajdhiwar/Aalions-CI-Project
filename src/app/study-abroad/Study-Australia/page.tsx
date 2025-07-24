@@ -1,4 +1,5 @@
-import React from 'react'
+'use client'
+import  { useState } from 'react'
 import More from '../../_components/study-abroad/Study-Australia/More'
 import Related from '../../_components/study-abroad/Study-Australia/Related-Articles'
 import CostStudying from '../../_components/study-abroad/Study-Australia/Cost-Of-Studying'
@@ -14,9 +15,13 @@ import CareerProspect from '~/app/_components/study-abroad/Study-Australia/Caree
 import SuccessStory from '~/app/_components/study-abroad/Study-Australia/SuccessStory'
 import FAQ from '~/app/_components/study-abroad/faq'
 import NavigationSection from '~/app/_components/navigation1'
+import FreeExpertConsulation from '~/app/_components/FreeExpertConsultation'
+import MoreAbout from '../../_components/study-abroad/Study-Australia/More'
+import ContactFormSection from '~/app/_components/study-abroad/home/contact-form';
 
 
 function page() {
+    const [showModal, setShowModal] = useState(false);
   const faqs = [
     {
       question: "Why aren’t GMAT and GRE scores required by all Australian universities?",
@@ -49,21 +54,23 @@ function page() {
   return (
     <div>
       <NavigationSection />
-      <Herosection />
+      <Herosection  onConsultClick={() => setShowModal(true)} />
       <WhyStudy />
+      < ContactFormSection />
       <UniversityList />
       <Popular />
       <CostStudying />
       <Scholarships />
       <CareerProspect />
-      <More />
-      <Related />
+      <MoreAbout  onConsultClick={() => setShowModal(true)} />
       <SuccessStory></SuccessStory>
       <section id="faq" className="bg-white py-14 px-4 md:px-20   scroll-mt-15">
         <FAQ faqs={faqs} />
       </section>
       <YourJourney />
       <FooterSection />
+         {/* Modal Component */}
+            <FreeExpertConsulation show={showModal} onClose={() => setShowModal(false)} />
     </div>
   )
 }

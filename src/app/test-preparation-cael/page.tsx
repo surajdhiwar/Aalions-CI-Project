@@ -1,3 +1,5 @@
+"use client";
+import React from "react";
 import FooterSection from "~/app/_components/footer1";
 import NavigationSection from "~/app/_components/navigation1";
 import YourJourney from "~/app/_components/study-abroad/your-journey";
@@ -5,6 +7,8 @@ import HeroSection from "../_components/tp-cael/HeroSection";
 import SectionNav from "../_components/tp-cael/SectionNav";
 import SuccessStories from "../_components/tp-cael/SuccessStories";
 import FAQ from "../_components/study-abroad/faq";
+import MultiStepConsultationForm from "../_components/FreeExpertConsultation";
+import { useState } from "react";
 
 const TestPrCaelFAQs = [
   {
@@ -68,10 +72,13 @@ const TestPrCaelFAQs = [
 
 function CaelPreparation(){
 
+      const [showModal, setShowModal] = useState(false);  
+
     return (
         <>
         <NavigationSection/>
-        <HeroSection/>
+        <HeroSection onConsultClick={() => setShowModal(true)}
+/>
         <SectionNav/>
         
         <section id="section1" className="test-dtl-sections active py-10 px-4 md:px-12 lg:px-20">
@@ -375,6 +382,8 @@ function CaelPreparation(){
        <SuccessStories/>
     <YourJourney/>
     <FooterSection/>
+    {/* Modal Component */}
+      <MultiStepConsultationForm show={showModal} onClose={() => setShowModal(false)} />
     </>                                      
     );
 }

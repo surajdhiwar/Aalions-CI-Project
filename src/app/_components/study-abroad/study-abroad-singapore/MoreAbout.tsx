@@ -2,7 +2,10 @@
 import { useEffect, useRef, useState } from "react";
 import { File, BookOpenText } from "lucide-react";
 import StudyAbroadModal from "../study-mauritius/StudyAbroadModal";
- function StudyTabs() {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+ function StudyTabs({ onConsultClick }: HeroSectionProps) {
 
   const [showModal, setShowModal] = useState(false);
   const [activeTab, setActiveTab] = useState("documents");
@@ -93,7 +96,8 @@ import StudyAbroadModal from "../study-mauritius/StudyAbroadModal";
               <li>Letter of Recommendation</li>
               <li>Visa Documents</li>
             </ul>
-            <button className="mt-6 border border-blue-600 text-blue-900 px-4 py-2 rounded-md hover:bg-blue-50" onClick={() => setShowModal(true)}>
+            <button className="mt-6 border border-blue-600 text-blue-900 px-4 py-2 rounded-md hover:bg-blue-50" 
+             onClick={onConsultClick}>
               Free Expert Consultation
             </button>
           </div>
@@ -113,7 +117,8 @@ import StudyAbroadModal from "../study-mauritius/StudyAbroadModal";
               <li>Proof of a gap in education (if any)</li>
               <li>Usually, the visa processing time takes 2 to 3 weeks</li>
             </ul>
-            <button className="mt-6 border border-blue-900 text-blue-600 px-4 py-2 rounded-md hover:bg-blue-50" onClick={() => setShowModal(true)}>
+        <button className="mt-6 border border-blue-600 text-blue-900 px-4 py-2 rounded-md hover:bg-blue-50" 
+             onClick={onConsultClick}>
               Free Expert Consultation
             </button>
           </div>
@@ -123,4 +128,4 @@ import StudyAbroadModal from "../study-mauritius/StudyAbroadModal";
     </div>
   );
 }
-export default StudyTabs; 
+export default StudyTabs;

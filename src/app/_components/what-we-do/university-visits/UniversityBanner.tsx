@@ -2,7 +2,11 @@
 import Image from "next/image";
 import { useState } from "react";
 import StudyAbroadModal from "../../study-abroad/study-mauritius/StudyAbroadModal";
-export default function UniversityBanner() {
+
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+export default function UniversityBanner({ onConsultClick }: HeroSectionProps) {
       const [showModal, setShowModal] = useState(false);
   return (
     <section className="bg-gradient-to-r from-white to-[#fef5f5] px-4 md:px-20 py-16">
@@ -19,7 +23,7 @@ export default function UniversityBanner() {
 
                <button
             className="mt-8 bg-[#143B85] text-white px-7 py-4 rounded-md text-lg font-semibold"
-            onClick={() => setShowModal(true)}
+            onClick={onConsultClick}
           >
          Free Expert Consultation
           </button>
@@ -35,7 +39,7 @@ export default function UniversityBanner() {
           />
         </div>
       </div>
-      {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
+    
     </section>
   );
 }
