@@ -66,16 +66,16 @@ export default function OurLocationSection() {
         {/* LEFT PANEL */}
         <div className="flex-1">
           {/* SEARCH BOX */}
-        <div className="relative mb-6">
-  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-  <input
-    type="text"
-    value={search}
-    onChange={(e) => setSearch(e.target.value)}
-    placeholder="Search Location"
-    className="w-full pl-10 pr-4 py-3  rounded-md text-gray-900 focus:outline-none border border-white/30 bg-white/10 placeholder:text-gray-400 focus:border-red-900 transition"
-  />
-</div>
+          <div className="relative mb-6">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search Location"
+              className="w-full pl-10 pr-4 py-3  rounded-md text-gray-900 focus:outline-none border border-white/30 bg-white/10 placeholder:text-gray-400 focus:border-red-900 transition"
+            />
+          </div>
 
           {/* SCROLLABLE LIST */}
           <div className="space-y-6 max-h-[300px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-white/50 scrollbar-track-white/10 contactusscrool">
@@ -87,10 +87,10 @@ export default function OurLocationSection() {
                   }
                   className="w-full text-left font-semibold"
                 >
-            <span className="flex items-center gap-2">
-  <MapPin className="w-4 h-4" />
-  {loc.title}
-</span>
+                  <span className="flex items-center gap-2">
+                    <MapPin className="w-4 h-4" />
+                    {loc.title}
+                  </span>
                 </button>
 
                 {activeIndex === index && (

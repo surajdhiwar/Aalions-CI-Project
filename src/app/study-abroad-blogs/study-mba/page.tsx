@@ -1,8 +1,20 @@
 "use client"
 import { useState } from 'react';
 import Link from 'next/link'
+
 // Use the correct Navigation import as per your current component
 import NavigationSection from '~/app/_components/navigation1';
+
+
+
+
+import NavigationSection from '~/app/_components/navigation1';
+
+//import Navigation from '~/app/_components/Navigation';
+
+
+import Navigation from '~/app/_components/Navigation';
+
 
 const MBACanadaBlog = () => {
   return (

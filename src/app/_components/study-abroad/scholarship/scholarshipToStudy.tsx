@@ -150,6 +150,7 @@ const ScrollCardAnimation2: React.FC<Props> = ({ onConsultClick }) => {
       </div>
 
       <style jsx>{`
+
         @keyframes float {
           0%, 100% {
             transform: translateY(0px);
@@ -162,8 +163,23 @@ const ScrollCardAnimation2: React.FC<Props> = ({ onConsultClick }) => {
           animation: float 3s ease-in-out infinite;
         }
       `}</style>
+
+                @keyframes float {
+                    0%, 100% { transform: translateY(0px); }
+                    50% { transform: translateY(-15px); }
+                }
+                .hover-float:hover {
+                    animation: float 3s ease-in-out infinite;
+                }
+            `}</style>
+
+        </div>
+    );
+
+
     </div>
   );
+
 };
 
 export default ScrollCardAnimation2;

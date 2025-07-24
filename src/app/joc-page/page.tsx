@@ -10,7 +10,8 @@ import TrustedCompanies from "~/app/_components/home/trusted-companies";
 import TrainingPrograms from "../_components/joc-home-page/trainingPrograms";
 import JobListings from "../_components/joc-home-page/JobListings";
 import PersonalityDevelopmentSection from "../_components/joc-home-page/PersonalityDevelopmentSection";
-
+import PopularCoursesCard from "../_components/joc-home-page/PopularCoursesCard";
+import PartneredCompanies from "../_components/joc-home-page/PartneredCompanies";
 export default function JocPage() {
   return (
     <>
@@ -24,9 +25,10 @@ export default function JocPage() {
         </div>
         <PersonalityDevelopmentSection />
         <TrainingPrograms />
-        <CoursesSection />
-        <CourseCategories />
+        <PopularCoursesCard />
+      
         <JobListings />
+        <PartneredCompanies />
         <CallToAction />
       </div>
       <Footer />

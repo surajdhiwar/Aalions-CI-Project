@@ -1,3 +1,4 @@
+import React from "react";
 import ScrollContainer from "react-indiana-drag-scroll";
 
 function ListOfUniversity() {
@@ -64,6 +65,7 @@ function ListOfUniversity() {
     },
   ];
 
+
   return (
     <section className="bg-blue-300">
       <div className="bg-[#e9eff6] py-16 px-4 overflow-x-hidden">
@@ -127,5 +129,4 @@ function ListOfUniversity() {
     </section>
   )
 }
-
 export default ListOfUniversity;

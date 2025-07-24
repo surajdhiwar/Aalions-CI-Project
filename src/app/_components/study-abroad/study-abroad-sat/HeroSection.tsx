@@ -1,5 +1,20 @@
 "use client";
+
 import Link from "next/link";
+
+
+
+import Link from "next/link";
+import { useState } from "react";
+import StudyAbroadModal from "../study-mauritius/StudyAbroadModal";
+
+function HeroSection2()
+{
+    const [showModal, setShowModal] = useState(false);
+    return(
+      <>
+                  {/* Hero Section  */}
+
 
 import Image from "next/image";
 
@@ -36,8 +51,12 @@ function HeroSection2({ onConsultClick }: HeroSectionProps)
                             </p>
                         </div>
                     </div>
+
                     <button className="bg-blue-900 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition" 
                     onClick={onConsultClick}>
+
+                    <button className="bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition" onClick={() => setShowModal(true)}>
+
                         Free Expert Consultation
                     </button>
                 </div>
@@ -58,7 +77,11 @@ function HeroSection2({ onConsultClick }: HeroSectionProps)
                         Last updated – 19 October '24
                     </p>
                 </div>
+
                 
+
+                 {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
+
             </section>
         </>
     );

@@ -1,10 +1,17 @@
 import Link from "next/link";
+
 import StudyAbroadModal from '../study-mauritius/StudyAbroadModal';
 import { useState } from "react";
+
 type HeroSectionProps = {
   onConsultClick: () => void;
 };
  function HeroSection({ onConsultClick }: HeroSectionProps) {
+
+
+function HeroSection() {
+
+
   const [showModal, setShowModal] = useState(false);
   return (
     <section>
@@ -33,6 +40,7 @@ type HeroSectionProps = {
                   View & Download Brochure
                 </a>
               </div>
+
             </div>
 
             {/* Right Section */}
@@ -46,10 +54,14 @@ type HeroSectionProps = {
           </div>
         </div>
       </div>
-       {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
-    </section>
 
-  );
+       {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
+
+    </section>
+          
+    );
+
+
 }
 
 export default HeroSection;
