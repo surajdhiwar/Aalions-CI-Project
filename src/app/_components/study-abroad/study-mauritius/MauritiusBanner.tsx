@@ -1,10 +1,15 @@
+
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import StudyAbroadModal from "./StudyAbroadModal";
 
-export default function MauritiusBanner() {
-  const [showModal, setShowModal] = useState(false);
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+
+
+export default function MauritiusBanner({ onConsultClick }: HeroSectionProps) {
+  
   return (
     <section className=" bg-gradient-to-br from-white via-red-50 to-green-500 px-4 md:px-20 py-10">
       <div className="max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center gap-10">
@@ -14,7 +19,7 @@ export default function MauritiusBanner() {
           </h1>
           <button
             className="mt-6 bg-[#143B85] text-white px-6 py-3 rounded-md font-semibold"
-            onClick={() => setShowModal(true)}
+           onClick={onConsultClick}
           >
             Free Expert Consultation
           </button>
@@ -47,7 +52,17 @@ export default function MauritiusBanner() {
           <p className="text-gray-700 mt-2 font-medium">Post-Study Work Visa</p>
         </div>
       </div>
-      {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
+
     </section>
   );
 }
+
+
+
+
+
+
+
+
+
+

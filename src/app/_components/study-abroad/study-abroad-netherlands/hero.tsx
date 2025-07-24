@@ -2,7 +2,10 @@
 import Image from "next/image";
 import StudyAbroadModal from '../study-mauritius/StudyAbroadModal';
 import { useState } from "react";
-function HeroSection() {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+function HeroSection({ onConsultClick }: HeroSectionProps) {
    const [showModal, setShowModal] = useState(false);
   return (
     <div className="bg-gradient-to-r from-white via-red-50 to-green-100 py-12">
@@ -19,7 +22,8 @@ function HeroSection() {
 
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
             <button className="bg-blue-900 text-white hover:bg-white hover:text-blue-900 font-semibold px-6 py-3 rounded-md"
-            onClick={() => setShowModal(true)}>
+            
+            onClick={onConsultClick} >
               Free Expert Consultation
             </button>
           </div>
@@ -34,7 +38,7 @@ function HeroSection() {
           />
         </div>
       </div>
-      {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
+     
     </div>
   );
 }

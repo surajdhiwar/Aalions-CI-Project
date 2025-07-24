@@ -1,7 +1,14 @@
 import { Title } from '@radix-ui/react-dialog'
 import { ChevronRight, ChevronsLeftRight, ChevronsRight } from 'lucide-react'
 import Link from 'next/link'
-import React from 'react'
+import React, { useState } from 'react'
+import StudyAbroadModal from '../study-abroad/study-mauritius/StudyAbroadModal'
+
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+
+
 interface GmatInfo {
     Title: string;
     description: string;
@@ -10,7 +17,10 @@ interface GmatInfo {
 
 
 
-function Herosection() {
+function Herosection({ onConsultClick }: HeroSectionProps) {
+
+    const [showModal, setShowModal] = useState(false);
+
 
     const gmat: GmatInfo[] = [
         {
@@ -68,7 +78,8 @@ function Herosection() {
                                         <p className='text-blue-900 text-lg '>{gmat[1].description}</p>
                                     </div>
                                 }
-                                <Link href="#" className="bg-blue-800 p-4 w-70 rounded-2xl  text-white text-center hover:text-blue-700 hover:bg-white">
+                                <Link href="#" className="bg-blue-800 p-4 w-70 rounded-2xl  text-white text-center hover:text-blue-700 hover:bg-white"
+                                onClick={onConsultClick}>
                                     Free Expert Consultation
                                 </Link>
                             </div>
@@ -91,6 +102,9 @@ function Herosection() {
                         <p>{gmat[3].Title}{gmat[3].description}</p>
                     </div>
                 )}
+
+                {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
+
             </div>
 
         </>

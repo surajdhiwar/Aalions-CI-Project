@@ -6,7 +6,13 @@ import BottomArticles from '~/app/_components/blogs-components/bottom-articles';
 import PersonalBox from '~/app/_components/blogs-components/personal-box';
 import Footer from '~/app/_components/footer1';
 import AuthorInfo from '~/app/_components/blogs-components/author-info';
+import MultiStepConsultationForm from '../_components/FreeExpertConsultation';
+import { useState } from 'react';
+
 export default function ielts() {
+
+  const [showModal, setShowModal] = useState(false);
+
   const content = [
     {
       title: "",
@@ -68,7 +74,7 @@ export default function ielts() {
           <div
             className="absolute inset-0 bg-cover bg-center bg-no-repeat filter blur-md scale-110"
             style={{
-              backgroundImage: `url(/blog-images/1716808144-1461.avif)`,
+              backgroundImage: url(/blog-images/1716808144-1461.avif),
             }}
           ></div>
 
@@ -143,6 +149,8 @@ export default function ielts() {
         }
       `}</style>
       <Footer></Footer>
+      {/* Modal Component */}
+      <MultiStepConsultationForm show={showModal} onClose={() => setShowModal(false)} />
     </>
   );
 }

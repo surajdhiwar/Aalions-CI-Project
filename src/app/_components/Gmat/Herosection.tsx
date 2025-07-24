@@ -2,6 +2,13 @@ import { Title } from '@radix-ui/react-dialog'
 import { ChevronRight, ChevronsLeftRight, ChevronsRight } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
+
+
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+
+
 interface GmatInfo {
     Title: string;
     description: string;
@@ -10,7 +17,9 @@ interface GmatInfo {
 
 
 
-function Herosection() {
+function Herosection({ onConsultClick }: HeroSectionProps) {
+
+    const [showModal, setShowModal] = React.useState(false);
 
     const gmat: GmatInfo[] = [
         {
@@ -33,13 +42,6 @@ function Herosection() {
     ];
 
 
-
-
-
-
-
-
-
     return (
 
         <>
@@ -49,8 +51,8 @@ function Herosection() {
                 <Link href="#about" >Home</Link><ChevronRight /><Link href="#">Test Preperation</Link><ChevronRight /><span>GMAT</span>
             </div>
 
-<div className='bg-blue-50 flex flex-col  xl:px-25 px-10 py-15 lg:py-8  '>
-            <div className=' flex flex-col-reverse  md:flex-row justify-center  xl:gap-86 items-center  '>
+            <div className='bg-blue-50 flex flex-col  xl:px-25 px-10 py-15 lg:py-8  '>
+             <div className=' flex flex-col-reverse  md:flex-row justify-center  xl:gap-86 items-center  '>
                 <div className='flex flex-col gap-5  lg:mt-3 ' >
                     <h1 className='text-4xl md:text-5xl  text-blue-900 mt-4'>GMAT - 2025</h1>
 
@@ -72,14 +74,7 @@ function Herosection() {
                                 <p className=' text-blue-900 lg:text-lg'>{gmat[2].description}</p>
                             </div>
                         }
-
-
-
                     </div>
-
-
-
-
                      <div className='flex flex-col gap-5'>
 
                     {/* gmat 2 index */}
@@ -89,19 +84,15 @@ function Herosection() {
                             <p className='text-blue-900 lg:text-lg '>{gmat[1].description}</p>
                         </div>
                     }
-                  <Link href="#" className="bg-blue-800 p-3 mb-4  sm:w-60 rounded-lg  text-white text-center hover:text-blue-700 hover:bg-white">
+                  <Link href="#" className="bg-blue-800 p-3 mb-4  sm:w-60 rounded-lg  text-white text-center hover:text-blue-700 hover:bg-white"
+                     onClick={onConsultClick}
+>
                         Free Expert Consultation
                     </Link>
                 </div>
 
                     </div>
             </div>
-
-
-               
-
-
-
                 {/* Image */}
 
                 <div>
@@ -115,38 +106,27 @@ function Herosection() {
                    
 
                 </div>
-
-
-
-
-
-
             </div>
 
-<div className='flex flex-row justify-center xl:gap-265 md:gap-110 lg:gap-150'>
-    <div>{""}</div>
+             <div className='flex flex-row justify-center xl:gap-265 md:gap-110 lg:gap-150'>
+                <div>{""}</div>
     
- {gmat[3] && (
+               {gmat[3] && (
                         <div >
 
                             <p>{gmat[3].Title}{gmat[3].description}</p>
                         </div>
                     )}
 
-</div>
+              </div>
+            
+            
 
-</div>
+           </div>
 
         </>
-
-
-
-
-
-
-
 
     )
 }
  
-export default Herosection
+export default Herosection;

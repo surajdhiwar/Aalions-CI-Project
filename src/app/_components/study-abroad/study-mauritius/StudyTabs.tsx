@@ -2,7 +2,10 @@
 import { useEffect, useRef, useState } from "react";
 import { File, BookOpenText } from "lucide-react";
 import StudyAbroadModal from "./StudyAbroadModal";
-export default function StudyTabs() {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+export default function StudyTabs({ onConsultClick }: HeroSectionProps) {
   const [showModal, setShowModal] = useState(false);
   const [activeTab, setActiveTab] = useState("documents");
   const documentsRef = useRef<HTMLDivElement | null>(null);
@@ -41,6 +44,7 @@ export default function StudyTabs() {
         <span>More about </span>
         <span className="font-bold underline decoration-red-500">Mauritius</span>
       </h2>
+
 
 
       <div className="flex flex-col md:flex-row gap-6">
@@ -89,7 +93,7 @@ export default function StudyTabs() {
               <li>Visa documents</li>
             </ul>
             <button className="mt-6 border border-blue-600 text-blue-600 px-4 py-2 rounded-md hover:bg-blue-50"
-              onClick={() => setShowModal(true)}
+              onClick={onConsultClick}
             >
               Free Expert Consultation
             </button>
@@ -114,7 +118,7 @@ export default function StudyTabs() {
 
 
             <button className="mt-6 border border-blue-600 text-blue-600 px-4 py-2 rounded-md hover:bg-blue-50"
-              onClick={() => setShowModal(true)}
+              onClick={onConsultClick}
             >
               Free Expert Consultation
             </button>
@@ -122,7 +126,7 @@ export default function StudyTabs() {
           </div>
         </div>
       </div>
-      {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
+      
     </div>
   );
 }

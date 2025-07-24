@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import HeroSection from "~/app/_components/study-abroad/study-abroad-singapore/HeroSection";
 import UniversityList from "~/app/_components/study-abroad/study-abroad-singapore/UniversityList";
 import CostOfStudying from "~/app/_components/study-abroad/study-abroad-singapore/CostOfStudying";
@@ -14,6 +14,7 @@ import FooterSection from "~/app/_components/footer1";
 import FAQ from "~/app/_components/study-abroad/faq";
 import YourJourney from "~/app/_components/study-abroad/your-journey";
 import MoreAbout from "~/app/_components/study-abroad/study-abroad-singapore/MoreAbout";
+import FreeExpertConsulation from "~/app/_components/FreeExpertConsultation";
 
 
 const FrontendFAQ = [
@@ -47,6 +48,7 @@ const FrontendFAQ = [
 
 
 function SingaporePage() {
+   const [showModal, setShowModal] = useState(false);
 
   const articles = [
   { title: "Top Colleges in Singapore", url: "https://www.edwiseinternational.com/blogs/study-in-top-colleges-in-singapore-march-2015.html" },
@@ -72,7 +74,7 @@ function SingaporePage() {
   return (
     <>
     <NavigationSection/>
-    <HeroSection/>
+    <HeroSection onConsultClick={() => setShowModal(true)}/>
     <Whystudy/>
     <ContactFormSection />
     <UniversityList/>
@@ -80,40 +82,10 @@ function SingaporePage() {
     <CostOfStudying/>
     <ScholarshipsSection/>
     <CareerProspectSection/>
-    <MoreAbout />
+    <MoreAbout onConsultClick={() => setShowModal(true)} />
+     {/* Modal Component */}
+          <FreeExpertConsulation show={showModal} onClose={() => setShowModal(false)} />
 
-
-    <section>
-      <>
-        <div
-      className="comm-section mb-12 py-10 "
-      data-aos="fade-in"
-      data-duration="200"
-    >
-      <div className="container mx-auto px-4">
-        <h3 className="text-3xl font-bold text-center mb-6">
-          <span className="text-blue-600">Related Articles</span> on Studying in Singapore
-        </h3>
-
-        <div className="bg-gray-400 text-gray-700 rounded-sm space-y-2 max-w-6xl mx-auto text-center-justify text-sm sm:text-base">
-          {articles.map((article, index) => (
-            <span key={index}>
-              <a
-                href={article.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 hover:underline"
-              >
-                {article.title}
-              </a>
-              {index < articles.length - 1 && " | "}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-      </>
-    </section>
 
     <SuccessStories/>
     <FAQ faqs={FrontendFAQ} />

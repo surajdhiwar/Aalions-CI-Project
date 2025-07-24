@@ -13,6 +13,7 @@ const blogData = [
         title: "Cost of Studying in USA for Indian Students",
         country: "USA",
         category: ["Study Abroad", "General"]
+        ,link:"/cost-of-studying"
     },
     {
         id: 2,
@@ -20,6 +21,7 @@ const blogData = [
         title: "Study MS in Bioinformatics in the UK",
         country: "UK",
         category: ["Study Abroad", "General"]
+        ,link:""
     },
     {
         id: 3,
@@ -27,6 +29,7 @@ const blogData = [
         title: "Switzerland Study Visa Guide 2025: Requirements, Process & Tips",
         country: "Switzerland",
         category: ["Study Abroad", "General"]
+        ,link:""
     },
     {
         id: 4,
@@ -34,6 +37,7 @@ const blogData = [
         title: "Study Cloud Computing and DevOps in USA",
         country: "USA",
         category: ["Study Abroad", "General"]
+        ,link:""
     },
     {
         id: 5,
@@ -41,6 +45,7 @@ const blogData = [
         title: "The World Inside: Study Interior Designing in the UK",
         country: "UK",
         category: ["Study Abroad", "General"]
+        ,link:""
     },
     {
         id: 6,
@@ -48,6 +53,7 @@ const blogData = [
         title: "Study MS in Bioinformatics in Australia",
         country: "Australia",
         category: ["Study Abroad", "General"]
+        ,link:""
     },
     {
         id: 7,
@@ -55,13 +61,15 @@ const blogData = [
         title: "Study MS in Economics in Germany",
         country: "Germany",
         category: ["Study Abroad", "General"]
+        ,link:""
     },
     {
         id: 8,
         image: "blog-images/Canada.jpg",
-        title: "Study MS in Nursing in Canada",
+        title: "Studying Abroad in Canada: A Comprehensive Guide",
         country: "Canada",
         category: ["Study Abroad", "General"]
+        ,link:""
     },
     {
         id: 9,
@@ -69,6 +77,7 @@ const blogData = [
         title: "Know About the Best Law Schools in the UK",
         country: "UK",
         category: ["Study Abroad", "General",]
+        ,link:""
     },
     {
         id: 10,
@@ -76,6 +85,7 @@ const blogData = [
         title: "Study Journalism in New Zealand for International",
         country: "",
         category: ["General",]
+        ,link:""
     },
     {
         id: 11,
@@ -83,6 +93,7 @@ const blogData = [
         title: "Know It All About Studying Public Health in Australia",
         country: "",
         category: ["General",]
+        ,link:""
     },
     {
         id: 12,
@@ -90,6 +101,7 @@ const blogData = [
         title: "Study Creative Writing in Ireland for International Students",
         country: "Ireland",
         category: ["General",]
+        ,link:""
     },
     // Page 2
     {
@@ -98,13 +110,15 @@ const blogData = [
         title: "Study MS in Pharmacy in the UK",
         country: "UK",
         category: ["General",]
+        ,link:""
     },
     {
         id: 14,
         image: "blog-images/Australia3.jpg",
-        title: "Highly Demanding Courses in Australia",
+        title: "MBA in Australia for Indian Students",
         country: "Australia",
         category: ["General",]
+        ,link:""
     },
     {
         id: 15,
@@ -112,6 +126,7 @@ const blogData = [
         title: "Study MS in Pharmacy in Germany",
         country: "Germany",
         category: ["General",]
+        ,link:""
     },
     {
         id: 16,
@@ -119,6 +134,7 @@ const blogData = [
         title: "Study Animation in UK for International Students",
         country: "UK",
         category: ["General",]
+        ,link:""
     },
     {
         id: 17,
@@ -126,13 +142,15 @@ const blogData = [
         title: "Everything About Studying Digital Marketing in New Zealand",
         country: "New Zealand",
         category: ["General",]
+        ,link:""
     },
     {
         id: 18,
         image: "blog-images/germany3.jpg",
         title: "Explore the Bachelor's Degree in Germany",
-        country: "Germany3",
+        country: "Germany",
         category: ["General",]
+        ,link:""
     },
 
 

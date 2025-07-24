@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+
+
 
 import Link from "next/link";
 import { useState } from "react";
@@ -12,8 +15,16 @@ function HeroSection2()
       <>
                   {/* Hero Section  */}
 
+
 import Image from "next/image";
-function HeroSection2() {
+
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+
+function HeroSection2({ onConsultClick }: HeroSectionProps)
+{
+    
     return (
         <>
 
@@ -40,7 +51,12 @@ function HeroSection2() {
                             </p>
                         </div>
                     </div>
+
+                    <button className="bg-blue-900 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition" 
+                    onClick={onConsultClick}>
+
                     <button className="bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition" onClick={() => setShowModal(true)}>
+
                         Free Expert Consultation
                     </button>
                 </div>
@@ -48,7 +64,7 @@ function HeroSection2() {
                 <div className="mt-10 lg:mt-0 lg:ml-12 text-right">
                     <div className="rounded-3xl overflow-hidden shadow-md">
                         <Image
-                            src="/writing-the-notes.jpg"
+                            src="/cael.jpg"
                             alt="ACT Preparation"
                             width={300}
                             height={300}
@@ -61,7 +77,11 @@ function HeroSection2() {
                         Last updated – 19 October '24
                     </p>
                 </div>
+
+                
+
                  {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
+
             </section>
         </>
     );

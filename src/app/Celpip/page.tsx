@@ -15,8 +15,11 @@ import Pattern from "../_components/celpip/Pattern";
 import Overview from "../_components/celpip/Overview";
 import HERO from "../_components/celpip/Hero";
 import ScrollableTabs from "../_components/celpip/ScollableTabs";
+import MultiStepConsultationForm from "../_components/FreeExpertConsultation";
 
 function Celpip() {
+    const [showModal, setShowModal] = useState(false);
+
 
     const FrontendFAQ = [
         {
@@ -79,7 +82,8 @@ function Celpip() {
         <>
             <NavigationSection />
             {isOpen && <ConsultationForm show={isOpen} onClose={() => setIsOpen(false)} />}
-            <HERO />
+            <HERO onConsultClick={() => setShowModal(true)}
+/>
             <ScrollableTabs />
             <Overview />
             <Pattern />
@@ -95,6 +99,8 @@ function Celpip() {
             <SuccessStories />
             <YourJourney />
             <FooterSection />
+            {/* Modal Component */}
+      <MultiStepConsultationForm show={showModal} onClose={() => setShowModal(false)} />
 
         </>
 

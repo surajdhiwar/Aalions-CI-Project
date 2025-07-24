@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Award, GraduationCap } from 'lucide-react'
-
+import Link from 'next/link';
 const University = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(true);
@@ -109,6 +109,15 @@ const University = () => {
           />
         ))}
       </div>
+      <div className="flex justify-center mt-6">
+  <Link
+    href="/study-abroad/partnered-universities"
+    className="bg-blue-600 text-white px-6 py-3 rounded-md shadow-md hover:bg-blue-700 transition"
+  >
+    View Our Partnered Universities
+  </Link>
+</div>
+
     </div>
   )
 }

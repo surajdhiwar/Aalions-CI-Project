@@ -1,3 +1,5 @@
+"use client";
+import { useState } from "react";
 import FooterSection from "../_components/footer1";
 import NavigationSection from "../_components/navigation1";
 import FAQ from "../_components/study-abroad/faq";
@@ -12,6 +14,7 @@ import TOEFLScores from "../_components/toefl/TOEFLScores";
 import TOEFLSyllabus from "../_components/toefl/TOEFLSyllabus";
 import TOEFLTraining from "../_components/toefl/TOEFLTraining";
 import SuccessStories from "../_components/usa/SuccessStories";
+import MultiStepConsultationForm from "../_components/FreeExpertConsultation";
 
 const faqs = [
   {
@@ -51,10 +54,11 @@ const faqs = [
   },
 ];
 export default function TOEFLPage() {
+  const [showModal, setShowModal] = useState(false);
   return (
     <>
       <NavigationSection />
-      <HeroBanner />
+      <HeroBanner onConsultClick={() => setShowModal(true)} />
       <StickySectionNav />
       <TOEFLOutline />
       <TOEFLPattern />
@@ -67,6 +71,9 @@ export default function TOEFLPage() {
       <SuccessStories />
       <YourJourney />
       <FooterSection />
+
+      {/* Modal Component */}
+      <MultiStepConsultationForm show={showModal} onClose={() => setShowModal(false)} />
     </>
   );
 }

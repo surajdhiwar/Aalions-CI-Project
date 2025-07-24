@@ -2,7 +2,10 @@
 import React, { useState } from 'react'
 import StudyAbroadModal from '../study-mauritius/StudyAbroadModal';
 
-function Herosection() {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+ export default function Herosection({ onConsultClick }: HeroSectionProps){
   const [showModal, setShowModal] = useState(false);
   return (
     <>
@@ -14,21 +17,21 @@ function Herosection() {
 
           <div className="flex flex-col  xl:flex-row gap-5  border-b-4 border-white ">
             <button 
-              onClick={() => setShowModal(true)}
-            className="bg-blue-900   rounded-2xl border-2 text-white  py-3 px-6 font-semibold hover:bg-white hover:text-blue-800 transition duration-300 w-full">
+              
+            className="bg-blue-900   rounded-2xl border-2 text-white  py-3 px-6 font-semibold hover:bg-white hover:text-blue-800 transition duration-300 w-full"
+             onClick={onConsultClick}>
               Free Expert Consultation
             </button>
                
               <button className="bg-blue-900 rounded-2xl border-2 text-white py-3 px-6 font-semibold hover:bg-white hover:text-blue-800 transition duration-300 w-full">
                 View & Download Brochure
               </button>
-              
- {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
+
           </div>
         </div>
 
         <img
-          src="../Australia-main.png"
+          src="/Australia-main.png"
           alt="Australia Education"
           className="w-full sm:w-[80%] md:w-[70%] lg:w-[35rem] xl:h-120 h-100  lg:mt-20 rounded-xl "
         />
@@ -56,5 +59,3 @@ function Herosection() {
     </>
   )
 }
-
-export default Herosection

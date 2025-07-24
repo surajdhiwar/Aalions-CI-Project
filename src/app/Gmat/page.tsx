@@ -11,9 +11,12 @@ import Score from "../_components/Gmat/Score";
 import Date from "../_components/Gmat/Date-Trining-Details";
 import Faqs from "../_components/Gmat/Faqs";
 import Sucess from "../_components/Gmat/Sucess";
-
+import MultiStepConsultationForm from "../_components/FreeExpertConsultation";
+import YourJourney from "../_components/study-abroad/your-journey";
 
 function IELTSPreparation() {
+    
+    const [showModal, setShowModal] = useState(false);
     const sections = [
         { label: 'Overview', id: 'overview' },
         { label: 'Pattern', id: 'pattern' },
@@ -59,7 +62,7 @@ function IELTSPreparation() {
         <>
             <NavigationSection />
 
-            <Herosection />
+            <Herosection onConsultClick={() => setShowModal(true)}/>
 
             {/* NavBar  */}
 
@@ -89,7 +92,10 @@ function IELTSPreparation() {
             <Date />
             <Faqs />
             <Sucess />
+            <YourJourney/>
             <FooterSection />
+            {/* Modal Component */}
+      <MultiStepConsultationForm show={showModal} onClose={() => setShowModal(false)} />
         </>
     );
 }

@@ -118,25 +118,9 @@ export default function GlobalUniversitiesPage() {
               <p className="text-gray-600 mb-6">
                 The major intake of international universities is Fall, Summer and Spring seasons
               </p>
-              <div className="grid md:grid-cols-3 gap-6">
-                {intakeSeasons.map((intake, index) => (
-                  <div key={index} className={`p-6 rounded-xl border-2 transition-all duration-300 hover:shadow-lg ${
-                    intake.popular 
-                      ? 'bg-gradient-to-br from-orange-50 to-red-50 border-orange-200' 
-                      : 'bg-gray-50 border-gray-200'
-                  }`}>
-                    <div className="text-center">
-                      <h4 className="text-xl font-bold text-gray-800 mb-2">{intake.season}</h4>
-                      <p className="text-gray-600 mb-3">{intake.months}</p>
-                      {intake.popular && (
-                        <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-orange-100 text-orange-800">
-                          Most Popular
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
+              
+                   
+              
             </div>
           </div>
         )}
@@ -225,19 +209,6 @@ export default function GlobalUniversitiesPage() {
           </div>
         )}
 
-        {/* Call to Action */}
-        <div className="mt-12 text-center">
-          <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-8 text-white">
-            <h3 className="text-2xl font-bold mb-4">Ready to Start Your Global Education Journey?</h3>
-            <p className="text-blue-100 mb-6 text-lg">
-              Get personalized guidance for your university applications and visa process
-            </p>
-            <button className="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-blue-50 transition-colors duration-300 flex items-center space-x-2 mx-auto">
-              <span>Get Started Today</span>
-              <ArrowRight size={20} />
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
-import React from "react";
+"use client"
+import React, { useState } from "react";
 import CareerProspectsUSA from "~/app/_components/usa/CareerProspectsUSA";
 import CostOfStudyingUSA from "~/app/_components/usa/CostOfStudyingUSA";
 import HeroBanner from "~/app/_components/usa/HeroBanner";
@@ -14,6 +15,9 @@ import NavigationSection from "~/app/_components/navigation1";
 import FooterSection from "~/app/_components/footer1";
 import FAQ from "~/app/_components/study-abroad/faq";
 import YourJourney from "~/app/_components/study-abroad/your-journey";
+import HeroSection from "~/app/_components/usa/HeroBanner";
+import MoreAbout from "~/app/_components/usa/MoreAboutUsa";
+import FreeExpertConsulation from "~/app/_components/FreeExpertConsultation";
 
 
 export const faqData = [
@@ -71,10 +75,12 @@ export const faqData = [
   },
 ];
 export default function StudyInUSA() {
+  
+      const [showModal, setShowModal] = useState(false);
   return (
     <>
     <NavigationSection />
-    <HeroBanner />
+   <HeroSection onConsultClick={() => setShowModal(true)} />
     <WhyStudyUSA />
     <ContactFormSection />
     <UniversityList />
@@ -82,12 +88,13 @@ export default function StudyInUSA() {
     <CostOfStudyingUSA />
     <ScholarshipsUSA />
     <CareerProspectsUSA />
-    <MoreAboutUsa />
-    <RelatedArticlesUSA />
+    <MoreAbout onConsultClick={() => setShowModal(true)}/>
     <SuccessStories />
     <FAQ faqs={faqData} title="Frequently Asked Questions about Studying in the USA" />
     <YourJourney />
     <FooterSection />
+       {/* Modal Component */}
+          <FreeExpertConsulation show={showModal} onClose={() => setShowModal(false)} />
     </>
   );
 }

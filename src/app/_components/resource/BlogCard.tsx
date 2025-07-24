@@ -1,3 +1,4 @@
+import Link from "next/link";
 import React, { useEffect, useState } from "react";
 interface BlogItem {
     id: number;
@@ -5,6 +6,7 @@ interface BlogItem {
     title: string;
     country?: string;
     category?: string[];
+    link:string;
 }
 
 function BlogCard({ blogData }: { blogData: BlogItem[] }) {
@@ -70,7 +72,10 @@ function BlogCard({ blogData }: { blogData: BlogItem[] }) {
                             </div>
                             <div className="px-5 py-5">
                                 <p className="text-lg md:text-xl lg:text-2xl h-20 -mt-5 font-medium ">{blog.title}</p>
+                            
+                            <Link href={`/resource/${blog.id}`}>
                                 <button className="mt-4 text-xl text-blue-900 border-1 border-blue-900 hover:bg-blue-900 hover:text-white px-4 py-2 rounded-md transition hover:cursor-pointer">Read More</button>
+                                </Link>
                             </div>
                         </div>
                     ))

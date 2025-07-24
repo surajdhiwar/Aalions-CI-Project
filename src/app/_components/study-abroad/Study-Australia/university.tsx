@@ -172,7 +172,7 @@ export default function UniversityList() {
 
       <div className="flex justify-center mt-8">
         <a
-          href="#"
+          href="/study-abroad/partnered-universities"
           className="border-2 px-6 py-3 bg-blue-700 text-white rounded-2xl hover:text-blue-600 hover:bg-white transition font-semibold"
         >
           View Our Partnered Universities

@@ -1,5 +1,5 @@
 'use client';
-import React from "react";
+import React, { useState } from "react";
 import Navigation1 from '../../_components/navigation1';
 import IrelandBanner from '../../_components/study-abroad/study-ireland/IrelandBanner';
 import WhyStudySection from "~/app/_components/study-abroad/study-mauritius/WhyStudySection";
@@ -17,6 +17,7 @@ import SuccessStories from "~/app/_components/Test-Preparations/All-Tests/Succes
 import YourJourney from "~/app/_components/study-abroad/your-journey";
 import Footer from '../../_components/footer1';
 import RelatedArticles from '../../_components/study-abroad/study-ireland/RelatedArticles';
+import FreeExpertConsulation from "~/app/_components/FreeExpertConsultation";
 const irelandReasons = [
   {
     title: "Internationally recognised qualifications",
@@ -151,10 +152,11 @@ const articles = [
   "Bachelor's Programs in Ireland",
 ];
 export default function Page() {
+   const [showModal, setShowModal] = useState(false);
   return (
 <>
     <Navigation1 />
-    <IrelandBanner />
+    <IrelandBanner onConsultClick={() => setShowModal(true)}/>
     <FadeInOnScroll><WhyStudySection country="Ireland" reasons={irelandReasons} /></FadeInOnScroll>
      <FadeInOnScroll><ContactFormSection /></FadeInOnScroll>
       <FadeInOnScroll><UniversityList universities={irelandUniversities} country="Ireland" /></FadeInOnScroll>
@@ -170,11 +172,12 @@ export default function Page() {
     
           </FadeInOnScroll>
     <FadeInOnScroll><CareerProspects /></FadeInOnScroll>
-    <FadeInOnScroll>   <StudyTabs/> </FadeInOnScroll>
-        <FadeInOnScroll> <RelatedArticles headingCountry="Ireland" articles={articles} /></FadeInOnScroll>
+    <FadeInOnScroll>   <StudyTabs onConsultClick={() => setShowModal(true)}/> </FadeInOnScroll>
           <FadeInOnScroll> <SuccessStories testimonials={stories} /></FadeInOnScroll>
     <FadeInOnScroll><FAQ faqs={faqs} /></FadeInOnScroll>
     <FadeInOnScroll><YourJourney /></FadeInOnScroll>
+    {/* Modal Component */}
+          <FreeExpertConsulation show={showModal} onClose={() => setShowModal(false)} />
 
 
      <Footer />

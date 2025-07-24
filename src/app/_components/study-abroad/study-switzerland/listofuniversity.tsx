@@ -130,7 +130,14 @@ export default function UniversityList() {
             </div>
           ))}
         </div>
-
+ <div className="text-center mt-8">
+            <a
+              href="/study-abroad/partnered-universities"
+              className="inline-block border border-blue-600 text-blue-600 px-6 py-2 rounded-full hover:bg-blue-600 hover:text-white transition"
+            >
+              View Our Partnered Universities
+            </a>
+          </div>
         {universities.length >= 4 && (
           <div className="w-full mt-4 px-5 relative">
             <div className="h-[1px] bg-gray-300 relative overflow-hidden">

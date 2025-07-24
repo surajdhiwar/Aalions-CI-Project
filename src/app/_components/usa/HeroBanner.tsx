@@ -5,7 +5,10 @@ import React, { useState } from "react";
 import InfoStatsBar from "./InfoStatsBar";
 import StudyAbroadModal from "../study-abroad/study-mauritius/StudyAbroadModal";
 
-const HeroBannerUSA = () => {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+ export default function HeroSection({ onConsultClick }: HeroSectionProps) {
   const [showModal, setShowModal] = useState(false);
   return (
     <section className="relative bg-gradient-to-r from-white to-[#fef7f5] py-14 px-4 md:px-20 overflow-hidden font-poppins">
@@ -32,7 +35,7 @@ const HeroBannerUSA = () => {
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
             <button className="bg-[#1f3f98] text-white font-medium px-6 py-3 rounded-md hover:bg-[#18337e] transition"
-            onClick={() => setShowModal(true)}>
+             onClick={onConsultClick}>
               Free Expert Consultation
             </button>
              <a
@@ -67,5 +70,3 @@ const HeroBannerUSA = () => {
     </section>
   );
 };
-
-export default HeroBannerUSA;

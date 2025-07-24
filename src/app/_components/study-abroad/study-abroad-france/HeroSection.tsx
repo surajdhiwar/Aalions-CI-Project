@@ -1,8 +1,11 @@
 import { useState } from "react";
 import ConsultationForm from "./ConsultationForm";
-
-function HeroSection() {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+function HeroSection({ onConsultClick }: HeroSectionProps) {
     const [isOpen, setIsOpen] = useState(false);
+    const [showModal, setShowModal] = useState(false);
 
     return (
         <>
@@ -19,8 +22,9 @@ function HeroSection() {
                     </h1>
                     <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 md:gap-6 lg:gap-8 shadow-[10px_10px_10px_-14px_rgba(0,_0,_0,_0.3)] p-2 sm:p-2 md:p-4 lg:p-5">
                         <button
-                            onClick={() => setIsOpen(true)}
+                            
                             className="bg-blue-900 rounded-2xl border-2 hover:bg-white hover:text-blue-800 hover:cursor-pointer mt-2 sm:mt-4 text-white py-2 sm:py-4 text-sm sm:text-md font-semibold px-3 sm:px-4 transition w-full sm:w-auto"
+                            onClick={onConsultClick}
                         >
                             Free Expert Consultation
                         </button>
@@ -47,7 +51,7 @@ function HeroSection() {
                         100+
                     </h1>
                     <p className="text-lg sm:text-xl md:text-xl lg:text-2xl font-semibold">Universities</p>
-                </div>
+                </div>n
                 <div className="flex-1 min-w-[140px] text-center md:border-r-2 border-gray-300 md:pr-6 lg:pr-10 md:mb-0 mb-6 last:md:border-r-0">
                     <h1 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-semibold text-blue-800">
                         €3K-€10K

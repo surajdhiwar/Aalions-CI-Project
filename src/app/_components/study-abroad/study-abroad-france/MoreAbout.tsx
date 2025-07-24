@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import ConsultationForm from "./ConsultationForm";
-
-function MoreAbout() {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+function MoreAbout({ onConsultClick }: HeroSectionProps) {
   const [activeTab, setActiveTab] = useState("documents");
   const [isopen, setIsOpen] = useState(false);
 
@@ -101,7 +103,8 @@ function MoreAbout() {
                 <li>Health insurance</li>
               </ul>
               <div className="mt-6 text-left">
-                <button onClick= {()=> setIsOpen(true)} className="px-6 py-3 bg-white text-blue-900 hover:cursor-pointer font-semibold border border-blue-900 rounded-full hover:bg-blue-900 hover:text-white transition">
+                <button className="px-6 py-3 bg-white text-blue-900 hover:cursor-pointer font-semibold border border-blue-900 rounded-full hover:bg-blue-900 hover:text-white transition"
+                  onClick={onConsultClick}>
                   Free Expert Consultation
                 </button>
               </div>
@@ -118,7 +121,8 @@ function MoreAbout() {
                  France has a very simple procedure for student visas. Students must complete the Campus France visa application process prior to applying for the French visa. An interview will be conducted by Campus France and after getting an NOC, they need to book a visa appointment with the VFS.
                </p>            
                <div className="mt-6 text-left">
-                 <button onClick={()=> setIsOpen(true)} className="px-6 py-3 bg-white hover:cursor-pointer text-blue-900 font-semibold border border-blue-900 rounded-full hover:bg-blue-900 hover:text-white transition">
+                 <button  className="px-6 py-3 bg-white hover:cursor-pointer text-blue-900 font-semibold border border-blue-900 rounded-full hover:bg-blue-900 hover:text-white transition"
+                  onClick={onConsultClick}>
                    Free Expert Consultation
                  </button>
                </div>
@@ -130,4 +134,3 @@ function MoreAbout() {
   );
 }
 export default MoreAbout;
-
