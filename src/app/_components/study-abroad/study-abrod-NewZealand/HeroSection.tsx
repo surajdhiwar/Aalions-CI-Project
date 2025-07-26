@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 "use client";
 
 import { useState } from "react";
@@ -11,6 +12,16 @@ function HeroSection() {
   const [showModal, setShowModal] = useState(false);
   const [select, Selected] = useState("doc");
 
+=======
+'use client';
+import React from 'react';
+
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+
+function HeroSection({ onConsultClick }: HeroSectionProps) {
+>>>>>>> d2e9fe4ed0e0939225329ab96c10e64fe94e51e2
   const stats = [
     { title: "25+", description: "Institutions" },
     { title: "NZ$27k–55k", description: "Annual tuition fees" },
@@ -42,8 +53,9 @@ function HeroSection() {
           </h1>
 
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
-            <button className="bg-blue-900 text-white hover:bg-white hover:text-blue-900 font-semibold px-6 py-3 rounded-md transition"
-              onClick={() => setShowModal(true)}
+            <button
+              className="bg-blue-900 text-white hover:bg-white hover:text-blue-900 font-semibold px-6 py-3 rounded-md transition"
+              onClick={onConsultClick}
             >
               Free Expert Consultation
             </button>
@@ -51,15 +63,19 @@ function HeroSection() {
               href="#"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-blue-900 text-white hover:bg-white hover:text-blue-900 font-semibold px-6 py-3 rounded-md transition">
+              className="bg-blue-900 text-white hover:bg-white hover:text-blue-900 font-semibold px-6 py-3 rounded-md transition"
+            >
               View & Download Brochure
             </a>
-
           </div>
         </div>
+<<<<<<< HEAD
 
         {/* Right Image */}
         <div className="md:w-1/2 flex justify-center items-center">
+=======
+        <div>
+>>>>>>> d2e9fe4ed0e0939225329ab96c10e64fe94e51e2
           <img
             src="../heronewzeland.jpg"
             alt="Student with New Zealand flag"
@@ -68,10 +84,14 @@ function HeroSection() {
         </div>
       </div>
 <<<<<<< HEAD
+<<<<<<< HEAD
 
       {/* Stats Bar */}
       <div className="bg-[#E9EEF6] rounded-[50px] p-6 md:p-10 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-0 mx-auto w-[90%] shadow-sm mt-10">
 =======
+=======
+
+>>>>>>> d2e9fe4ed0e0939225329ab96c10e64fe94e51e2
       <div className="z-10 flex flex-col sm:flex-row flex-wrap md:flex-nowrap font-bold justify-center gap-6 sm:gap-8 md:gap-8 lg:gap-14 rounded-4xl -mt-2 py-6 sm:py-8 md:py-10 lg:py-12 mx-1 sm:mx-2 md:mx-10 lg:mx-20 bg-gray-200 relative border-2 border-gray-300">
 >>>>>>> c905e845c088ce8d0565024af868d4bc3ae4def9
         {stats.map((item, index) => (
@@ -83,7 +103,6 @@ function HeroSection() {
             )}
           </div>
         ))}
-        {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
       </div>
     </>
   );

@@ -5,7 +5,14 @@ import Image from "next/image";
 import React from "react";
 import { BookOpenText, Clock, Laptop } from "lucide-react";
 
-const HeroBanner = () => {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+
+const HeroBanner = ({ onConsultClick }: HeroSectionProps) => {
+
+  
+
   return (
     <section className="relative bg-gradient-to-br from-[#eef3ff] to-[#fff] py-20 px-6 md:px-20 overflow-hidden">
       {/* Accent Animated Background Blob */}
@@ -57,9 +64,10 @@ const HeroBanner = () => {
             }}
             transition={{ duration: 0.6 }}
           >
-            <button className="relative inline-block px-6 py-3 font-semibold text-white bg-[#1f3f98] rounded-md overflow-hidden group hover:shadow-lg transition">
+            <button onClick={onConsultClick}
+            className="relative inline-block px-6 py-3 font-semibold text-white bg-[#1f3f98] rounded-md overflow-hidden group hover:shadow-lg transition">
               <span className="absolute inset-0 bg-[#18337e] transition-transform duration-300 transform translate-x-0 translate-y-0 group-hover:translate-x-full group-hover:translate-y-full"></span>
-              <span className="relative z-10">Free Expert Consultation</span>
+              <span className="relative z-10" >Free Expert Consultation</span>
             </button>
           </motion.div>
 
@@ -120,6 +128,8 @@ const HeroBanner = () => {
           />
         </motion.div>
       </div>
+
+      
     </section>
   );
 };

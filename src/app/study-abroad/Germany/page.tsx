@@ -45,7 +45,6 @@ export default function GermanyPage() {
 
       <MoreAbout onFreeConsultClick={() => setShowModal(true)} />
 
-      <RelatedArticles />
       <SuccessStories />
 
       <FAQ

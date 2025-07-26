@@ -1,3 +1,4 @@
+import { Link } from "lucide-react";
 import { useRef, useEffect, useState } from "react";
 const universities = [
     {
@@ -131,6 +132,7 @@ function UniversityList() {
                                     </div>
                                 ))}
                             </div>
+                            
                             {universities.length >= 4 && (
                                 <div className="w-full mt-4 px-5 relative">
                                     <div className="h-[1px] bg-gray-300 relative overflow-hidden">
@@ -143,10 +145,13 @@ function UniversityList() {
                                     </div>
                                 </div>
                             )}
+                            
                             <div className="flex justify-center gap-2 my-12">
+                                <a href="/study-abroad/partnered-universities">
                                 <button className="hover:bg-blue-900 px-5 py-3 rounded-xl font-semibold text-blue-900 hover:text-white border-1 border-blue-900 hover:cursor-pointer ">
                                     View Our Partnered Universities
                                 </button>
+                                </a>
                             </div>
                         </div>
                     </div>

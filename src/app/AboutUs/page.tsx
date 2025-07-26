@@ -1,3 +1,4 @@
+"use client"
 import HeroSection from "~/app/_components/AboutUs/HeroSection";
 import CoreValues from "../_components/AboutUs/CoreValues";
 import TimelineCarousel from "../_components/AboutUs/Cards";
@@ -11,13 +12,16 @@ import MediaLogosGrid from "../_components/AboutUs/PressRecognition";
 import FooterSection from "~/app/_components/footer1";
 import YourJourney from "../_components/study-abroad/your-journey";
 import NavigationSection from "../_components/navigation1";
+import { useState } from "react";
+import FreeExpertConsulation from "../_components/FreeExpertConsultation";
 
 
 export default function AboutUs() {
+    const [showModal, setShowModal] = useState(false);
     return (
         <>
             <NavigationSection />
-            <HeroSection />
+            <HeroSection onConsultClick={() => setShowModal(true)} />
             <CoreValues />
             <TimelineCarousel />
             <FounderSection />
@@ -29,6 +33,8 @@ export default function AboutUs() {
             <YourJourney />
 
             <FooterSection />
+            {/* Modal Component */}
+                  <FreeExpertConsulation show={showModal} onClose={() => setShowModal(false)} />
 
 
         </>

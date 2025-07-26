@@ -2,8 +2,10 @@
 
 import React, { useState } from "react";
 import { FileText, IdCardLanyard } from "lucide-react";
-
-const MoreAbout: React.FC = () => {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+function MoreAbout({ onConsultClick }: HeroSectionProps) {
   const [select, setSelect] = useState("doc");
 
   return (
@@ -64,12 +66,13 @@ const MoreAbout: React.FC = () => {
               <li>Financial Documentation</li>
               <li>Health and Medical Insurance</li>
             </ul>
-            <a
-              href="#"
+            <button
+            
               className="border border-blue-900 p-3 rounded-xl hover:text-white hover:bg-blue-900"
+              onClick={onConsultClick}
             >
               Free Expert Consultation
-            </a>
+            </button>
           </div>
 
           {/* Visa Section */}
@@ -89,12 +92,13 @@ const MoreAbout: React.FC = () => {
               <li>Medical insurance is mandatory</li>
               <li>Police clearance certificate</li>
             </ul>
-            <a
-              href="#"
+            < button
+            
               className="border border-blue-900 p-3 rounded-xl hover:text-white hover:bg-blue-900"
+              onClick={onConsultClick}
             >
               Free Expert Consultation
-            </a>
+            </button>
           </div>
         </div>
       </div>

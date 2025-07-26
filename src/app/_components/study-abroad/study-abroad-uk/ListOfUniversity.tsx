@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 
 <<<<<<< HEAD
@@ -71,6 +72,9 @@ function ListOfUniversity()
 >>>>>>> c905e845c088ce8d0565024af868d4bc3ae4def9
 
 
+=======
+import React from "react";
+>>>>>>> d2e9fe4ed0e0939225329ab96c10e64fe94e51e2
 import ScrollContainer from "react-indiana-drag-scroll";
 
 function ListOfUniversity() {
@@ -201,7 +205,7 @@ function ListOfUniversity() {
 
           <div className="text-center mt-8">
             <a
-              href="../partnered-universities.aspx?country=UK"
+              href="/study-abroad/partnered-universities"
               className="inline-block border border-blue-600 text-blue-600 px-6 py-2 rounded-full hover:bg-blue-600 hover:text-white transition"
             >
               View Our Partnered Universities
@@ -216,5 +220,4 @@ function ListOfUniversity() {
   
 
 }
-
 export default ListOfUniversity;

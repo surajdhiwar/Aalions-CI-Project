@@ -7,6 +7,7 @@ import YourJourney from "~/app/_components/study-abroad/your-journey";
 import UniversityFilter from '~/app/_components/what-we-do/university-visits/UniversityFilter';
 import UniversityCard from '~/app/_components/what-we-do/university-visits/UniversityCard';
 import FadeInOnScroll from '~/app/study-abroad/study-mauritius/FadeInOnScroll';
+import FreeExpertConsulation from '~/app/_components/FreeExpertConsultation';
 
 const toDDMMYYYY = (input: string): string => {
   const date = new Date(input);
@@ -90,6 +91,7 @@ const universityData = [
 ];
 
 export default function Page() {
+   const [showModal, setShowModal] = useState(false);
   const [filters, setFilters] = useState({ country: '', branch: '', from: '', to: '' });
   const [results, setResults] = useState(universityData);
 
@@ -123,7 +125,7 @@ export default function Page() {
   return (
     <>
       <Navigation />
-      <UniversityBanner />
+      <UniversityBanner onConsultClick={() => setShowModal(true)}/>
       <FadeInOnScroll>
         <UniversityFilter
           filters={filters}
@@ -133,12 +135,14 @@ export default function Page() {
         />
       </FadeInOnScroll>
       <FadeInOnScroll>
-        <UniversityCard data={results} />
+        <UniversityCard  onConsultClick={() => setShowModal(true)} data={results} />
       </FadeInOnScroll>
       <FadeInOnScroll>
         <YourJourney />
       </FadeInOnScroll>
       <Footer />
+      {/* Modal Component */}
+            <FreeExpertConsulation show={showModal} onClose={() => setShowModal(false)} />
     </>
   );
 }

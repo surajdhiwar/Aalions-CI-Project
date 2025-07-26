@@ -16,10 +16,14 @@ import YourJourney from "~/app/_components/study-abroad/your-journey";
 import FooterSection from "~/app/_components/footer1";
 import SuccessStory from "~/app/_components/study-abroad/study-abroad-uk/Stories";
 import ContactFormSection from "~/app/_components/study-abroad/home/contact-form";
+import MoreAbout from "~/app/_components/study-abroad/study-abroad-uk/MoreAboutUK";
+import { useState } from "react";
+import FreeExpertConsulation from "~/app/_components/FreeExpertConsultation";
 
 
 function StudyInUk()
 {
+  const [showModal, setShowModal] = useState(false);
      const counters = [
     { value: "150+", label: "Universities" },
     { value: "£11k-£35k", label: "Annual tuition fees" },
@@ -80,7 +84,7 @@ return(
     
     <div>
         <NavigationSection/>
-      <HeroSection/>
+      <HeroSection onConsultClick={() => setShowModal(true)}/>
  <section className="bg-blue-200">
     <div className="comm-section py-12" data-aos="fade-in" data-duration="0" >
       <div className="container mx-auto px-4">
@@ -106,13 +110,13 @@ return(
         <CostOfStudying/>
         <Scholarships/>
         <CareerProspectsUK/>
-        <StudyTabs/>
-        <RelatedArticles/>
+        <MoreAbout onConsultClick={() => setShowModal(true)}/>
         <SuccessStory/>
         <FAQ faqs={FrontendFAQ}/>
         <YourJourney/>
         <FooterSection/>
-       
+       {/* Modal Component */}
+        <FreeExpertConsulation show={showModal} onClose={() => setShowModal(false)} />
      
     </div>
     

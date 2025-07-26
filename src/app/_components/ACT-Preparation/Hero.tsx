@@ -3,7 +3,12 @@
 import Link from "next/link";
 import Image from "next/image";
 
-export default function ACTPage({ onFreeConsultClick }: { onFreeConsultClick: () => void }) {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+
+
+export default function ACTPage({ onConsultClick }: HeroSectionProps) {
   return (
     <div className="bg-white">
       {/* Breadcrumb Navigation */}
@@ -46,7 +51,7 @@ export default function ACTPage({ onFreeConsultClick }: { onFreeConsultClick: ()
 
             {/* CTA Button */}
             <button
-              onClick={onFreeConsultClick}
+              onClick={onConsultClick}
               className="mt-4 w-full sm:w-auto px-6 py-3 bg-[#183D8C] hover:bg-[#102b6a] text-white font-semibold rounded-xl shadow-md transition-all text-center"
             >
               Free Expert Consultation

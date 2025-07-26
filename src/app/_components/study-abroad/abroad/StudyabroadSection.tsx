@@ -69,8 +69,10 @@ const students = [
   },
 ];
 
-
-export default function StudyabroadSection() {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+export default function StudyabroadSection({ onConsultClick }: HeroSectionProps) {
   return (
     <>
    {/* HERO SECTION */}
@@ -91,7 +93,8 @@ export default function StudyabroadSection() {
             Studying abroad leads to personal growth, global awareness, and unique career opportunities. Gain cross-cultural skills, expand your network, and broaden your horizons.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-            <button className="bg-blue-700 hover:bg-blue-800 hover:scale-105 transform transition text-white px-8 py-4 rounded-lg font-semibold shadow-lg duration-300">
+            <button className="bg-blue-700 hover:bg-blue-800 hover:scale-105 transform transition text-white px-8 py-4 rounded-lg font-semibold shadow-lg duration-300"
+            onClick={onConsultClick}>
               Free Expert Consultation
             </button>
             <button className="bg-blue-600 hover:bg-blue-700 hover:scale-105 transform transition text-white px-8 py-4 rounded-lg font-semibold shadow-lg duration-300">
@@ -134,7 +137,8 @@ export default function StudyabroadSection() {
             <li>99% visa success rate – highest in the industry</li>
             <li>Awarded ‘Agency of the Year’ in 2020 by AIRC</li>
           </ul>
-          <button className="mt-8 px-6 py-3 border border-blue-900 text-blue-900 font-semibold rounded-lg hover:bg-blue-900 hover:text-white transition">
+          <button className="mt-8 px-6 py-3 border border-blue-900 text-blue-900 font-semibold rounded-lg hover:bg-blue-900 hover:text-white transition"
+           onClick={onConsultClick}>
             Book a Free Consultation
           </button>
         </div>
@@ -213,7 +217,8 @@ export default function StudyabroadSection() {
         ))}
       </div>
 
-      <button className="mt-2 px-6 py-2 bg-blue-900 text-white text-sm font-medium rounded-full hover:bg-blue-800 transition">
+      <button className="mt-2 px-6 py-2 bg-blue-900 text-white text-sm font-medium rounded-full hover:bg-blue-800 transition"
+       onClick={onConsultClick}>
         Book a Free Consultation
       </button>
     </section>
@@ -251,7 +256,8 @@ export default function StudyabroadSection() {
         ))}
       </div>
 
-      <button className="mt-12 px-6 py-3 border border-blue-900 text-blue-900 font-medium rounded-full hover:bg-blue-900 hover:text-white transition">
+      <button className="mt-12 px-6 py-3 border border-blue-900 text-blue-900 font-medium rounded-full hover:bg-blue-900 hover:text-white transition"
+       onClick={onConsultClick}>
         Book a Free Consultation
       </button>
     </section>

@@ -48,8 +48,10 @@ const visa_items: visa[] = [{
     </div>
     )
 }]
-
-function MoreAbout() {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+ function MoreAbout({ onConsultClick }: HeroSectionProps){
     return (
         <>
             <h1 className="text-2xl md:text-3xl lg:text-4xl text-center my-10">More About <span className="font-semibold decoration-red-600 underline-offset-4 underline"> Canada</span></h1>
@@ -64,7 +66,9 @@ function MoreAbout() {
                                 <div key={index} className="border-2 p-5 md:p-10 rounded-4xl">
                                     <h1 className="text-base md:text-xl lg:text-2xl font-semibold mb-3 ">{item.heading}</h1>
                                     <div className="text-gray-500 text-sm md:text-base lg:text-lg">{item.description} </div>
-                                    <button className="md:mt-10 border p-3 rounded-2xl text-sm md:text-lg text-blue-300 border-blue-300">Free Expert Consultation</button>
+                                    <button className="md:mt-10 border p-3 rounded-2xl text-sm md:text-lg text-blue-300 border-blue-300"
+                                    onClick={onConsultClick}>
+                                        Free Expert Consultation</button>
                                 </div>
                             )}
                     </div>
@@ -74,7 +78,8 @@ function MoreAbout() {
                                 <div key={index} className="border-2 p-5 md:p-10 rounded-4xl">
                                     <h1 className="text-base md:text-xl lg:text-2xl  font-semibold mb-3 ">{item.heading}</h1>
                                     <div className="text-gray-500 text-sm md:text-base lg:text-lg">{item.description} </div>
-                                    <button className="md:mt-10 border p-3 rounded-2xl text-sm md:text-lg text-blue-300 border-blue-300">Free Expert Consultation</button>
+                                    <button className="md:mt-10 border p-3 rounded-2xl text-sm md:text-lg text-blue-300 border-blue-300"
+                                    onClick={onConsultClick}>Free Expert Consultation</button>
                                 </div>
                             ))}
                     </div>

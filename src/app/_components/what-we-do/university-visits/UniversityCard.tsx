@@ -1,4 +1,3 @@
-
 'use client';
 import React, { useState } from 'react';
 import Image from 'next/image';
@@ -15,8 +14,14 @@ export type University = {
   logo: string;
 };
 
-export default function UniversityCard({ data }: { data: University[] }) {
+interface UniversityCardProps {
+  onConsultClick: () => void;
+  data: University[];
+}
+
+export default function UniversityCard({ onConsultClick, data }: UniversityCardProps) {
   const [showModal, setShowModal] = useState(false);
+  
 
   return (
     <div className="w-full flex flex-wrap gap-6 md:justify-start md:pl-20 justify-center">
@@ -57,14 +62,14 @@ export default function UniversityCard({ data }: { data: University[] }) {
               </div>
               <button
                 className="bg-[#143B85] text-white text-sm py-2 px-4 rounded-md font-semibold w-full mt-4"
-                onClick={() => setShowModal(true)}
+                onClick={onConsultClick}
               >
                 Free Expert Consultation
               </button>
             </div>
           ))
         )}
-        {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
+        
       </div>
     </div>
   );

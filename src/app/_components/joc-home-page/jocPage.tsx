@@ -28,7 +28,7 @@ export default function jocpage() {
         
         <div className="flex justify-center md:justify-start">
           <Link
-            href="/Joc-form"
+            href="/joc-profile-form"
             className="inline-block bg-gradient-to-r from-blue-600 to-blue-400 text-white font-semibold px-8 py-3 rounded-full shadow-xl hover:scale-105 hover:from-yellow-400 hover:to-yellow-300 hover:text-black transition-all duration-300"
           >
             Explore

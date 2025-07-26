@@ -14,8 +14,11 @@ import ScoringSection from "~/app/_components/study-abroad/ietls-preparation/Sco
 import TestimonialsCarousel from "~/app/_components/study-abroad/ietls-preparation/TestimonialsCarousel";
 import TrainingSection from "~/app/_components/study-abroad/ietls-preparation/TrainingSection";
 import YourJourney from "~/app/_components/study-abroad/your-journey";
+import MultiStepConsultationForm from "~/app/_components/FreeExpertConsultation";
 
 function IELTSPreparation() {
+    
+    const [showModal, setShowModal] = useState(false);
 
 
     const FrontendFAQ = [
@@ -95,7 +98,8 @@ function IELTSPreparation() {
                     </p>
                 </section>
             </div>
-            <HeroSection />
+            <HeroSection onConsultClick={() => setShowModal(true)}
+ />
             <section className="sticky top-16 z-10 bg-cyan-50 border border-cyan-200 rounded-3xl mx-4 my-6 md:mx-10 lg:mx-40 px-2 py-3 shadow-md overflow-hidden">
                 <div className="flex justify-center overflow-x-auto whitespace-nowrap gap-2 sm:gap-3 px-2 scroll-smooth scrollbar-hide">
                     {sections.map(({ label, id }, idx) => (
@@ -129,6 +133,8 @@ function IELTSPreparation() {
             <TestimonialsCarousel />
             <YourJourney />
             <FooterSection />
+            {/* Modal Component */}
+      <MultiStepConsultationForm show={showModal} onClose={() => setShowModal(false)} />
         </>
     );
 }

@@ -172,10 +172,13 @@ function UniversityList() {
               </div>
             </div>
           )}
-          <div className="flex justify-center mt-10">
-            <button className=" text-blue-900 border border-blue-900 hover:bg-blue-900 hover:text-white transition-all px-6 py-2 rounded-xl">
+        <div className="text-center mt-8">
+            <a
+              href="/study-abroad/partnered-universities"
+              className="inline-block border border-blue-600 text-blue-600 px-6 py-2 rounded-full hover:bg-blue-600 hover:text-white transition"
+            >
               View Our Partnered Universities
-            </button>
+            </a>
           </div>
         </div>
       </div>

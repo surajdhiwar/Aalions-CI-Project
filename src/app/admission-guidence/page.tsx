@@ -6,21 +6,22 @@ import FooterSection from "~/app/_components/footer1";
 import YourJourney from "~/app/_components/study-abroad/your-journey";
 import HeroSection from "../_components/admission-guidence/Hero";
 import Second from "../_components/admission-guidence/Second";
-import ConsultationForm from "../_components/celpip/ConsultationForm"; // ✅ Make sure the path is correct
+import MultiStepConsultationForm from "../_components/FreeExpertConsultation";
 
 export default function AdmissionGuidencePage() {
-  const [showForm, setShowForm] = useState(false);
 
+  const [showModal, setShowModal] = useState(false);
+  
   return (
     <>
       <NavigationSection />
-      <HeroSection onConsultClick={() => setShowForm(true)} />
-
-      <ConsultationForm show={showForm} onClose={() => setShowForm(false)} />
+      <HeroSection onConsultClick={() => setShowModal(true)} />
 
       <Second />
       <YourJourney />
       <FooterSection />
+      {/* Modal Component */}
+      <MultiStepConsultationForm show={showModal} onClose={() => setShowModal(false)} />
     </>
   );
 }

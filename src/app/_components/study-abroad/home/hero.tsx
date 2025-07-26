@@ -9,8 +9,11 @@ interface ConsultationFormProps {
     show: boolean;
     onClose: () => void;
 }
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
 
-const HeroCarousel = () => {
+const HeroCarousel = ({ onConsultClick }: HeroSectionProps) => {
     const [currentSlide, setCurrentSlide] = useState(0);
     const [isDragging, setIsDragging] = useState(false);
     const [startX, setStartX] = useState(0);
@@ -204,9 +207,9 @@ const HeroCarousel = () => {
                             <div className="flex flex-col sm:flex-row gap-4">
                                 {slide.id === 1 && (
                                     <button
-                                        onClick={() => setIsOpen(true)}
+                                       
                                         className="bg-blue-900 text-white py-2 md:py-3 px-4 md:px-6 rounded-3xl font-semibold hover:bg-white hover:text-blue-900 transition hover:cursor-pointer duration-300 w-full md:w-auto"
-                                    >
+                                      onClick={onConsultClick}>
                                         Free Expert Consultation
                                     </button>
                                 )}

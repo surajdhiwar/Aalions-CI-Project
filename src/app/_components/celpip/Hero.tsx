@@ -2,7 +2,13 @@
 import { useState } from "react";
 import ConsultationForm from "./ConsultationForm";
 
-function Hero() {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+
+
+
+function Hero({ onConsultClick }: HeroSectionProps) {
     const [isOpen, setIsOpen] = useState(false);
     return (
         <>
@@ -34,9 +40,10 @@ function Hero() {
                         </div>
                     </div>
                     <button
-                        onClick={() => setIsOpen(true)}
+                        
                         className="bg-blue-900 border border-blue-900 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white hover:text-blue-900 transition hover:cursor-pointer duration-300"
-                    >
+                        onClick={onConsultClick}
+>
                         Free Expert Consultation
                     </button>
                 </div>

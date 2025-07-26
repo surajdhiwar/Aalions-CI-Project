@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import HeroSection from "~/app/_components/study-abroad/study-abroad-france/HeroSection";
 import WhyStudy from "~/app/_components/study-abroad/study-abroad-france/WhyStudy";
 import UniversityList from "~/app/_components/study-abroad/study-abroad-france/UniversityList";
@@ -15,9 +15,12 @@ import NavigationSection from "~/app/_components/navigation1";
 import FooterSection from "~/app/_components/footer1";
 import YourJourney from "~/app/_components/study-abroad/your-journey";
 import FAQ from "~/app/_components/study-abroad/faq";
+import FreeExpertConsulation from "~/app/_components/FreeExpertConsultation";
+import ContactFormSection from '~/app/_components/study-abroad/home/contact-form';
 
 
 function Study_in_france() {
+    const [showModal, setShowModal] = useState(false);
     const faqs = [
         {
             question: "Is the French language compulsory in France?",
@@ -44,19 +47,21 @@ function Study_in_france() {
     return (
         <>
             <NavigationSection />
-            <HeroSection />
+            <HeroSection onConsultClick={() => setShowModal(true)}/>
             <WhyStudy />
+            <ContactFormSection/>
             <UniversityList />
             <PopularCourses />
             <CostOfStudy />
             <Scholarship />
             <CarrerProspect />
-            <MoreAbout />
-            <RelatedArticle />
+            <MoreAbout onConsultClick={() => setShowModal(true)} />
             <SuccessStory />
             <FAQ faqs={faqs} />
             <YourJourney />
             <FooterSection />
+             {/* Modal Component */}
+            <FreeExpertConsulation show={showModal} onClose={() => setShowModal(false)} />
         </>
     );
 }

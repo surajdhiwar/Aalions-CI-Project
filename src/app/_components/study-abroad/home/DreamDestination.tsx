@@ -9,8 +9,11 @@ interface CardData {
     description: string;
     buttonText?: string;
 }
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
 
-const ScrollCardAnimation: React.FC = () => {
+function ScrollCardAnimation ({ onConsultClick }: HeroSectionProps) {
     const [scrollProgress, setScrollProgress] = useState<number>(0);
     const [windowSize, setWindowSize] = useState({ width: 0, height: 0 });
     const [isOpen, setIsOpen] = useState(false);
@@ -153,7 +156,7 @@ const ScrollCardAnimation: React.FC = () => {
                                                     {card.description}
                                                 </p>
                                                 <button
-                                                    onClick={() => setIsOpen(true)}
+                                                    onClick={onConsultClick}
                                                     className="bg-gradient-to-r from-blue-500 to-cyan-400 text-white px-4 py-2 md:px-6 md:py-3 rounded-full font-medium hover:shadow-md transform hover:scale-105 transition-all duration-200 text-sm md:text-base"
                                                 >
                                                     {card.buttonText}

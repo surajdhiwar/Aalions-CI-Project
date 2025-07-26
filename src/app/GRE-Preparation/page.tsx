@@ -10,8 +10,11 @@ import GreDating from "../_components/GRE-Preparation/GREDating";
 import Herosection from "../_components/GRE-Preparation/Herosection";
 import TestimonialsCarousel from "../_components/GRE-Preparation/SuccessStory";
 import { useEffect, useRef, useState } from "react";
+import MultiStepConsultationForm from "../_components/FreeExpertConsultation";
 
 function GRE() {
+    const [showModal, setShowModal] = useState(false);
+
     const sections = [
         { label: 'Overview', id: 'overview' },
         { label: 'Pattern', id: 'pattern' },
@@ -56,7 +59,8 @@ function GRE() {
         <>
 
             <Navigation />
-            <Herosection />
+            <Herosection onConsultClick={() => setShowModal(true)}
+ />
             <section className="sticky top-16    border border-gray-400 bg-gray-300  rounded-3xl mx-4 my-6 md:mx-25 lg:mx-40 px-2 py-3 shadow-md overflow-hidden">
                 <div className="flex justify-center overflow-x-auto whitespace-nowrap gap-2 sm:gap-3 px-2 scroll-smooth scrollbar-hide">
                     {sections.map(({ label, id }, idx) => (
@@ -84,6 +88,7 @@ function GRE() {
             <TestimonialsCarousel />
             <YourJourney />
             <FooterSection />
+            <MultiStepConsultationForm show={showModal} onClose={() => setShowModal(false)} />
 
 
         </>

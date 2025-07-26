@@ -10,7 +10,7 @@ import ProcessOfTesting from "../_components/career-counseling/ProcessOfTesting"
 import TypesOfAptitude from "../_components/career-counseling/TypesOfAptitude";
 import HeroSection from "../_components/career-counseling/Hero";
 import ImportanceSection from "../_components/career-counseling/ImportanceOfAptitude";
-import ConsultationForm from "../_components/celpip/ConsultationForm";
+import MultiStepConsultationForm from "../_components/FreeExpertConsultation";
 
 const CareerCounselingFAQs = [
   {
@@ -50,13 +50,15 @@ const CareerCounselingFAQs = [
 ];
 
 export default function CareerCounselingPage() {
-  const [showForm, setShowForm] = useState(false);
+  
+  const [showModal, setShowModal] = useState(false);
+
 
   return (
     <>
       <NavigationSection />
-      <HeroSection onConsultClick={() => setShowForm(true)} />
-      <ConsultationForm show={showForm} onClose={() => setShowForm(false)} />
+      <HeroSection onConsultClick={() => setShowModal(true)} />
+      <MultiStepConsultationForm show={showModal} onClose={() => setShowModal(false)} />
 
       <ImportanceSection />
       <TypesOfAptitude />

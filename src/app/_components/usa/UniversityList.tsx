@@ -112,6 +112,14 @@ const UniversityList = () => {
         ))}
       </div>
 
+          <div className="text-center mt-8">
+            <a
+              href="/study-abroad/partnered-universities"
+              className="inline-block border border-blue-600 text-blue-600 px-6 py-2 rounded-full hover:bg-blue-600 hover:text-white transition"
+            >
+              View Our Partnered Universities
+            </a>
+          </div>
       <div className="mt-6 flex justify-center gap-2">
         {Array.from({ length: totalPages }).map((_, i) => (
           <button

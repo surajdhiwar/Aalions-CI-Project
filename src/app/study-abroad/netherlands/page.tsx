@@ -15,6 +15,8 @@ import SuccessStories from '~/app/_components/study-abroad/home/successstories';
 import FAQ from '~/app/_components/study-abroad/faq';
 import YourJourney from "~/app/_components/study-abroad/your-journey";
 import Footer from '../../_components/footer1';
+import { useState } from 'react';
+import FreeExpertConsulation from '~/app/_components/FreeExpertConsultation';
 
 //FAQs props
 const NetherlandsFAQs = [
@@ -42,10 +44,11 @@ const NetherlandsFAQs = [
 ];
 
 export default function India() {
+  const [showModal, setShowModal] = useState(false);
     return (
         <>
         <Navigation />
-        <HeroSection />
+        <HeroSection onConsultClick={() => setShowModal(true)}/>
         <StatsBlock />
         <WhyStudy />
         <ContactFormSection />
@@ -54,14 +57,14 @@ export default function India() {
         <CostOfStudying />
         <Scholarships />
         <CareerProspects />  
-        <MoreAbout />
+        <MoreAbout onConsultClick={() => setShowModal(true)}/>
         <SuccessStories /> 
         <FAQ faqs={NetherlandsFAQs} title="FAQs" />
         <YourJourney />
         <Footer />
+           {/* Modal Component */}
+          <FreeExpertConsulation show={showModal} onClose={() => setShowModal(false)} />
         </>
     )
 
 }
-
-

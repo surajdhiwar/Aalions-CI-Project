@@ -60,12 +60,17 @@ import { BookOpen, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import React from "react";
 import Image from "next/image";
 import { FileText, FileSearch } from "lucide-react";
-import BookConsultationForm from "../BookConsultationForm";
+//import BookConsultationForm from '../BookCosultationForm';
 import Link from "next/link";
 import FAQ from "~/app/_components/study-abroad/faq";
 import YourJourney from "~/app/_components/study-abroad/your-journey";
+import FreeExpertConsultation from '~/app/_components/FreeExpertConsultation';
+import ContactFormSection from '~/app/_components/study-abroad/home/contact-form';
 
-const Herosection = () => {
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+const Herosection = ({ onConsultClick }: HeroSectionProps) => {
     const [showModal, setShowModal] = useState(false);
     return (
         <>
@@ -79,7 +84,7 @@ const Herosection = () => {
                         </h1>
                         
                             <button className="mt-6 bg-[#143B85] text-white hover:bg-white hover:text-[#143B85] border border-[#143B85] px-6 py-3 rounded-md font-semibold transition-colors duration-300"
-                             onClick={() => setShowModal(true)}
+                              onClick={onConsultClick}
                              >
                                 Free Expert Consultation
                             </button>
@@ -98,11 +103,15 @@ const Herosection = () => {
                   <p className="text-gray-600 mt-1">{item.description}</p>
                 </div>
 <<<<<<< HEAD
+<<<<<<< HEAD
               </li>
             ))}
           </ul>
 =======
                 {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
+=======
+                
+>>>>>>> d2e9fe4ed0e0939225329ab96c10e64fe94e51e2
             </section>
         </>
     );
@@ -178,7 +187,6 @@ const Secondsection = () => {
         </section>
     );
 };
-
 const universities = [
     {
         name: "Istituto Marangoni",
@@ -245,10 +253,10 @@ const UniversityList = () => {
     return (
         <div className="bg-[#e8eff8] py-10 px-4">
             <h2 className="text-3xl font-bold text-center">
-                <span className="underline decoration-red-500 underline-offset-4">List of Universities</span> In Mauritius
+                <span className="underline decoration-red-500 underline-offset-4">List of Universities</span> In Itely
             </h2>
             <p className="text-center text-gray-600 mt-2">
-                Mauritius is a top choice for international students seeking a prestigious education.
+                Itley is a top choice for international students seeking a prestigious education.
                 <br />
                 Here are some top universities where we have successfully placed students.
             </p>
@@ -308,6 +316,7 @@ const UniversityList = () => {
                 )}
             </div>
 
+<<<<<<< HEAD
             <div className="flex justify-center items-center p-8">
                 <Link href="/partnered-universities">
                     <button className="bg-white hover:bg-[#143B85] text-blue-800 hover:text-white font-semibold py-3 px-8 rounded-lg border-2 border-[#143B85] shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-blue-300">
@@ -316,6 +325,16 @@ const UniversityList = () => {
                 </Link>
             </div>
 >>>>>>> c905e845c088ce8d0565024af868d4bc3ae4def9
+=======
+            <div className="text-center mt-8">
+            <a
+              href="/study-abroad/partnered-universities"
+              className="inline-block border border-blue-900 text-blue-900 px-6 py-2 rounded-full hover:bg-blue-900 hover:text-white transition"
+            >
+              View Our Partnered Universities
+            </a>
+          </div>
+>>>>>>> d2e9fe4ed0e0939225329ab96c10e64fe94e51e2
         </div>
 
         {/* Right - Free Consultation Form */}
@@ -374,4 +393,562 @@ const UniversityList = () => {
   );
 }
 
+<<<<<<< HEAD
 export default Whystudy;
+=======
+const items: ScholarshipItem[] = [
+    {
+        name: " Italy",
+        description: (
+            <div>
+                <p>
+                    The country offers numerous scholarships for Indian students. Italy is an attractive destination for
+                    students seeking financial assistance for their higher education. These Italian scholarships for Indian
+                    students are provided by both Italian universities and external organizations. Scholarships are often
+                    limited and are awarded based on merit, after assessment of their grades from their previous studies.
+                    Colleges offering programs in the field of Art and Design, have individual scholarships that they
+                    provide the students with, based on their portfolio and profile.
+                </p>
+            </div>
+        ),
+    },
+];
+
+function Scholarships() {
+    const sectionRef = useRef<HTMLElement | null>(null);
+    const [isVisible, setIsVisible] = useState(false);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setIsVisible(true);
+                    }
+                });
+            },
+            { threshold: 0.3 }
+        );
+
+        const currentSection = sectionRef.current;
+        if (currentSection) {
+            observer.observe(currentSection);
+        }
+
+        return () => {
+            if (currentSection) {
+                observer.unobserve(currentSection);
+            }
+        };
+    }, []);
+
+    return (
+        <>
+            <section ref={sectionRef} className="my-20 px-4 md:px-20">
+                <div className="flex flex-col md:flex-row items-center justify-between p-5 ">
+
+                    <div
+                        className={`transition-all duration-1000 ease-out ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-20"
+                            }`}
+                    >
+                        {items.map((item, index) => (
+                            <div key={index}>
+                                <h1 className="text-5xl mb-6 text-gray-800">
+                                    <b> Scholarships</b> In {item.name}
+                                </h1>
+                                <div className="text-lg text-gray-700 max-w-3xl">{item.description}</div>
+                            </div>
+                        ))}
+                    </div>
+
+
+                    <div
+                        className={`transition-all duration-1000 ease-out ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-20"
+                            } mt-10 md:mt-0 md:w-2/5`}
+                    >
+                        <img
+                            src="/scinitaly.jpg"
+                            alt="Scholarships"
+                            className="h-80 w-full max-w-lg object-cover rounded-lg shadow-lg"
+                        />
+                    </div>
+                </div>
+            </section>
+        </>
+    );
+}
+
+const CareerProspects = () => {
+    const Career = [
+        {
+            name: "Creative Industries",
+            image: "/creative.jpg",
+        },
+        {
+            name: "Fashion & Design",
+            image: "/fashion (2).jpg",
+        },
+        {
+            name: "Food & Wine",
+            image: "/food&wine.jpg",
+        },
+        {
+            name: "Marketing & Sales...",
+            image: "/marketing.jpg",
+        },
+        {
+            name: "IT professionals",
+            image: "/itpro.jpg",
+        },
+        {
+            name: "Engineering &...",
+            image: "/manifacture.jpg",
+        },
+    ];
+
+    return (
+        <div className="py-12 px-4 text-center">
+
+            <h2 className="text-4xl  text-gray-900">
+                <span className="relative inline-block">
+                    <span className="relative z-10 text-black"> <span className="underline decoration-red-500 font-semibold">Career Prospects</span> In Italy</span>
+                </span>
+            </h2>
+
+
+            <p className="text-gray-700 mt-4 max-w-2xl mx-auto">
+                The employment landscape in Italy is diverse, offering opportunities across various sectors. Here are some
+                key sectors and industries that presently offer employment opportunities:{" "}
+            </p>
+
+
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                {Career.map((career, index) => (
+                    <div key={index} className="rounded-3xl overflow-hidden border border-blue-100 shadow bg-white">
+                        <img src={career.image} alt={career.name} className="w-full h-48 object-cover" />
+                        <div className="py-4 text-lg font-semibold text-gray-900">{career.name}</div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+};
+
+const Moredetailsection = ({ onConsultClick }: HeroSectionProps) => {
+    const [activeTab, setActiveTab] = useState("documents");
+    const documentsRef = useRef<HTMLDivElement>(null);
+    const visaRef = useRef<HTMLDivElement>(null);
+
+    const scrollToSection = (section: "documents" | "visa") => {
+        const targetRef = section === "documents" ? documentsRef : visaRef;
+        if (targetRef.current) {
+            targetRef.current.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+                inline: "nearest",
+            });
+        }
+        setActiveTab(section);
+    };
+
+    useEffect(() => {
+        const handleScroll = () => {
+            if (!documentsRef.current || !visaRef.current) return;
+
+            const documentsRect = documentsRef.current.getBoundingClientRect();
+            const visaRect = visaRef.current.getBoundingClientRect();
+
+            const viewportMiddle = window.innerHeight / 2;
+
+            const documentsDistance = Math.abs(documentsRect.top - viewportMiddle);
+            const visaDistance = Math.abs(visaRect.top - viewportMiddle);
+
+            if (documentsDistance < visaDistance && documentsRect.top < viewportMiddle) {
+                setActiveTab("documents");
+            } else if (visaRect.top < viewportMiddle) {
+                setActiveTab("visa");
+            }
+        };
+
+        window.addEventListener("scroll", handleScroll);
+
+        handleScroll();
+
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
+
+    return (
+        <section>
+            <div className="bg-white py-12 px-6 max-w-7xl">
+                <div className="max-w-7xl mx-auto">
+                    <h1 className="text-3xl text-center mb-8">
+                        More about <span className="underline decoration-red-500 font-bold">Italy</span>
+                    </h1>
+                    <div className="flex flex-col md:flex-row gap-10 relative">
+                        <div className="md:w-1/4">
+                            <div className="sticky top-20 space-y-4">
+                                <button
+                                    onClick={() => scrollToSection("documents")}
+                                    className={`flex items-center gap-2 w-full justify-center md:justify-start px-5 py-2 rounded-full text-sm font-medium transition-colors ${activeTab === "documents"
+                                            ? "bg-[#143B85] text-white"
+                                            : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                                        }`}
+                                >
+                                    <FileText size={16} />
+                                    Documents
+                                </button>
+                                <button
+                                    onClick={() => scrollToSection("visa")}
+                                    className={`flex items-center gap-2 w-full justify-center md:justify-start px-5 py-2 rounded-full text-sm font-medium transition-colors ${activeTab === "visa"
+                                            ? "bg-[#143B85] text-white"
+                                            : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                                        }`}
+                                >
+                                    <FileSearch size={16} />
+                                    Visa
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="md:w-3/4 space-y-10">
+                            <div ref={documentsRef} className="bg-gray-50 p-6 rounded-2xl shadow-lg scroll-mt-24">
+                                <h3 className="text-xl font-bold mb-2">Documents required to study in Italy</h3>
+                                <p className="text-gray-700 mb-4 text-sm leading-relaxed">
+                                    Although getting admission in Italy is easy, it is necessary to make sure that all
+                                    documents are ready for admission purposes. Here are the documents required to study in
+                                    Italy:
+                                </p>
+                                <ul className="list-disc pl-5 space-y-2 text-sm text-gray-700">
+                                    <li>Application Form</li>
+                                    <li>Academic Documents</li>
+                                    <li>Transcript</li>
+                                    <li>Language Proficiency Test Scores</li>
+                                    <li>Other entrance exams (GRE/GMAT) scores</li>
+                                    <li>Recommendation Letters (LORs)</li>
+                                </ul>
+                                
+                                    <button className="mt-6 bg-white text-[#143B85] hover:bg-[#143B85] hover:text-white border border-[#143B85] px-6 py-3 rounded-md font-semibold transition-colors duration-300"
+                                     onClick={onConsultClick}>
+                                        Free Expert Consultation
+                                    </button>
+                               
+                            </div>
+
+                            <div ref={visaRef} className="bg-gray-50 p-6 rounded-2xl shadow-lg scroll-mt-24">
+                                <h3 className="text-xl font-bold mb-2">Italy study visa process</h3>
+                                <p className="text-gray-700 mb-4 text-sm leading-relaxed">
+                                    The student needs to apply for Pre Enrollment on the UNIVERSITALY portal after being
+                                    accepted into the chosen course. Once pre-enrolled, they apply for a D-Visa (if more
+                                    than 90 days) or C-Visa (if less). The following documents are needed:
+                                </p>
+                                <ul className="list-disc pl-5 space-y-2 text-sm text-gray-700">
+                                    <li>Valid Passport</li>
+                                    <li>Proof of admission to the course</li>
+                                    <li>Proof of previous education (After the Attestation and Apostille)</li>
+                                    <li>Proof of funds</li>
+                                    <li>Cover letter</li>
+                                    <li>Medical Insurance</li>
+                                    <li>Air Ticket (depends)</li>
+                                    <li>Proof of Accommodation</li>
+                                </ul>
+                                
+                                    <button className="mt-6 bg-white text-[#143B85] hover:bg-[#143B85] hover:text-white border border-[#143B85] px-6 py-3 rounded-md font-semibold transition-colors duration-300"
+                                    onClick={onConsultClick}>
+                                        Free Expert Consultation
+                                    </button>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+
+
+interface Review {
+    id: number;
+    quote: string;
+    author: {
+        name: string;
+        institution: string;
+        avatar: string;
+    };
+    media: {
+        type: "image" | "video";
+        src: string;
+        alt: string;
+    };
+}
+
+const reviews: Review[] = [
+    {
+        id: 1,
+        quote: "Edwise does not stop at admissions. Their ongoing support post-study helped me transition smoothly into my career.The best decision for my academic journey!",
+        author: {
+            name: "Miral Shah",
+            institution: "Bournemouth University ,UK",
+            avatar: "/ms1.webp",
+        },
+        media: {
+            type: "video",
+            src: "",
+            alt: "Student in london",
+        },
+    },
+    {
+        id: 2,
+        quote: "It is one of the best consulting firms available and they are genuinely committed to assisting the students.The counsekors are very approachable",
+        author: {
+            name: "Abhinay Pandit",
+            institution: "New york Film Academy, USA",
+            avatar: "/ab.webp",
+        },
+        media: {
+            type: "video",
+            src: "/ab1.webp",
+            alt: "Student in library",
+        },
+    },
+    {
+        id: 3,
+        quote: "Wonderful consultant.I had a very flourishing process with them . They were knwledgeble nd knew what they were doing",
+        author: {
+            name: "Archana Sidhwani",
+            institution: "Sheridan College,Canada",
+            avatar: "/as.webp",
+        },
+        media: {
+            type: "video",
+            src: "/as.webp",
+            alt: "Student in laboratory",
+        },
+    },
+    {
+        id: 4,
+        quote: "My experience with CI has been great.My counswlor helped me tremendously and was always there to clear any doubts.",
+        author: {
+            name: "Srikamalesh Rajendraboopathy",
+            institution: "Macquaire University , AUS",
+            avatar: "/sr1.webp",
+        },
+        media: {
+            type: "video",
+            src: "/sr.webp",
+            alt: "Student in laboratory",
+        },
+    },
+];
+
+const SucscessStories = () => {
+    const [currentIndex, setCurrentIndex] = useState(0)
+
+    const goToPrevious = () => {
+        setCurrentIndex((prevIndex) => (prevIndex === 0 ? reviews.length - 1 : prevIndex - 1))
+    }
+
+    const goToNext = () => {
+        setCurrentIndex((prevIndex) => (prevIndex === reviews.length - 1 ? 0 : prevIndex + 1))
+    }
+    const MediaComponent = ({
+        media,
+        className,
+    }: {
+        media: { type: "image" | "video"; src: string; alt: string };
+        className?: string;
+    }) => {
+        const videoRef = useRef<HTMLVideoElement>(null);
+        const [isPlaying, setIsPlaying] = useState(false);
+
+
+        const handlePlay = () => {
+            if (videoRef.current) {
+                videoRef.current.play();
+                setIsPlaying(true);
+            }
+        };
+
+        return (
+            <div className={`relative ${className}`}>
+                {media.type === "video" ? (
+                    <div className="relative left-40 rounded-2xl">
+
+                        <video
+                            ref={videoRef}
+                            src={media.src}
+                            playsInline
+                            muted
+                            className="w-full h-full object-cover rounded-2xl"
+                        />
+
+                        {/* ⬇️ Play button overlay (only shown if not playing) */}
+                        {!isPlaying && (
+                            <div
+                                className="absolute inset-0 flex items-center justify-center  cursor-pointer"
+                                onClick={handlePlay}
+                            >
+                                <div className="bg-white/90 rounded-full p-4 shadow-lg">
+                                    <Play className="w-8 h-8 text-gray-700" fill="currentColor" />
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                ) : (
+                    // ⬇️ Image rendering for type: image
+                    <img
+                        src={media.src || "/api/placeholder/400/250"}
+                        alt={media.alt}
+                        className="w-full h-full object-cover"
+                    />
+                )}
+            </div>
+        );
+    };
+    return (
+        <div className="min-h- bg-gradient-to-br from-blue-200 via-blue-100 to-purple-100 py-8 px-4 mb-6">
+            <div className="max-w-7xl mx-auto">
+                {/* Header */}
+                <div className="flex justify-between items-start mb-16">
+                    <div>
+                        <h1 className="text-5xl font-bold text-gray-900 mb-4">Success Stories</h1>
+                        <div className="w-32 h-1 bg-orange-400 rounded-full"></div>
+                    </div>
+
+                    {/* Navigation Arrows */}
+                    <div className="flex gap-4">
+                        <button
+                            onClick={goToPrevious}
+                            className="rounded-full w-14 h-14 bg-white hover:bg-gray-50 shadow-xl border border-gray-200 flex items-center justify-center transition-all duration-300 hover:scale-105"
+                            aria-label="Previous story"
+                        >
+                            <ChevronLeft className="w-7 h-7 text-gray-700" />
+                        </button>
+                        <button
+                            onClick={goToNext}
+                            className="rounded-full w-14 h-14 bg-blue-600 hover:bg-blue-700 shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-105"
+                            aria-label="Next story"
+                        >
+                            <ChevronRight className="w-7 h-7 text-white" />
+                        </button>
+                    </div>
+                </div>
+
+                {/* Cards Container - Horizontal Scroll */}
+                <div className="relative overflow-hidden">
+                    <div
+                        className="flex transition-transform duration-700 ease-in-out"
+                        style={{
+                            transform: `translateX(-${currentIndex * 100}%)`,
+                        }}
+                    >
+                        {reviews.map((review, index) => (
+                            <div key={review.id} className="flex-shrink-0 w-full flex justify-center">
+                                <div className=" rounded-3xl shadow- overflow-visible w-[1100px] mx-4">
+                                    <div className="flex justify-end">
+                                        {/* Left Media Section */}
+                                        <div className="w-2/5 p-6 mt-6">
+                                            <MediaComponent media={review.media} className="w-full h-64" />
+                                        </div>
+
+                                        {/* Right Content Section */}
+                                        <div className="w-3/5 h-80 p-8 bg-white rounded-2xl flex justify-end">
+                                            <div className=" flex flex-col items-end w-3/4 justify-between">
+                                                <blockquote className="text-gray-800 text-base leading-relaxed mb-8 font-normal">
+                                                    "{review.quote}"
+                                                </blockquote>
+
+
+                                                <div className="flex items-center gap-4">
+                                                    <img
+                                                        src={review.author.avatar}
+                                                        alt={review.author.name}
+                                                        className="w-16 h-16 rounded-full object-cover"
+                                                    />
+                                                    <div>
+                                                        <h3 className="font-bold text-gray-900 text-lg mb-1">
+                                                            {review.author.name}
+                                                        </h3>
+                                                        <p className="text-gray-600 text-sm">
+                                                            {review.author.institution}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Pagination Dots */}
+                <div className="flex justify-center gap-3 mt-16">
+                    {reviews.map((_, index) => (
+                        <button
+                            key={index}
+                            onClick={() => setCurrentIndex(index)}
+                            className={`w-3 h-3 rounded-full transition-all duration-300 ${index === currentIndex
+                                ? "bg-blue-600 scale-125"
+                                : "bg-gray-300 hover:bg-gray-400"
+                                }`}
+                        />
+                    ))}
+                </div>
+            </div>
+        </div>
+    )
+}
+
+const FaqItaly = [
+    {
+        question: "Is Italy an expensive country to study in?",
+        answer: "No, Italy is not expensive. Italy is considered an attractive study abroad destination since its tuition fees are among the lowest in Europe.",
+    },
+    {
+        question: "What are the popular courses to study in Italy?",
+        answer: "Italian universities are known for their high-quality education. Some of the most popular courses are: fashion and design courses; business and management; social science and humanities; hospitality and tourism; BBA; culinary arts; fashion and luxury goods management; and economics.",
+    },
+    {
+        question: "Are there scholarships available to study in Italy?",
+        answer: "Yes, Italian institutions offer scholarships that cover tuition fees and other expenses. Some of the scholarships are: Italian Government Scholarship for Foreign Students; Bocconi Merit and International Awards; Padua International Excellence Scholarship Programme; The University of Bologna Study Grants; Politecnico di Milano Merit-Based Scholarships; Lombardy Region Scholarships; Italian Cultural Institutes Scholarships; Field-Based Scholarships; Region-Based Scholarships; Private Scholarships; University Scholarships; The Italian Government Scholarship for Foreign Students and the ENI Scholarship",
+    },
+    {
+        question: "Is learning Italian compulsory to study in Italy?",
+        answer: "No, it is not compulsory to study Italian. Many courses are offered in English as well. Our counselors will be happy to assist you selecting a course that is taught entirely in English.",
+    },
+    {
+        question: "What is the cost of pursuing a Master’s degree in Italy for Indian students?",
+        answer: "The cost of studying at a public university is €900 to €4000 per year. Whereas studying at a private university costs €6,000 to €20,000 per year.",
+    },
+];
+
+const Italy = () => {
+    const [showModal, setShowModal] = useState(false);
+    return (
+        <div>
+            <Herosection onConsultClick={() => setShowModal(true)}/>
+            <Secondsection />
+            <ContactFormSection/>
+            <UniversityList />
+            <PopularCoursesSection />
+            <Costofstudying />
+
+            <Scholarships />
+            <CareerProspects />
+
+            <Moredetailsection onConsultClick={() => setShowModal(true)} />
+
+            <SucscessStories />
+            <FAQ faqs={FaqItaly} title="FAQs" />
+            <YourJourney />
+             {/* Modal Component */}
+                          <FreeExpertConsultation show={showModal} onClose={() => setShowModal(false)} />
+        </div>
+    );
+};
+
+export default Italy;
+>>>>>>> d2e9fe4ed0e0939225329ab96c10e64fe94e51e2

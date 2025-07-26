@@ -98,7 +98,6 @@ export default function StudentServicesPage() {
       <YourJourney />
 
 
-      <SpainHero />
 
 
       <FooterSection />

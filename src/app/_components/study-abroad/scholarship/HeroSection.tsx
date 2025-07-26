@@ -1,9 +1,15 @@
 "use client"
 import React from "react";
-import StudyAbroadModal from '../study-mauritius/StudyAbroadModal';
+
 import { useState } from "react";
-const ScholarHeroSection = () => {
-  const [showModal, setShowModal] = useState(false);
+type HeroSectionProps = {
+  onConsultClick: () => void;
+};
+
+
+const ScholarHeroSection = ({ onConsultClick }: HeroSectionProps) => {
+
+  
   return (
     <div className="inner-hero-wrap scholar-hero-wrap flex flex-col md:flex-row items-center justify-between px-6 py-12 bg-gray-100">
       {/* Left Content */}
@@ -19,7 +25,7 @@ const ScholarHeroSection = () => {
           <button
             id="openPopup"
             className="button open-popup bg-blue-900 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded mt-4"
-             onClick={() => setShowModal(true)}>
+             onClick={onConsultClick}>
           
             Free Expert Consultation
           </button>
@@ -34,7 +40,6 @@ const ScholarHeroSection = () => {
           className="max-w-full h-auto rounded-2xl"
         />
       </div>
-      {showModal && <StudyAbroadModal onClose={() => setShowModal(false)} />}
     </div>
   );
 };
