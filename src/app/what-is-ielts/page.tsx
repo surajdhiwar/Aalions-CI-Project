@@ -3,7 +3,7 @@ import { CheckCircle, PhoneCall } from "lucide-react";
 
 
 import Footer from "../_components/Footer";
-=======
+
 
 
 import Navigation from "../_components/Navigation";

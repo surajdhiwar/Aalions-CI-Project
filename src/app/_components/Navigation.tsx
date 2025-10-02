@@ -40,15 +40,14 @@ const navItems = [
               { label: "English Business Personal", href: "/english-business-course" },
               { label: "English Advanced Personal", href: "/english-advanced-course" },
               { label: "Soft Skills Personal Training", href: "/soft-skills-personal-training" },
-<<<<<<< HEAD
+
 
               { label: "Corporate Training English", href: "/corporate-training-english" },
 
               { label: "Corporate Training English", href: "/" },
 
-=======
               { label: "Corporate Training English", href: "/corporate-training-english" },
->>>>>>> c905e845c088ce8d0565024af868d4bc3ae4def9
+
             ],
           },
         ],
@@ -89,14 +88,14 @@ const navItems = [
     icon: Info,
     dropdown: [
 
-<<<<<<< HEAD
+
       { label: "About Us", href: "/about_us" },
       { label: "Careers", href: "/career" },
       { label: "Community", href: "/community" },
       { label: "Contact Us", href: "/contact-us" },
       { label: "Terms of Service", href: "/terms-of-service" },
       { label: "Privacy Policy", href: "/privacy-policy" },
-=======
+
       { label: "About us", href: "/about_us" },
       { label: "Careers", href: "/career" },
 
@@ -107,7 +106,7 @@ const navItems = [
       { label: "Contact us", href: "/ContactUs" },
       { label: "Terms of Service", href: "/term_of_service" },
       { label: "Privacy Policy", href: "/privecy_policy" },
->>>>>>> c905e845c088ce8d0565024af868d4bc3ae4def9
+
 
 
     ],
@@ -412,8 +411,8 @@ export default function Navigation() {
       )}
     </nav>
   );
-<<<<<<< HEAD
+
 }
-=======
-};
->>>>>>> c905e845c088ce8d0565024af868d4bc3ae4def9
+
+
+
